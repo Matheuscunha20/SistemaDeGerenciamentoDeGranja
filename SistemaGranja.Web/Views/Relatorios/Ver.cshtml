@@ -1,0 +1,73 @@
+@model SistemaGranja.Web.Relatorios.Relatorio
+@using SistemaGranja.Web.Relatorios
+@{
+    Layout = null;
+    var fazenda = User.FindFirst(FazendaDoUsuarioLogado.ClaimFazendaNome)?.Value ?? "AgroArca";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.Titulo - @fazenda</title>
+    <link rel="icon" href="~/icones/icone.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/relatorio.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="barra-acoes">
+        <button type="button" id="imprimir">Imprimir / salvar em PDF</button>
+        <a asp-action="Excel" asp-route-id="@Model.Chave" asp-route-de="@ViewData["De"]" asp-route-ate="@ViewData["Ate"]">Baixar em Excel</a>
+        <a asp-action="Index">Voltar aos relatórios</a>
+    </div>
+
+    <header class="cabecalho">
+        <div>
+            <div class="marca">AgroArca</div>
+            <h1>@Model.Titulo</h1>
+            <div class="sub">@fazenda · @Model.Periodo</div>
+        </div>
+        <div class="gerado">Gerado em @DateTime.Now.ToString("dd/MM/yyyy HH:mm")<br />por @User.Identity?.Name</div>
+    </header>
+
+    @if (Model.Resumo.Count > 0)
+    {
+        <section class="resumo">
+            @foreach (var (rotulo, valor) in Model.Resumo)
+            {
+                <div><span>@rotulo</span><strong>@valor</strong></div>
+            }
+        </section>
+    }
+
+    @if (Model.Linhas.Count == 0)
+    {
+        <p class="vazio">Nenhum registro neste período.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    @for (var c = 0; c < Model.Colunas.Count; c++)
+                    {
+                        <th class="@(Model.EhNumerica(c) ? "num" : "")">@Model.Colunas[c].Nome</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var linha in Model.Linhas)
+                {
+                    <tr>
+                        @for (var c = 0; c < Model.Colunas.Count; c++)
+                        {
+                            <td class="@(Model.EhNumerica(c) ? "num" : "")">@Relatorio.Formatar(c < linha.Length ? linha[c] : null, Model.Colunas[c].Formato)</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="rodape">@Model.Linhas.Count registro(s) · AgroArca · Cuide do seu rebanho como um bom pastor.</p>
+    }
+    <script src="~/js/relatorio.js" asp-append-version="true"></script>
+</body>
+</html>

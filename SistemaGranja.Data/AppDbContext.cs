@@ -15,7 +15,7 @@ namespace SistemaGranja.Data
     // Herda de IdentityDbContext para incluir as tabelas de login (AspNetUsers etc.)
     // IDataProtectionKeyContext: guarda no banco as chaves que protegem o login e os links de e-mail
     // (em hospedagens sem disco permanente, como o Render grátis, elas se perderiam a cada reinício)
-    public class AppDbContext : IdentityDbContext<ApplicationUser>, IDataProtectionKeyContext
+    public partial class AppDbContext : IdentityDbContext<ApplicationUser>, IDataProtectionKeyContext
     {
         private readonly IFazendaAtual? _fazendaAtual;
         private int? _fazendaDefinida;
@@ -49,6 +49,7 @@ namespace SistemaGranja.Data
         public DbSet<LancamentoFinanceiro> LancamentosFinanceiros { get; set; }
         public DbSet<Pesagem> Pesagens { get; set; }
         public DbSet<Cobertura> Coberturas { get; set; }
+        public DbSet<RegistroAlteracao> RegistrosAlteracao { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -172,6 +173,9 @@ namespace SistemaGranja.Data
             builder.Entity<Pesagem>()
                 .HasIndex(p => new { p.AnimalId, p.Data });
 
+            // Histórico de alterações: consulta por data
+            builder.Entity<RegistroAlteracao>().HasIndex(r => new { r.FazendaId, r.Data });
+
             ConfigurarSeparacaoPorFazenda(builder);
         }
 
@@ -207,14 +211,34 @@ namespace SistemaGranja.Data
 
         public override int SaveChanges(bool acceptAllChangesOnSuccess)
         {
-            AplicarRegrasDaFazenda();
-            return base.SaveChanges(acceptAllChangesOnSuccess);
+            try
+            {
+                AplicarRegrasDaFazenda();
+                var alteracoes = ColetarAlteracoes();
+                var resultado = base.SaveChanges(acceptAllChangesOnSuccess);
+                if (GravarHistorico(alteracoes)) base.SaveChanges(acceptAllChangesOnSuccess);
+                return resultado;
+            }
+            finally
+            {
+                _valoresNoBanco.Clear();
+            }
         }
 
-        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+        public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
         {
-            AplicarRegrasDaFazenda();
-            return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+            try
+            {
+                AplicarRegrasDaFazenda();
+                var alteracoes = ColetarAlteracoes();
+                var resultado = await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+                if (GravarHistorico(alteracoes)) await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+                return resultado;
+            }
+            finally
+            {
+                _valoresNoBanco.Clear();
+            }
         }
 
         // Antes de salvar:
@@ -256,6 +280,7 @@ namespace SistemaGranja.Data
         {
             // Lê do banco a fazenda verdadeira do registro (não confia no que veio do formulário)
             var valoresNoBanco = entrada.GetDatabaseValues();
+            _valoresNoBanco[entrada.Entity] = valoresNoBanco; // usado no histórico de alterações
             var fazendaNoBanco = valoresNoBanco?.GetValue<int>(nameof(IPertenceAFazenda.FazendaId));
 
             if (fazendaNoBanco != fazendaId)

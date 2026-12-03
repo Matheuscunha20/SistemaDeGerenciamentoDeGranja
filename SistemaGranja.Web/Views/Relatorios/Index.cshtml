@@ -1,0 +1,60 @@
+@using SistemaGranja.Web.Relatorios
+@{
+    ViewData["Title"] = "Relatórios";
+    var de = (string)ViewData["De"]!;
+    var ate = (string)ViewData["Ate"]!;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Relatórios</h1>
+        <p class="text-muted mb-0">Imprima, salve em PDF ou baixe em Excel para levar ao contador, ao banco ou ao veterinário.</p>
+    </div>
+</div>
+
+<form method="get" class="card shadow-sm mb-4">
+    <div class="card-body row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label for="de" class="form-label small">De</label>
+            <input type="date" id="de" name="de" value="@de" class="form-control" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="ate" class="form-label small">Até</label>
+            <input type="date" id="ate" name="ate" value="@ate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-outline-secondary w-100">Usar este período</button>
+        </div>
+    </div>
+</form>
+
+<div class="row g-3">
+    @foreach (var r in GeradorDeRelatorios.Disponiveis)
+    {
+        <div class="col-md-6 col-xl-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 d-flex align-items-center gap-2">@Icones.Svg("relatorio") @r.Nome</h2>
+                    <p class="text-muted small flex-grow-1">@r.Descricao @(r.UsaPeriodo ? "" : "(não usa o período)")</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-action="Ver" asp-route-id="@r.Chave" asp-route-de="@de" asp-route-ate="@ate" class="btn btn-agro btn-sm" target="_blank">Ver / imprimir PDF</a>
+                        <a asp-action="Excel" asp-route-id="@r.Chave" asp-route-de="@de" asp-route-ate="@ate" class="btn btn-outline-success btn-sm">@Icones.Svg("baixar", 16) Excel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (User.EhDono())
+{
+    <div class="card shadow-sm mt-4">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h5 mb-1">Exportar todos os dados</h2>
+                <p class="text-muted small mb-0">Uma planilha com tudo da fazenda (animais, pesagens, sanidade, reprodução, estoque, financeiro). Guarde como cópia de segurança.</p>
+            </div>
+            <a asp-action="ExportarTudo" class="btn btn-outline-primary">@Icones.Svg("baixar", 18) Baixar tudo em Excel</a>
+        </div>
+    </div>
+}

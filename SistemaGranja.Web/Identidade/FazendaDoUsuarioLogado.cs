@@ -23,5 +23,14 @@ namespace SistemaGranja.Web.Identidade
                 return int.TryParse(valor, out var id) ? id : null;
             }
         }
+
+        public string? Usuario
+        {
+            get
+            {
+                var usuario = _httpContextAccessor.HttpContext?.User;
+                return usuario?.Identity?.IsAuthenticated == true ? usuario.Identity.Name : null;
+            }
+        }
     }
 }

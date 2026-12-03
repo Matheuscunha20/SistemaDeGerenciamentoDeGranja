@@ -1,0 +1,47 @@
+# Despertador e monitoramento do AgroArca no ar.
+# - Acessa /saude a cada 10 minutos, das 6h às 22h (horário de Brasília),
+#   para o plano grátis do Render não "dormir" no horário de uso.
+# - Se o sistema não responder, este workflow falha e o GitHub manda um e-mail
+#   avisando (é o nosso alerta de "sistema fora do ar").
+# Para ligar: Settings > Secrets and variables > Actions > aba Variables >
+#   New repository variable: ENDERECO_DO_SITE = https://seu-endereco.onrender.com
+name: Despertador
+
+on:
+  schedule:
+    - cron: "*/10 9-23 * * *"   # 6h às 20h50 em Brasília (UTC-3)
+    - cron: "*/10 0 * * *"      # 21h às 21h50 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despertador
+  cancel-in-progress: true
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Acessar /saude
+        env:
+          ENDERECO: ${{ vars.ENDERECO_DO_SITE }}
+        run: |
+          if [ -z "$ENDERECO" ]; then
+            echo "Variável ENDERECO_DO_SITE não configurada: nada a fazer."
+            exit 0
+          fi
+          ENDERECO="${ENDERECO%/}"
+          # O primeiro acesso depois de "dormir" pode levar até ~1 minuto
+          for tentativa in $(seq 1 8); do
+            if resposta=$(curl -fsS --max-time 60 "$ENDERECO/saude"); then
+              echo "No ar: $resposta"
+              exit 0
+            fi
+            echo "Tentativa $tentativa sem resposta, tentando de novo..."
+            sleep 20
+          done
+          echo "::error::O AgroArca não respondeu em $ENDERECO/saude"
+          exit 1

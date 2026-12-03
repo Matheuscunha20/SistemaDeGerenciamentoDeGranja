@@ -11,9 +11,11 @@ namespace SistemaGranja.Web.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IPainelService _painelService;
         private readonly IAgendaService _agenda;
+        private readonly IPrimeirosPassosService _passos;
 
-        public HomeController(ILogger<HomeController> logger, IPainelService painelService, IAgendaService agenda)
+        public HomeController(ILogger<HomeController> logger, IPainelService painelService, IAgendaService agenda, IPrimeirosPassosService passos)
         {
+            _passos = passos;
             _agenda = agenda;
             _logger = logger;
             _painelService = painelService;
@@ -28,6 +30,7 @@ namespace SistemaGranja.Web.Controllers
             // Agenda de hoje (e atrasados) no topo do painel
             var agenda = await _agenda.ObterAsync(DateTime.Today, 0, User.PodeGerenciar());
             ViewData["AgendaHoje"] = agenda;
+            ViewData["PrimeirosPassos"] = await _passos.ObterAsync(User.EhDono());
             return View("Painel", await _painelService.ObterResumoAsync());
         }
 

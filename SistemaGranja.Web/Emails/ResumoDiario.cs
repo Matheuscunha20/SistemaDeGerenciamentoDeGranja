@@ -47,7 +47,7 @@ namespace SistemaGranja.Web.Emails
             {
                 var db = escopo.ServiceProvider.GetRequiredService<AppDbContext>();
                 fazendas = await db.Fazendas
-                    .Where(f => f.ResumoDiarioAtivo && (f.UltimoResumoEm == null || f.UltimoResumoEm < hoje))
+                    .Where(f => f.ResumoDiarioAtivo && !f.Demonstracao && (f.UltimoResumoEm == null || f.UltimoResumoEm < hoje))
                     .Select(f => f.Id)
                     .ToListAsync(parar);
             }

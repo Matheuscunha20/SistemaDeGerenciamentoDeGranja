@@ -41,6 +41,44 @@
     var agendaHoje = ViewData["AgendaHoje"] as List<Compromisso> ?? new();
     var atrasadosAgenda = agendaHoje.Count(c => c.Atrasado(hoje));
 }
+@{
+    var passos = ViewData["PrimeirosPassos"] as List<PassoInicial> ?? new();
+    var feitos = passos.Count(p => p.Feito);
+}
+@if (passos.Count > 0 && feitos < passos.Count)
+{
+    <div class="card shadow-sm mb-3 primeiros-passos" data-ocultavel="primeiros-passos">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Primeiros passos · @feitos de @passos.Count</span>
+            <button type="button" class="btn btn-sm btn-link text-muted" data-ocultar="primeiros-passos">Esconder</button>
+        </div>
+        <div class="card-body">
+            <div class="progress mb-3" role="progressbar" aria-label="Progresso" aria-valuenow="@feitos" aria-valuemin="0" aria-valuemax="@passos.Count" style="height: 6px;">
+                <div class="progress-bar bg-success" style="width: @(feitos * 100 / passos.Count)%"></div>
+            </div>
+            <ol class="passos-lista">
+                @foreach (var p in passos)
+                {
+                    <li class="@(p.Feito ? "feito" : "")">
+                        <span class="passo-marca" aria-hidden="true">@(p.Feito ? "✓" : "")</span>
+                        <span class="flex-grow-1">
+                            @if (p.Feito)
+                            {
+                                <span class="fw-semibold">@p.Titulo</span>
+                            }
+                            else
+                            {
+                                <a asp-controller="@p.Controller" asp-action="@p.Action" class="fw-semibold">@p.Titulo</a>
+                            }
+                            <span class="small text-muted d-block">@p.Descricao</span>
+                        </span>
+                    </li>
+                }
+            </ol>
+        </div>
+    </div>
+}
+
 @if (agendaHoje.Count > 0)
 {
     <a asp-controller="Agenda" asp-action="Index" asp-route-dias="7" class="painel-agenda mb-3">

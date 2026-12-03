@@ -94,6 +94,15 @@
                 </header>
 
                 <main role="main" class="app-conteudo">
+                    @if (SistemaGranja.Web.Demonstracao.ServicoDeDemonstracao.EhDemonstracao(User))
+                    {
+                        <div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <span><strong>Demonstração:</strong> dados de exemplo, apagados em 24 horas. @(Context.Request.Query["demonstracao"] == "bloqueado" ? "Essa opção não está disponível na demonstração." : "")</span>
+                            <form asp-area="" asp-controller="Demonstracao" asp-action="CriarConta" method="post">
+                                <button type="submit" class="btn btn-sm btn-agro">Criar minha conta grátis</button>
+                            </form>
+                        </div>
+                    }
                     @if (TempData["Erro"] is string mensagemErro)
                     {
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">

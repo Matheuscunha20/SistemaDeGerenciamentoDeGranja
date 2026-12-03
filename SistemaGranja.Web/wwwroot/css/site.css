@@ -1134,3 +1134,10 @@ a.selo:hover { filter: brightness(0.96); }
 .painel-agenda { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem; border-radius: .9rem; border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 .painel-agenda:hover { border-color: var(--aa-verde); color: inherit; }
 .painel-agenda-icone { display: inline-flex; padding: .55rem; border-radius: .7rem; background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }
+
+/* Primeiros passos (fazenda nova) */
+.passos-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.passos-lista li { display: flex; gap: .7rem; align-items: flex-start; }
+.passo-marca { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--bs-border-color); display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
+.passos-lista li.feito .passo-marca { background: var(--aa-verde); border-color: var(--aa-verde); color: #fff; }
+.passos-lista li.feito .fw-semibold { text-decoration: line-through; color: var(--bs-secondary-color); }

@@ -89,6 +89,8 @@ builder.Services.PostConfigure<ConfiguracaoEmail>(config =>
 });
 builder.Services.AddTransient<IEmailSender, EnviadorDeEmail>();
 builder.Services.AddHostedService<ResumoDiario>();
+builder.Services.AddScoped<SistemaGranja.Web.Demonstracao.ServicoDeDemonstracao>();
+builder.Services.AddHostedService<SistemaGranja.Web.Demonstracao.LimpezaDeDemonstracoes>();
 builder.Services.AddScoped<EmailsDaConta>();
 
 // ---------- Perfis de acesso ----------
@@ -160,6 +162,7 @@ builder.Services.AddScoped<IPesagemService, PesagemService>();
 builder.Services.AddScoped<IIndicadoresService, IndicadoresService>();
 builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
 builder.Services.AddScoped<IAgendaService, AgendaService>();
+builder.Services.AddScoped<IPrimeirosPassosService, PrimeirosPassosService>();
 builder.Services.AddScoped<SistemaGranja.Web.Relatorios.GeradorDeRelatorios>();
 
 var app = builder.Build();
@@ -243,6 +246,18 @@ app.Use(async (context, next) =>
     {
         await context.SignOutAsync(IdentityConstants.ApplicationScheme);
         context.Response.Redirect("/Identity/Account/Login");
+        return;
+    }
+    await next();
+});
+// Demonstração: sem trocar e-mail/senha e sem convidar pessoas (evita e-mails para terceiros)
+app.Use(async (context, next) =>
+{
+    if (SistemaGranja.Web.Demonstracao.ServicoDeDemonstracao.EhDemonstracao(context.User)
+        && (context.Request.Path.StartsWithSegments("/Identity/Account/Manage")
+            || (context.Request.Path.StartsWithSegments("/Equipe") && HttpMethods.IsPost(context.Request.Method))))
+    {
+        context.Response.Redirect("/?demonstracao=bloqueado");
         return;
     }
     await next();

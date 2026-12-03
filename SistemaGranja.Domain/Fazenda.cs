@@ -19,6 +19,9 @@ namespace SistemaGranja.Domain
         public bool ResumoDiarioAtivo { get; set; } = true;
         public DateTime? UltimoResumoEm { get; set; }
 
+        // Fazenda de demonstração (botão "Ver demonstração"): apagada automaticamente depois de 24 horas
+        public bool Demonstracao { get; set; }
+
         public Fazenda()
         {
             Nome = string.Empty;

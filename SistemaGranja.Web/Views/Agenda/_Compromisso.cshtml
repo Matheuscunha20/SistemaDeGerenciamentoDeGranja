@@ -1,0 +1,15 @@
+@model SistemaGranja.Services.Compromisso
+@{
+    var atrasado = Model.Atrasado(DateTime.Today);
+}
+<li>
+    <span class="selo @Model.Cor lista-painel-data">@Model.NomeDoTipo</span>
+    <span class="lista-painel-texto">
+        <a asp-controller="@Model.Controller" asp-action="@Model.Action" asp-all-route-data="Model.Rota()" class="fw-semibold">@Model.Titulo</a>
+        <span class="small @(atrasado ? "text-danger-emphasis" : "text-muted")">@Model.Detalhe@(atrasado ? $" · desde {Model.Data:dd/MM/yyyy}" : "")</span>
+    </span>
+    @if (Model.Valor.HasValue)
+    {
+        <span class="fw-semibold text-nowrap">@Model.Valor.Value.ToString("C")</span>
+    }
+</li>

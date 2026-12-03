@@ -32,5 +32,13 @@ namespace SistemaGranja.Services
             await _context.SaveChangesAsync();
             return null;
         }
+
+        public async Task AlterarResumoDiarioAsync(bool ativo)
+        {
+            var fazenda = await ObterAtualAsync();
+            if (fazenda == null || fazenda.ResumoDiarioAtivo == ativo) return;
+            fazenda.ResumoDiarioAtivo = ativo;
+            await _context.SaveChangesAsync();
+        }
     }
 }

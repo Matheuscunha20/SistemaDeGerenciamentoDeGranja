@@ -37,6 +37,26 @@
     </div>
 </div>
 
+@{
+    var agendaHoje = ViewData["AgendaHoje"] as List<Compromisso> ?? new();
+    var atrasadosAgenda = agendaHoje.Count(c => c.Atrasado(hoje));
+}
+@if (agendaHoje.Count > 0)
+{
+    <a asp-controller="Agenda" asp-action="Index" asp-route-dias="7" class="painel-agenda mb-3">
+        <span class="painel-agenda-icone">@Icones.Svg("agenda", 22)</span>
+        <span class="flex-grow-1">
+            <span class="fw-semibold d-block">@agendaHoje.Count @Plural(agendaHoje.Count, "tarefa", "tarefas") para hoje na agenda</span>
+            <span class="small text-muted">@string.Join(" · ", agendaHoje.Take(3).Select(c => c.Titulo))@(agendaHoje.Count > 3 ? "..." : "")</span>
+        </span>
+        @if (atrasadosAgenda > 0)
+        {
+            <span class="badge bg-danger">@atrasadosAgenda @Plural(atrasadosAgenda, "atrasada", "atrasadas")</span>
+        }
+        @Icones.Svg("seta", 18)
+    </a>
+}
+
 <section class="painel-avisos mb-4" aria-label="Avisos">
     <a class="aviso @(Model.VacinasAtrasadas > 0 ? "aviso-perigo" : "aviso-neutro")" asp-controller="Vacinacoes" asp-action="Index">
         <span class="aviso-titulo">@Icones.Svg("sanidade", 18) Vacinas atrasadas</span>

@@ -1129,3 +1129,8 @@ a.selo:hover { filter: brightness(0.96); }
 .indicador-titulo { font-size: .8rem; color: var(--bs-secondary-color); }
 .indicador-valor { font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .indicador-texto { font-size: .78rem; color: var(--bs-secondary-color); }
+
+/* Agenda de hoje no painel */
+.painel-agenda { display: flex; align-items: center; gap: .85rem; padding: .85rem 1rem; border-radius: .9rem; border: 1px solid var(--bs-border-color); background: var(--bs-body-bg); color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.painel-agenda:hover { border-color: var(--aa-verde); color: inherit; }
+.painel-agenda-icone { display: inline-flex; padding: .55rem; border-radius: .7rem; background: var(--bs-success-bg-subtle); color: var(--bs-success-text-emphasis); }

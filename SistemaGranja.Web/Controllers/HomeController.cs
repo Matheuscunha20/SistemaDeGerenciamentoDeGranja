@@ -1,3 +1,4 @@
+using SistemaGranja.Web.Identidade;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using SistemaGranja.Services;
@@ -9,9 +10,11 @@ namespace SistemaGranja.Web.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IPainelService _painelService;
+        private readonly IAgendaService _agenda;
 
-        public HomeController(ILogger<HomeController> logger, IPainelService painelService)
+        public HomeController(ILogger<HomeController> logger, IPainelService painelService, IAgendaService agenda)
         {
+            _agenda = agenda;
             _logger = logger;
             _painelService = painelService;
         }
@@ -22,6 +25,9 @@ namespace SistemaGranja.Web.Controllers
             if (User.Identity?.IsAuthenticated != true)
                 return View();
 
+            // Agenda de hoje (e atrasados) no topo do painel
+            var agenda = await _agenda.ObterAsync(DateTime.Today, 0, User.PodeGerenciar());
+            ViewData["AgendaHoje"] = agenda;
             return View("Painel", await _painelService.ObterResumoAsync());
         }
 

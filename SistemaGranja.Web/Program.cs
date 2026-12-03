@@ -88,6 +88,7 @@ builder.Services.PostConfigure<ConfiguracaoEmail>(config =>
         config.PastaDeTeste = Path.Combine(builder.Environment.ContentRootPath, "EmailsDeTeste");
 });
 builder.Services.AddTransient<IEmailSender, EnviadorDeEmail>();
+builder.Services.AddHostedService<ResumoDiario>();
 builder.Services.AddScoped<EmailsDaConta>();
 
 // ---------- Perfis de acesso ----------
@@ -158,6 +159,7 @@ builder.Services.AddScoped<ISaidaDeAnimaisService, SaidaDeAnimaisService>();
 builder.Services.AddScoped<IPesagemService, PesagemService>();
 builder.Services.AddScoped<IIndicadoresService, IndicadoresService>();
 builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
+builder.Services.AddScoped<IAgendaService, AgendaService>();
 
 var app = builder.Build();
 var logger = app.Logger;

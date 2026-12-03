@@ -13,6 +13,12 @@ namespace SistemaGranja.Web.Emails
         public string NomeRemetente { get; set; } = "AgroArca";
         public string PastaDeTeste { get; set; } = string.Empty;
 
+        // Endereço do sistema para os links do resumo diário (no Render vem de RENDER_EXTERNAL_URL)
+        public string EnderecoDoSite { get; set; } = string.Empty;
+
+        // Liga o envio do resumo diário (agenda do dia) para dono e gerentes
+        public bool ResumoDiario { get; set; } = true;
+
         public bool Configurado => !string.IsNullOrWhiteSpace(Servidor);
     }
 }

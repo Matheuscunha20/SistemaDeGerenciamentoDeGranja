@@ -29,6 +29,9 @@ public class FazendaController : Controller
         public string Nome { get; set; } = string.Empty;
 
         public DateTime DataCriacao { get; set; }
+
+        [Display(Name = "Receber o resumo diário da agenda por e-mail (dono e gerentes)")]
+        public bool ResumoDiarioAtivo { get; set; } = true;
     }
 
     // GET: Fazenda
@@ -36,7 +39,7 @@ public class FazendaController : Controller
     {
         var fazenda = await _fazendaService.ObterAtualAsync();
         if (fazenda == null) return NotFound();
-        return View(new DadosFazenda { Nome = fazenda.Nome, DataCriacao = fazenda.DataCriacao });
+        return View(new DadosFazenda { Nome = fazenda.Nome, DataCriacao = fazenda.DataCriacao, ResumoDiarioAtivo = fazenda.ResumoDiarioAtivo });
     }
 
     // POST: Fazenda
@@ -49,6 +52,7 @@ public class FazendaController : Controller
             var erro = await _fazendaService.RenomearAsync(dados.Nome);
             if (erro == null)
             {
+                await _fazendaService.AlterarResumoDiarioAsync(dados.ResumoDiarioAtivo);
                 // Atualiza o nome mostrado no menu sem precisar sair e entrar
                 var usuario = await _userManager.GetUserAsync(User);
                 if (usuario != null) await _signInManager.RefreshSignInAsync(usuario);

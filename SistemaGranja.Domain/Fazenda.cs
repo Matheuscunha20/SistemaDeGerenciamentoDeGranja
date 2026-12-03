@@ -15,6 +15,10 @@ namespace SistemaGranja.Domain
 
         public DateTime DataCriacao { get; set; }
 
+        // Resumo diário por e-mail (agenda do dia, atrasos) para o dono e os gerentes
+        public bool ResumoDiarioAtivo { get; set; } = true;
+        public DateTime? UltimoResumoEm { get; set; }
+
         public Fazenda()
         {
             Nome = string.Empty;

@@ -19,6 +19,11 @@
                         <input asp-for="Nome" class="form-control" placeholder="Ex.: Fazenda Boa Vista" autofocus />
                         <span asp-validation-for="Nome" class="text-danger"></span>
                     </div>
+                    <div class="form-check form-switch mb-3">
+                        <input asp-for="ResumoDiarioAtivo" class="form-check-input" role="switch" />
+                        <label asp-for="ResumoDiarioAtivo" class="form-check-label"></label>
+                        <div class="form-text">Todo dia de manhã, um e-mail com as tarefas do dia e as atrasadas (vacinas, partos, contas, estoque).</div>
+                    </div>
                     <p class="text-muted small">Cliente AgroArca desde @Model.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy").</p>
                     <button type="submit" class="btn btn-agro">Salvar</button>
                     <a asp-controller="Equipe" asp-action="Index" class="btn btn-outline-secondary">Gerenciar equipe</a>

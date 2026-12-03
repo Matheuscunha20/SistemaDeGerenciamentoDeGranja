@@ -7,5 +7,6 @@ namespace SistemaGranja.Services
     {
         Task<Fazenda?> ObterAtualAsync();
         Task<string?> RenomearAsync(string novoNome);
+        Task AlterarResumoDiarioAsync(bool ativo);
     }
 }

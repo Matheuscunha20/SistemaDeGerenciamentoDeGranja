@@ -486,6 +486,12 @@ namespace SistemaGranja.Data.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)");
 
+                    b.Property<bool>("ResumoDiarioAtivo")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("UltimoResumoEm")
+                        .HasColumnType("datetime(6)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Fazendas");

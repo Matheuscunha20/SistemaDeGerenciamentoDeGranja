@@ -1,0 +1,70 @@
+@model List<SistemaGranja.Services.Compromisso>
+@using SistemaGranja.Services
+
+@{
+    ViewData["Title"] = "Agenda";
+    var hoje = DateTime.Today;
+    var dias = (int)ViewData["Dias"]!;
+    var tipo = ViewData["Tipo"] as TipoCompromisso?;
+    var contagem = (Dictionary<TipoCompromisso, int>)ViewData["Contagem"]!;
+    var cultura = new System.Globalization.CultureInfo("pt-BR");
+    var atrasados = Model.Where(c => c.Atrasado(hoje)).ToList();
+    var porDia = Model.Where(c => !c.Atrasado(hoje)).GroupBy(c => c.Data.Date).OrderBy(g => g.Key).ToList();
+    string NomeDoDia(DateTime d) => d == hoje ? "Hoje" : d == hoje.AddDays(1) ? "Amanhã" : cultura.TextInfo.ToTitleCase(d.ToString("dddd, dd 'de' MMMM", cultura));
+    var filtros = new (TipoCompromisso? Tipo, string Nome)[] {
+        (null, "Tudo"), (TipoCompromisso.Vacina, "Vacinas"), (TipoCompromisso.Parto, "Partos"), (TipoCompromisso.Diagnostico, "Diagnósticos"),
+        (TipoCompromisso.Estoque, "Estoque"), (TipoCompromisso.VendaDeLote, "Vendas"), (TipoCompromisso.ContaAPagar, "A pagar"), (TipoCompromisso.ContaAReceber, "A receber") };
+}
+
+<div class="page-header">
+    <div>
+        <h1>Agenda</h1>
+        <p class="text-muted mb-0">O que precisa ser feito na fazenda, por dia.</p>
+    </div>
+    <div class="btn-group" role="group" aria-label="Período">
+        @foreach (var d in new[] { 7, 30, 90 })
+        {
+            <a asp-action="Index" asp-route-dias="@d" asp-route-tipo="@tipo" class="btn btn-sm @(d == dias ? "btn-agro" : "btn-outline-secondary")">@d dias</a>
+        }
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    @foreach (var f in filtros)
+    {
+        if (f.Tipo.HasValue && !contagem.ContainsKey(f.Tipo.Value)) continue;
+        var n = f.Tipo.HasValue ? contagem[f.Tipo.Value] : contagem.Values.Sum();
+        <a asp-action="Index" asp-route-dias="@dias" asp-route-tipo="@f.Tipo" class="btn btn-sm @(tipo == f.Tipo ? "btn-agro" : "btn-outline-secondary")">@f.Nome <span class="badge bg-body-secondary text-body ms-1">@n</span></a>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card shadow-sm"><div class="lista-vazia">Nada na agenda para os próximos @dias dias. Tudo em dia!</div></div>
+}
+
+@if (atrasados.Count > 0)
+{
+    <div class="card shadow-sm mb-3 border-danger-subtle">
+        <div class="card-header text-danger-emphasis fw-semibold">Atrasados (@atrasados.Count)</div>
+        <ul class="lista-painel p-3 mb-0">
+            @foreach (var c in atrasados)
+            {
+                <partial name="_Compromisso" model="c" />
+            }
+        </ul>
+    </div>
+}
+
+@foreach (var dia in porDia)
+{
+    <div class="card shadow-sm mb-3">
+        <div class="card-header fw-semibold @(dia.Key == hoje ? "text-success-emphasis" : "")">@NomeDoDia(dia.Key) <span class="small text-muted fw-normal">· @dia.Key.ToString("dd/MM")</span></div>
+        <ul class="lista-painel p-3 mb-0">
+            @foreach (var c in dia)
+            {
+                <partial name="_Compromisso" model="c" />
+            }
+        </ul>
+    </div>
+}

@@ -21,6 +21,7 @@ public class AnimaisController : Controller
     private readonly ISaudeService _saudeService;
     private readonly ISaidaDeAnimaisService _saidaService;
     private readonly IPesagemService _pesagemService;
+    private readonly IReproducaoService _reproducaoService;
 
     public static readonly string[] EstadosDeSaude = { "Saudável", "Em observação", "Em tratamento", "Em quarentena" };
 
@@ -32,8 +33,9 @@ public class AnimaisController : Controller
         IRacaService racaService,
         IVacinacaoService vacinacaoService,
         ISaudeService saudeService,
-        ISaidaDeAnimaisService saidaService, IPesagemService pesagemService)
+        ISaidaDeAnimaisService saidaService, IPesagemService pesagemService, IReproducaoService reproducaoService)
     {
+        _reproducaoService = reproducaoService;
         _pesagemService = pesagemService;
         _saidaService = saidaService;
         _animalService = animalService;
@@ -84,6 +86,8 @@ public class AnimaisController : Controller
         var pesagens = await _pesagemService.ObterDoAnimalAsync(animal.Id);
         ViewData["Pesagens"] = pesagens;
         ViewData["EvolucaoPeso"] = SistemaGranja.Services.CalculoDePeso.Evolucao(pesagens);
+        ViewData["Coberturas"] = await _reproducaoService.ObterDaFemeaAsync(animal.Id);
+        ViewData["Filhos"] = await _reproducaoService.ObterFilhosAsync(animal.Id);
         return View(animal);
     }
 
@@ -169,7 +173,7 @@ public class AnimaisController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("TagIdentificacao,Nome,RacaId,DataNascimento,Sexo,PesoAtual,StatusSaude,GalpaoId,LoteId")] Animal animal,
+        [Bind("TagIdentificacao,Nome,RacaId,DataNascimento,Sexo,PesoAtual,StatusSaude,GalpaoId,LoteId,MaeId,PaiId")] Animal animal,
         int? especieId)
     {
         LimparValidacaoDeNavegacao();
@@ -202,7 +206,7 @@ public class AnimaisController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
         int id,
-        [Bind("Id,TagIdentificacao,Nome,RacaId,DataNascimento,Sexo,PesoAtual,StatusSaude,GalpaoId,LoteId")] Animal animal,
+        [Bind("Id,TagIdentificacao,Nome,RacaId,DataNascimento,Sexo,PesoAtual,StatusSaude,GalpaoId,LoteId,MaeId,PaiId")] Animal animal,
         int? especieId)
     {
         if (id != animal.Id) return NotFound();
@@ -288,6 +292,9 @@ public class AnimaisController : Controller
         ModelState.Remove(nameof(Animal.Raca));
         ModelState.Remove(nameof(Animal.RegistrosSaude));
         ModelState.Remove(nameof(Animal.RegistrosVacinacao));
+        ModelState.Remove(nameof(Animal.Pesagens));
+        ModelState.Remove(nameof(Animal.Mae));
+        ModelState.Remove(nameof(Animal.Pai));
     }
 
     // Galpões com a ocupação no nome, ex.: "Galpão 1 (12/50)". Lotados ficam desabilitados,
@@ -343,5 +350,11 @@ public class AnimaisController : Controller
                 lotes.Insert(0, new SelectListItem($"{loteAtual.CodigoLote} (encerrado)", loteAtual.Id.ToString()));
         }
         ViewData["LoteId"] = lotes;
+
+        // Genealogia: mãe entre as fêmeas e pai entre os machos (também os que já saíram)
+        var genealogia = (await _animalService.ObterParaGenealogiaAsync()).Where(a => a.Id != animal.Id).ToList();
+        string Texto(Animal a) => a.TagIdentificacao + (string.IsNullOrEmpty(a.Nome) ? "" : $" - {a.Nome}") + (a.Ativo ? "" : " (fora do rebanho)");
+        ViewData["MaeId"] = new SelectList(genealogia.Where(a => ReproducaoService.EhFemea(a.Sexo)).Select(a => new { a.Id, Texto = Texto(a) }), "Id", "Texto", animal.MaeId);
+        ViewData["PaiId"] = new SelectList(genealogia.Where(a => !ReproducaoService.EhFemea(a.Sexo)).Select(a => new { a.Id, Texto = Texto(a) }), "Id", "Texto", animal.PaiId);
     }
 }

@@ -5,3 +5,9 @@
     <input asp-for="Nome" class="form-control" placeholder="Ex.: Bovino, Suíno, Ave" />
     <span asp-validation-for="Nome" class="text-danger"></span>
 </div>
+<div class="mb-3">
+    <label asp-for="DiasGestacao" class="form-label"></label>
+    <input asp-for="DiasGestacao" class="form-control" type="number" min="1" max="500" placeholder="Opcional. Ex.: 283 (bovino), 114 (suíno)" />
+    <div class="form-text">Usado para prever a data do parto na reprodução.</div>
+    <span asp-validation-for="DiasGestacao" class="text-danger"></span>
+</div>

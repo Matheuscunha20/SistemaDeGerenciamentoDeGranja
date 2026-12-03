@@ -48,6 +48,7 @@ namespace SistemaGranja.Data
         public DbSet<CategoriaFinanceira> CategoriasFinanceiras { get; set; }
         public DbSet<LancamentoFinanceiro> LancamentosFinanceiros { get; set; }
         public DbSet<Pesagem> Pesagens { get; set; }
+        public DbSet<Cobertura> Coberturas { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -134,6 +135,28 @@ namespace SistemaGranja.Data
                 .HasForeignKey(m => m.LoteId)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            // Genealogia: excluir a mãe ou o pai só apaga o vínculo
+            builder.Entity<Animal>()
+                .HasOne(a => a.Mae).WithMany()
+                .HasForeignKey(a => a.MaeId).IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+            builder.Entity<Animal>()
+                .HasOne(a => a.Pai).WithMany()
+                .HasForeignKey(a => a.PaiId).IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Reprodução: excluir a fêmea apaga as coberturas dela; excluir o macho só apaga o vínculo
+            builder.Entity<Cobertura>()
+                .HasOne(c => c.Femea).WithMany()
+                .HasForeignKey(c => c.FemeaId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.Entity<Cobertura>()
+                .HasOne(c => c.Macho).WithMany()
+                .HasForeignKey(c => c.MachoId).IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+            builder.Entity<Cobertura>().Property(c => c.ReprodutorExterno).HasMaxLength(120);
+            builder.Entity<Cobertura>().Property(c => c.Observacoes).HasMaxLength(500);
 
             // Pesagens: excluir o animal apaga o histórico de peso dele
             builder.Entity<Pesagem>()

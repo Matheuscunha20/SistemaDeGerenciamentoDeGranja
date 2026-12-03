@@ -31,7 +31,7 @@ public class EspeciesController : Controller
     // POST: Especies/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Nome")] Especie especie)
+    public async Task<IActionResult> Create([Bind("Nome,DiasGestacao")] Especie especie)
     {
         ModelState.Remove(nameof(Especie.Racas));
         await ValidarAsync(especie);
@@ -55,7 +55,7 @@ public class EspeciesController : Controller
     // POST: Especies/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,Nome")] Especie especie)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,DiasGestacao")] Especie especie)
     {
         if (id != especie.Id) return NotFound();
 

@@ -157,6 +157,7 @@ builder.Services.AddScoped<IFinanceiroService, FinanceiroService>();
 builder.Services.AddScoped<ISaidaDeAnimaisService, SaidaDeAnimaisService>();
 builder.Services.AddScoped<IPesagemService, PesagemService>();
 builder.Services.AddScoped<IIndicadoresService, IndicadoresService>();
+builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
 
 var app = builder.Build();
 var logger = app.Logger;

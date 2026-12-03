@@ -1,0 +1,122 @@
+@model List<SistemaGranja.Domain.Cobertura>
+@using SistemaGranja.Domain
+
+@{
+    ViewData["Title"] = "Reprodução";
+    var aba = (string)ViewData["Aba"]!;
+    var ind = (SistemaGranja.Services.IndicadoresReprodutivos)ViewData["Indicadores"]!;
+    var br = new System.Globalization.CultureInfo("pt-BR");
+    var hoje = DateTime.Today;
+}
+
+<div class="page-header">
+    <h1>Reprodução</h1>
+    <a asp-action="Create" class="btn btn-agro">+ Registrar cobertura</a>
+</div>
+
+<section class="painel-avisos mb-4" aria-label="Resumo da reprodução">
+    <div class="aviso aviso-neutro">
+        <span class="aviso-titulo">Aguardando diagnóstico</span>
+        <span class="aviso-numero">@ind.AguardandoDiagnostico</span>
+    </div>
+    <div class="aviso aviso-sucesso">
+        <span class="aviso-titulo">Prenhes</span>
+        <span class="aviso-numero">@ind.PrenhesAgora</span>
+        <span class="aviso-texto">@ind.PartosProximos30Dias parto(s) nos próximos 30 dias</span>
+    </div>
+    <div class="aviso aviso-neutro">
+        <span class="aviso-titulo">Taxa de prenhez (12 meses)</span>
+        <span class="aviso-numero">@(ind.TaxaDePrenhez?.ToString("P0", br) ?? "—")</span>
+        <span class="aviso-texto">@ind.Prenhes de @ind.Diagnosticadas diagnosticadas</span>
+    </div>
+    <div class="aviso aviso-neutro">
+        <span class="aviso-titulo">Nascimentos (12 meses)</span>
+        <span class="aviso-numero">@ind.NascidosVivos</span>
+        <span class="aviso-texto">@ind.Partos parto(s)@(ind.NascidosMortos > 0 ? $" · {ind.NascidosMortos} natimorto(s)" : "")</span>
+    </div>
+</section>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><a class="nav-link @(aba == "andamento" ? "active" : "")" asp-action="Index" asp-route-aba="andamento">Em andamento</a></li>
+    <li class="nav-item"><a class="nav-link @(aba == "historico" ? "active" : "")" asp-action="Index" asp-route-aba="historico">Partos e vazias</a></li>
+</ul>
+
+<div class="card shadow-sm">
+    @if (Model.Count == 0)
+    {
+        <div class="lista-vazia">
+            @(aba == "andamento" ? "Nenhuma cobertura em andamento." : "Nenhum parto ou diagnóstico negativo registrado.")
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tabela-cartoes table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Fêmea</th>
+                        <th>Cobertura</th>
+                        <th>Reprodutor</th>
+                        <th>Situação</th>
+                        <th>@(aba == "andamento" ? "Parto previsto" : "Parto")</th>
+                        <th class="text-end">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var c in Model)
+                {
+                    var reprodutor = c.Macho?.TagIdentificacao ?? (string.IsNullOrEmpty(c.ReprodutorExterno) ? "—" : c.ReprodutorExterno);
+                    var atrasado = c.EmAndamento && c.PartoPrevisto.HasValue && c.PartoPrevisto.Value < hoje;
+                    <tr>
+                        <td><a asp-controller="Animais" asp-action="Details" asp-route-id="@c.FemeaId" class="fw-semibold">@c.Femea?.TagIdentificacao</a></td>
+                        <td>@c.Data.ToString("dd/MM/yyyy") <span class="small text-muted">· @c.Tipo.NomeExibicao()</span></td>
+                        <td>@reprodutor</td>
+                        <td><span class="badge @c.Situacao.CorExibicao()">@c.Situacao.NomeExibicao()</span></td>
+                        <td class="@(atrasado ? "text-danger fw-semibold" : "")">
+                            @if (c.DataParto.HasValue)
+                            {
+                                @c.DataParto.Value.ToString("dd/MM/yyyy") <span class="small text-muted">· @c.NascidosVivos vivo(s)</span>
+                            }
+                            else
+                            {
+                                @(c.PartoPrevisto?.ToString("dd/MM/yyyy") ?? "—")
+                                @if (c.PartoPrevisto.HasValue && c.EmAndamento)
+                                {
+                                    var dias = (c.PartoPrevisto.Value - hoje).Days;
+                                    <span class="small @(atrasado ? "" : "text-muted")">· @(dias >= 0 ? $"em {dias} dias" : $"{-dias} dias atrasado")</span>
+                                }
+                            }
+                        </td>
+                        <td class="text-end">
+                            <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                                @if (c.Situacao == SituacaoReprodutiva.AguardandoDiagnostico)
+                                {
+                                    <form asp-action="Diagnostico" asp-route-id="@c.Id" method="post">
+                                        <input type="hidden" name="resultado" value="@ResultadoPrenhez.Prenhe" />
+                                        <button class="btn btn-sm btn-outline-success">Prenhe</button>
+                                    </form>
+                                    <form asp-action="Diagnostico" asp-route-id="@c.Id" method="post">
+                                        <input type="hidden" name="resultado" value="@ResultadoPrenhez.Vazia" />
+                                        <button class="btn btn-sm btn-outline-secondary">Vazia</button>
+                                    </form>
+                                }
+                                @if (c.EmAndamento)
+                                {
+                                    <a asp-action="Parto" asp-route-id="@c.Id" class="btn btn-sm btn-agro">Registrar parto</a>
+                                }
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                                @if (User.PodeGerenciar())
+                                {
+                                    <form asp-action="Delete" asp-route-id="@c.Id" method="post" onsubmit="return confirm('Excluir este registro de reprodução?');">
+                                        <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

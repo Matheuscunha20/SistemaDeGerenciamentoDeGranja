@@ -264,12 +264,18 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int?>("LoteId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("MaeId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("MotivoSaida")
                         .HasColumnType("int");
 
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int?>("PaiId")
+                        .HasColumnType("int");
 
                     b.Property<double>("PesoAtual")
                         .HasColumnType("double");
@@ -299,6 +305,10 @@ namespace SistemaGranja.Data.Migrations
                     b.HasIndex("GalpaoId");
 
                     b.HasIndex("LoteId");
+
+                    b.HasIndex("MaeId");
+
+                    b.HasIndex("PaiId");
 
                     b.HasIndex("RacaId");
 
@@ -331,6 +341,69 @@ namespace SistemaGranja.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("CategoriasFinanceiras");
+                });
+
+            modelBuilder.Entity("SistemaGranja.Domain.Cobertura", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DataDiagnostico")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("DataParto")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Diagnostico")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FazendaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FemeaId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MachoId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("NascidosMortos")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("NascidosVivos")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Observacoes")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("varchar(500)");
+
+                    b.Property<DateTime?>("PartoPrevisto")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ReprodutorExterno")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FazendaId");
+
+                    b.HasIndex("FemeaId");
+
+                    b.HasIndex("MachoId");
+
+                    b.ToTable("Coberturas");
                 });
 
             modelBuilder.Entity("SistemaGranja.Domain.Convite", b =>
@@ -378,6 +451,9 @@ namespace SistemaGranja.Data.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DiasGestacao")
                         .HasColumnType("int");
 
                     b.Property<int>("FazendaId")
@@ -974,6 +1050,16 @@ namespace SistemaGranja.Data.Migrations
                         .WithMany("Animais")
                         .HasForeignKey("LoteId");
 
+                    b.HasOne("SistemaGranja.Domain.Animal", "Mae")
+                        .WithMany()
+                        .HasForeignKey("MaeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("SistemaGranja.Domain.Animal", "Pai")
+                        .WithMany()
+                        .HasForeignKey("PaiId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("SistemaGranja.Domain.Raca", "Raca")
                         .WithMany("Animais")
                         .HasForeignKey("RacaId")
@@ -982,6 +1068,10 @@ namespace SistemaGranja.Data.Migrations
                     b.Navigation("Galpao");
 
                     b.Navigation("Lote");
+
+                    b.Navigation("Mae");
+
+                    b.Navigation("Pai");
 
                     b.Navigation("Raca");
                 });
@@ -993,6 +1083,30 @@ namespace SistemaGranja.Data.Migrations
                         .HasForeignKey("FazendaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("SistemaGranja.Domain.Cobertura", b =>
+                {
+                    b.HasOne("SistemaGranja.Domain.Fazenda", null)
+                        .WithMany()
+                        .HasForeignKey("FazendaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SistemaGranja.Domain.Animal", "Femea")
+                        .WithMany()
+                        .HasForeignKey("FemeaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SistemaGranja.Domain.Animal", "Macho")
+                        .WithMany()
+                        .HasForeignKey("MachoId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Femea");
+
+                    b.Navigation("Macho");
                 });
 
             modelBuilder.Entity("SistemaGranja.Domain.Convite", b =>

@@ -107,3 +107,24 @@
         </div>
     </div>
 </div>
+<details class="mb-3" @(Model?.MaeId != null || Model?.PaiId != null ? "open" : "")>
+    <summary class="fw-semibold mb-2">Genealogia (mãe e pai)</summary>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="MaeId" class="form-label"></label>
+                <select asp-for="MaeId" class="form-select" asp-items="ViewBag.MaeId">
+                    <option value="">-- Não informada --</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="PaiId" class="form-label"></label>
+                <select asp-for="PaiId" class="form-select" asp-items="ViewBag.PaiId">
+                    <option value="">-- Não informado --</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</details>

@@ -31,6 +31,11 @@ namespace SistemaGranja.Domain
         [Display(Name = "Situação")]
         public bool Ativo { get; set; }
 
+        // Peso em que os animais do lote serão vendidos: usado para prever a data de venda
+        [Display(Name = "Peso de venda (kg)")]
+        [Range(0.1, 5000, ErrorMessage = "O peso deve estar entre {1} e {2} kg.")]
+        public double? PesoAlvoKg { get; set; }
+
         public virtual ICollection<Animal> Animais { get; set; }
 
         public Lote()

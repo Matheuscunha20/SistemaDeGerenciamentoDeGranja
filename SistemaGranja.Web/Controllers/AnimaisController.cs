@@ -20,6 +20,7 @@ public class AnimaisController : Controller
     private readonly IVacinacaoService _vacinacaoService;
     private readonly ISaudeService _saudeService;
     private readonly ISaidaDeAnimaisService _saidaService;
+    private readonly IPesagemService _pesagemService;
 
     public static readonly string[] EstadosDeSaude = { "Saudável", "Em observação", "Em tratamento", "Em quarentena" };
 
@@ -31,8 +32,9 @@ public class AnimaisController : Controller
         IRacaService racaService,
         IVacinacaoService vacinacaoService,
         ISaudeService saudeService,
-        ISaidaDeAnimaisService saidaService)
+        ISaidaDeAnimaisService saidaService, IPesagemService pesagemService)
     {
+        _pesagemService = pesagemService;
         _saidaService = saidaService;
         _animalService = animalService;
         _galpaoService = galpaoService;
@@ -79,6 +81,9 @@ public class AnimaisController : Controller
 
         ViewData["Vacinacoes"] = (await _vacinacaoService.ObterHistoricoAsync(animalId: animal.Id)).ToList();
         ViewData["OcorrenciasSaude"] = (await _saudeService.ObterHistoricoAsync(animalId: animal.Id)).ToList();
+        var pesagens = await _pesagemService.ObterDoAnimalAsync(animal.Id);
+        ViewData["Pesagens"] = pesagens;
+        ViewData["EvolucaoPeso"] = SistemaGranja.Services.CalculoDePeso.Evolucao(pesagens);
         return View(animal);
     }
 

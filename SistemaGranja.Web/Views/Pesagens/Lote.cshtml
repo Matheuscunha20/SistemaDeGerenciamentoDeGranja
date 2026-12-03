@@ -1,0 +1,64 @@
+@model SistemaGranja.Domain.Lote
+
+@{
+    ViewData["Title"] = "Pesar o lote " + Model.CodigoLote;
+    var evolucao = (SistemaGranja.Services.EvolucaoDoLote)ViewData["Evolucao"]!;
+    var animais = Model.Animais.OrderBy(a => a.TagIdentificacao).ToList();
+}
+
+<div class="page-header">
+    <div>
+        <h1>Pesar o lote @Model.CodigoLote</h1>
+        <p class="text-muted mb-0">Digite o peso de cada animal. Quem ficar em branco não é pesado agora.</p>
+    </div>
+    <a asp-controller="Lotes" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Voltar ao lote</a>
+</div>
+
+<form asp-action="Lote" asp-route-id="@Model.Id" method="post">
+    <div class="card shadow-sm mb-3">
+        <div class="card-body row g-3">
+            <div class="col-sm-4">
+                <label for="data" class="form-label">Data da pesagem</label>
+                <input type="date" id="data" name="data" class="form-control" value="@(((DateTime)ViewData["Data"]!).ToString("yyyy-MM-dd"))" max="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div class="col-sm-8">
+                <label for="observacoes" class="form-label">Observações</label>
+                <input type="text" id="observacoes" name="observacoes" maxlength="300" class="form-control" placeholder="Opcional" />
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table tabela-cartoes table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Brinco / Tag</th>
+                        <th>Último peso</th>
+                        <th>Pesado em</th>
+                        <th style="width: 180px;">Peso hoje (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var animal in animais)
+                {
+                    evolucao.UltimaPesagemPorAnimal.TryGetValue(animal.Id, out var ultima);
+                    <tr>
+                        <td><span class="fw-semibold">@animal.TagIdentificacao</span> @(string.IsNullOrEmpty(animal.Nome) ? "" : "· " + animal.Nome)</td>
+                        <td>@(animal.PesoAtual > 0 ? animal.PesoAtual.ToString("N1") + " kg" : "—")</td>
+                        <td>@(ultima?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td>
+                            <input type="text" inputmode="decimal" name="pesos[@animal.Id]" class="form-control" aria-label="Peso de @animal.TagIdentificacao" placeholder="kg" autocomplete="off" />
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-agro btn-lg">Salvar pesagens</button>
+        <a asp-controller="Lotes" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+    </div>
+</form>

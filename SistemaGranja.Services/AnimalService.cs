@@ -82,6 +82,18 @@ namespace SistemaGranja.Services
                 throw new ArgumentNullException(nameof(animal));
             animal.TagIdentificacao = animal.TagIdentificacao.Trim();
             _context.Animais.Add(animal);
+
+            // O peso do cadastro já é a primeira pesagem do histórico
+            if (animal.PesoAtual > 0)
+                _context.Pesagens.Add(new Pesagem
+                {
+                    Animal = animal,
+                    Data = DateTime.Today,
+                    PesoKg = animal.PesoAtual,
+                    Observacoes = "Peso no cadastro",
+                    CriadoEm = DateTime.Now
+                });
+
             await _context.SaveChangesAsync();
         }
 
@@ -94,7 +106,7 @@ namespace SistemaGranja.Services
             // A tela de edição não mexe na saída do rebanho: mantém o que está gravado
             var gravado = await _context.Animais.AsNoTracking()
                 .Where(a => a.Id == animal.Id)
-                .Select(a => new { a.Ativo, a.DataSaida, a.MotivoSaida, a.ValorVenda })
+                .Select(a => new { a.Ativo, a.DataSaida, a.MotivoSaida, a.ValorVenda, a.PesoAtual })
                 .FirstOrDefaultAsync();
             if (gravado != null)
             {
@@ -102,6 +114,17 @@ namespace SistemaGranja.Services
                 animal.DataSaida = gravado.DataSaida;
                 animal.MotivoSaida = gravado.MotivoSaida;
                 animal.ValorVenda = gravado.ValorVenda;
+
+                // Peso alterado na edição: entra no histórico como pesagem de hoje
+                if (animal.PesoAtual > 0 && Math.Abs(animal.PesoAtual - gravado.PesoAtual) > 0.0001)
+                    _context.Pesagens.Add(new Pesagem
+                    {
+                        AnimalId = animal.Id,
+                        Data = DateTime.Today,
+                        PesoKg = animal.PesoAtual,
+                        Observacoes = "Peso alterado no cadastro",
+                        CriadoEm = DateTime.Now
+                    });
             }
 
             _context.Animais.Update(animal);

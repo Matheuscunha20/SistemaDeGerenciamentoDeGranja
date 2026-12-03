@@ -24,6 +24,10 @@
         {
             <a asp-action="AdicionarAnimais" asp-route-id="@Model.Id" class="btn btn-agro">+ Adicionar animais</a>
         }
+        @if (animais.Count > 0)
+        {
+            <a asp-controller="Pesagens" asp-action="Lote" asp-route-id="@Model.Id" class="btn btn-outline-primary">Pesar o lote</a>
+        }
         @if (User.PodeGerenciar())
         {
             if (animais.Count > 0)
@@ -72,6 +76,59 @@
     <p class="text-muted">@Model.Descricao</p>
 }
 
+@{
+    var evolucao = ViewData["Evolucao"] as SistemaGranja.Services.EvolucaoDoLote;
+}
+@if (evolucao != null && animais.Count > 0)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Ganho de peso</span>
+            <a asp-controller="Pesagens" asp-action="Lote" asp-route-id="@Model.Id" class="btn btn-sm btn-agro">Pesar o lote</a>
+        </div>
+        <div class="card-body">
+            <section class="painel-avisos mb-3" aria-label="Ganho de peso do lote">
+                <div class="aviso aviso-neutro">
+                    <span class="aviso-titulo">Ganho médio diário</span>
+                    <span class="aviso-numero indicador-gmd">@(evolucao.GmdMedio.HasValue ? evolucao.GmdMedio.Value.ToString("N3") + " kg/dia" : "—")</span>
+                    <span class="aviso-texto">@(evolucao.GmdMedio.HasValue ? "Média dos animais com 2 ou mais pesagens" : "Precisa de 2 pesagens por animal")</span>
+                </div>
+                <div class="aviso aviso-neutro">
+                    <span class="aviso-titulo">Peso de venda</span>
+                    <span class="aviso-numero">@(evolucao.PesoAlvoKg.HasValue ? evolucao.PesoAlvoKg.Value.ToString("N0") + " kg" : "—")</span>
+                    @if (!evolucao.PesoAlvoKg.HasValue && User.PodeGerenciar())
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="aviso-texto">Definir peso de venda</a>
+                    }
+                </div>
+                <div class="aviso @(evolucao.PesoDeVendaAtingido ? "aviso-sucesso" : "aviso-neutro")">
+                    <span class="aviso-titulo">Previsão de venda</span>
+                    @if (evolucao.PesoDeVendaAtingido)
+                    {
+                        <span class="aviso-numero">Pronto</span>
+                        <span class="aviso-texto">Peso médio já chegou ao peso de venda</span>
+                    }
+                    else if (evolucao.PrevisaoDeVenda.HasValue)
+                    {
+                        <span class="aviso-numero">@evolucao.PrevisaoDeVenda.Value.ToString("dd/MM/yyyy")</span>
+                        <span class="aviso-texto">Faltam cerca de @evolucao.DiasParaOPesoDeVenda dias</span>
+                    }
+                    else
+                    {
+                        <span class="aviso-numero">—</span>
+                        <span class="aviso-texto">@(evolucao.PesoAlvoKg.HasValue ? "Faltam pesagens para calcular" : "Defina o peso de venda do lote")</span>
+                    }
+                </div>
+            </section>
+            @if (evolucao.PesoMedioPorData.Count > 1)
+            {
+                <div class="small text-muted mb-1">Peso médio do lote em cada pesagem (kg)</div>
+                @GraficoDePeso.Svg(evolucao.PesoMedioPorData)
+            }
+        </div>
+    </div>
+}
+
 <div class="card shadow-sm">
     <div class="card-header fw-semibold">Animais do lote</div>
     @if (animais.Count == 0)
@@ -96,6 +153,7 @@
                         <th>Sexo</th>
                         <th>Idade</th>
                         <th>Peso (kg)</th>
+                        <th>GMD (kg/dia)</th>
                         <th>Galpão</th>
                         <th class="text-end">Ações</th>
                     </tr>
@@ -110,6 +168,12 @@
                         <td>@animal.Sexo</td>
                         <td>@animal.IdadeDescricao</td>
                         <td>@animal.PesoAtual.ToString("N2")</td>
+                        @{
+                            double? gmdAnimal = null;
+                            evolucao?.GmdPorAnimal.TryGetValue(animal.Id, out gmdAnimal);
+                            var abaixo = gmdAnimal.HasValue && evolucao?.GmdMedio is double media && media > 0 && gmdAnimal.Value < media * 0.7;
+                        }
+                        <td class="indicador-gmd @(abaixo ? "text-danger fw-semibold" : "")" title="@(abaixo ? "Ganhando bem menos que a média do lote" : "")">@(gmdAnimal?.ToString("N3") ?? "—")</td>
                         <td>@(animal.Galpao?.NomeOuNumero ?? "—")</td>
                         <td class="text-end">
                             <form asp-action="RemoverAnimal" asp-route-id="@Model.Id" asp-route-animalId="@animal.Id" method="post" class="d-inline"

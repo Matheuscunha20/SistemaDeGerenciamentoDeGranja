@@ -47,6 +47,7 @@ namespace SistemaGranja.Data
         public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
         public DbSet<CategoriaFinanceira> CategoriasFinanceiras { get; set; }
         public DbSet<LancamentoFinanceiro> LancamentosFinanceiros { get; set; }
+        public DbSet<Pesagem> Pesagens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -125,6 +126,20 @@ namespace SistemaGranja.Data
                 .HasForeignKey(l => l.MovimentacaoEstoqueId)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            // Pesagens: excluir o animal apaga o histórico de peso dele
+            builder.Entity<Pesagem>()
+                .HasOne(p => p.Animal)
+                .WithMany(a => a.Pesagens)
+                .HasForeignKey(p => p.AnimalId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<Pesagem>()
+                .Property(p => p.Observacoes)
+                .HasMaxLength(300);
+
+            builder.Entity<Pesagem>()
+                .HasIndex(p => new { p.AnimalId, p.Data });
 
             ConfigurarSeparacaoPorFazenda(builder);
         }

@@ -21,12 +21,14 @@ mkdir -p "$PASTA"
 ARQUIVO="$PASTA/agroarca-$(date -u +%Y-%m-%d-%H%M).sql.gz.enc"
 
 # A senha do banco vai por variável de ambiente, nunca aparece no log
+# Sem --single-transaction: o TiDB não aceita os "savepoints" que ela usa.
+# O backup roda de madrugada, quando ninguém está lançando dados.
 export MYSQL_PWD="${BANCO_SENHA:-}"
 
 mysqldump \
   --host="$BANCO_HOST" --port="$PORTA" --user="$BANCO_USUARIO" \
   --ssl-mode="$SSL" \
-  --single-transaction --skip-lock-tables --no-tablespaces \
+  --skip-lock-tables --no-tablespaces \
   --set-gtid-purged=OFF --column-statistics=0 \
   --skip-routines --triggers \
   --databases "$NOME" \

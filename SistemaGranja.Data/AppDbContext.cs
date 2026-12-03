@@ -127,6 +127,14 @@ namespace SistemaGranja.Data
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.SetNull);
 
+            // Consumo de ração do lote: se o lote for excluído, a movimentação continua sem ele
+            builder.Entity<MovimentacaoEstoqueAlimento>()
+                .HasOne(m => m.Lote)
+                .WithMany()
+                .HasForeignKey(m => m.LoteId)
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.SetNull);
+
             // Pesagens: excluir o animal apaga o histórico de peso dele
             builder.Entity<Pesagem>()
                 .HasOne(p => p.Animal)

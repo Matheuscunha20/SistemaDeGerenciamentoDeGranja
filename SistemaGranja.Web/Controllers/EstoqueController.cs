@@ -15,9 +15,11 @@ public class EstoqueController : Controller
     private readonly IEstoqueService _estoqueService;
     private readonly ITipoAlimentoService _tipoAlimentoService;
     private readonly IFuncionarioService _funcionarioService;
+    private readonly ILoteService _loteService;
 
-    public EstoqueController(IEstoqueService estoqueService, ITipoAlimentoService tipoAlimentoService, IFuncionarioService funcionarioService)
+    public EstoqueController(IEstoqueService estoqueService, ITipoAlimentoService tipoAlimentoService, IFuncionarioService funcionarioService, ILoteService loteService)
     {
+        _loteService = loteService;
         _estoqueService = estoqueService;
         _tipoAlimentoService = tipoAlimentoService;
         _funcionarioService = funcionarioService;
@@ -43,12 +45,13 @@ public class EstoqueController : Controller
     }
 
     // GET: Estoque/Create?tipoAlimentoId=1&tipo=EntradaCompra
-    public async Task<IActionResult> Create(int? tipoAlimentoId, TipoMovimentacaoEstoque? tipo)
+    public async Task<IActionResult> Create(int? tipoAlimentoId, TipoMovimentacaoEstoque? tipo, int? loteId)
     {
         var movimentacao = new MovimentacaoEstoqueAlimento
         {
             TipoAlimentoId = tipoAlimentoId ?? 0,
-            TipoMovimentacao = tipo ?? TipoMovimentacaoEstoque.EntradaCompra
+            TipoMovimentacao = tipo ?? (loteId.HasValue ? TipoMovimentacaoEstoque.SaidaConsumo : TipoMovimentacaoEstoque.EntradaCompra),
+            LoteId = loteId
         };
 
         await CarregarListasAsync(movimentacao);
@@ -59,7 +62,7 @@ public class EstoqueController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("TipoAlimentoId,DataMovimentacao,TipoMovimentacao,Quantidade,PrecoUnitario,FornecedorOuDestino,NotaFiscal,FuncionarioId,Observacoes")] MovimentacaoEstoqueAlimento movimentacao,
+        [Bind("TipoAlimentoId,DataMovimentacao,TipoMovimentacao,Quantidade,PrecoUnitario,FornecedorOuDestino,NotaFiscal,FuncionarioId,Observacoes,LoteId")] MovimentacaoEstoqueAlimento movimentacao,
         bool lancarNoFinanceiro = false, bool despesaPaga = false)
     {
         // Funcionário não vê o financeiro: a compra dele vai como conta a pagar, para o dono/gerente conferir
@@ -103,7 +106,7 @@ public class EstoqueController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id,
-        [Bind("Id,TipoAlimentoId,DataMovimentacao,TipoMovimentacao,Quantidade,PrecoUnitario,FornecedorOuDestino,NotaFiscal,FuncionarioId,Observacoes")] MovimentacaoEstoqueAlimento movimentacao)
+        [Bind("Id,TipoAlimentoId,DataMovimentacao,TipoMovimentacao,Quantidade,PrecoUnitario,FornecedorOuDestino,NotaFiscal,FuncionarioId,Observacoes,LoteId")] MovimentacaoEstoqueAlimento movimentacao)
     {
         if (id != movimentacao.Id) return NotFound();
 
@@ -182,6 +185,10 @@ public class EstoqueController : Controller
 
     private async Task ValidarAsync(MovimentacaoEstoqueAlimento movimentacao)
     {
+        // Lote só vale para saída por consumo
+        if (movimentacao.TipoMovimentacao != TipoMovimentacaoEstoque.SaidaConsumo)
+            movimentacao.LoteId = null;
+
         if (movimentacao.DataMovimentacao.Date > DateTime.Today)
             ModelState.AddModelError(nameof(MovimentacaoEstoqueAlimento.DataMovimentacao), "A data não pode ser no futuro.");
 
@@ -204,6 +211,7 @@ public class EstoqueController : Controller
     {
         ModelState.Remove(nameof(MovimentacaoEstoqueAlimento.TipoAlimento));
         ModelState.Remove(nameof(MovimentacaoEstoqueAlimento.Funcionario));
+        ModelState.Remove(nameof(MovimentacaoEstoqueAlimento.Lote));
     }
 
     private async Task CarregarListasAsync(MovimentacaoEstoqueAlimento movimentacao)
@@ -219,5 +227,9 @@ public class EstoqueController : Controller
             if (quemRegistrou != null) funcionarios.Insert(0, quemRegistrou);
         }
         ViewData["Funcionarios"] = new SelectList(funcionarios, "Id", "NomeCompleto", movimentacao.FuncionarioId);
+
+        // Lotes ativos, mais o lote já escolhido (caso tenha sido encerrado)
+        var lotes = (await _loteService.ObterTodosAsync()).Where(l => l.Ativo || l.Id == movimentacao.LoteId).ToList();
+        ViewData["Lotes"] = new SelectList(lotes, "Id", "CodigoLote", movimentacao.LoteId);
     }
 }

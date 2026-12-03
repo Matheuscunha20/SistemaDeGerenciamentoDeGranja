@@ -13,6 +13,7 @@
     if (!tipo || !alimento) return;
 
     var ENTRADA_COMPRA = '1';
+    var SAIDA_CONSUMO = '2';
     var numero = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     var moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -32,6 +33,8 @@
             : '';
 
         var ehCompra = tipo.value === ENTRADA_COMPRA;
+        var campoLote = document.getElementById('campoLote');
+        if (campoLote) campoLote.style.display = tipo.value === SAIDA_CONSUMO ? '' : 'none';
         camposCompra.style.display = ehCompra ? '' : 'none';
         var blocoFinanceiro = document.getElementById('lancarNoFinanceiroBloco');
         if (blocoFinanceiro) blocoFinanceiro.style.display = ehCompra ? '' : 'none';

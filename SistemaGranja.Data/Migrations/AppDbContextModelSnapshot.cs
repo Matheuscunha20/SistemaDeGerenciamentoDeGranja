@@ -614,6 +614,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int?>("FuncionarioId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("LoteId")
+                        .HasColumnType("int");
+
                     b.Property<string>("NotaFiscal")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -643,6 +646,8 @@ namespace SistemaGranja.Data.Migrations
                     b.HasIndex("FazendaId");
 
                     b.HasIndex("FuncionarioId");
+
+                    b.HasIndex("LoteId");
 
                     b.HasIndex("TipoAlimentoId");
 
@@ -1078,6 +1083,11 @@ namespace SistemaGranja.Data.Migrations
                         .WithMany("MovimentacoesEstoqueRegistradas")
                         .HasForeignKey("FuncionarioId");
 
+                    b.HasOne("SistemaGranja.Domain.Lote", "Lote")
+                        .WithMany()
+                        .HasForeignKey("LoteId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("SistemaGranja.Domain.TipoAlimento", "TipoAlimento")
                         .WithMany("MovimentacoesEstoque")
                         .HasForeignKey("TipoAlimentoId")
@@ -1085,6 +1095,8 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Funcionario");
+
+                    b.Navigation("Lote");
 
                     b.Navigation("TipoAlimento");
                 });

@@ -129,6 +129,62 @@
     </div>
 }
 
+@{
+    var indicadores = ViewData["Indicadores"] as SistemaGranja.Services.IndicadoresDoLote;
+}
+@if (indicadores != null)
+{
+    var br = new System.Globalization.CultureInfo("pt-BR");
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Indicadores do lote</span>
+            <a asp-controller="Estoque" asp-action="Create" asp-route-loteId="@Model.Id" class="btn btn-sm btn-outline-primary">+ Consumo de ração</a>
+        </div>
+        <div class="card-body">
+            <div class="indicadores-grade">
+                <div class="indicador">
+                    <span class="indicador-titulo">Custo por animal</span>
+                    <span class="indicador-valor">@(indicadores.CustoPorAnimal?.ToString("C") ?? "—")</span>
+                </div>
+                <div class="indicador">
+                    <span class="indicador-titulo">Custo por kg produzido</span>
+                    <span class="indicador-valor">@(indicadores.CustoPorKgProduzido?.ToString("C") ?? "—")</span>
+                </div>
+                <div class="indicador">
+                    <span class="indicador-titulo" title="Kg de ração para cada kg de peso ganho. Quanto menor, melhor.">Conversão alimentar</span>
+                    <span class="indicador-valor">@(indicadores.ConversaoAlimentar.HasValue ? indicadores.ConversaoAlimentar.Value.ToString("N2") + " : 1" : "—")</span>
+                </div>
+                <div class="indicador">
+                    <span class="indicador-titulo">Mortalidade</span>
+                    <span class="indicador-valor @(indicadores.Mortes > 0 ? "text-danger-emphasis" : "")">@(indicadores.Mortalidade?.ToString("P1", br) ?? "—")</span>
+                    <span class="indicador-texto">@indicadores.Mortes de @indicadores.TotalDeAnimais animais</span>
+                </div>
+                <div class="indicador">
+                    <span class="indicador-titulo">Ração consumida</span>
+                    <span class="indicador-valor">@indicadores.RacaoConsumidaKg.ToString("N0") kg</span>
+                    <span class="indicador-texto">@indicadores.CustoDaRacao.ToString("C")</span>
+                </div>
+                <div class="indicador">
+                    <span class="indicador-titulo">Peso ganho</span>
+                    <span class="indicador-valor">@indicadores.GanhoDePesoKg.ToString("N0") kg</span>
+                    <span class="indicador-texto">soma de todos os animais</span>
+                </div>
+            </div>
+            <p class="small text-muted mt-3 mb-0">
+                Custo total: <strong>@indicadores.CustoTotal.ToString("C")</strong> = ração consumida (pelo preço médio de compra) + despesas lançadas no lote (@indicadores.DespesasLancadas.ToString("C")).
+                @if (indicadores.RacaoConsumidaKg == 0)
+                {
+                    <span>Para ver a ração e a conversão alimentar, registre as saídas de estoque por consumo escolhendo este lote.</span>
+                }
+                @if (indicadores.TemConsumoForaDeKg)
+                {
+                    <span>Consumos em unidades que não são kg (saco, litro...) entram no custo, mas não na conversão alimentar.</span>
+                }
+            </p>
+        </div>
+    </div>
+}
+
 <div class="card shadow-sm">
     <div class="card-header fw-semibold">Animais do lote</div>
     @if (animais.Count == 0)

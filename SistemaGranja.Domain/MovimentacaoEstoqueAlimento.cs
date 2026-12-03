@@ -88,6 +88,14 @@ namespace SistemaGranja.Domain
         [Display(Name = "Registrado por")]
         public virtual Funcionario? Funcionario { get; set; }
 
+        // Lote que consumiu o alimento (só nas saídas por consumo): base do custo de alimentação
+        // e da conversão alimentar de cada lote
+        [Display(Name = "Lote que consumiu")]
+        public int? LoteId { get; set; }
+
+        [Display(Name = "Lote que consumiu")]
+        public virtual Lote? Lote { get; set; }
+
         [Display(Name = "Observações")]
         [DisplayFormat(ConvertEmptyStringToNull = false)]
         public string Observacoes { get; set; }

@@ -1,0 +1,79 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    ViewData["Title"] = "Modo campo";
+    var token = Antiforgery.GetAndStoreTokens(Context).RequestToken;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Modo campo</h1>
+        <p class="text-muted mb-0">Registre pesagens e vacinas no curral. <strong>Funciona sem internet</strong>: o envio acontece quando a conexão voltar.</p>
+    </div>
+</div>
+
+<div id="campo" data-token="@token" data-usuario="@User.Identity?.Name">
+    <div class="campo-status card shadow-sm mb-3">
+        <div class="card-body d-flex flex-wrap align-items-center gap-2">
+            <span class="badge" id="campoConexao">...</span>
+            <span id="campoPendentes" class="fw-semibold">0 registros aguardando envio</span>
+            <span id="campoAtualizado" class="small text-muted ms-auto"></span>
+            <button type="button" class="btn btn-sm btn-outline-primary" id="campoEnviar">Enviar agora</button>
+        </div>
+        <div class="px-3 pb-3 small" id="campoMensagem" role="status" aria-live="polite"></div>
+    </div>
+
+    <ul class="nav nav-pills mb-3" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" data-campo-aba="pesagem" type="button">Pesagem</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-campo-aba="vacina" type="button">Vacina</button></li>
+    </ul>
+
+    <form id="campoFormulario" class="card shadow-sm" autocomplete="off" novalidate>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label" for="campoBrinco">Brinco do animal</label>
+                <div class="input-group input-group-lg">
+                    <input type="text" id="campoBrinco" class="form-control" list="campoListaAnimais" placeholder="Digite ou leia o brinco" required />
+                    <button type="button" class="btn btn-outline-secondary" data-ler-brinco="#campoBrinco" aria-label="Ler o brinco com a câmera">@Icones.Svg("camera", 22)</button>
+                </div>
+                <datalist id="campoListaAnimais"></datalist>
+                <div class="form-text" id="campoAnimalInfo"></div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-sm-6" data-campo-so="pesagem">
+                    <label class="form-label" for="campoPeso">Peso (kg)</label>
+                    <input type="text" inputmode="decimal" id="campoPeso" class="form-control form-control-lg" placeholder="Ex.: 412,5" />
+                </div>
+                <div class="col-sm-6 d-none" data-campo-so="vacina">
+                    <label class="form-label" for="campoVacina">Vacina</label>
+                    <select id="campoVacina" class="form-select form-select-lg"></select>
+                </div>
+                <div class="col-sm-6 d-none" data-campo-so="vacina">
+                    <label class="form-label" for="campoDose">Dose</label>
+                    <input type="text" id="campoDose" class="form-control form-control-lg" maxlength="100" />
+                </div>
+                <div class="col-sm-6">
+                    <label class="form-label" for="campoData">Data</label>
+                    <input type="date" id="campoData" class="form-control form-control-lg" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-agro btn-lg w-100 mt-4">Salvar no celular</button>
+        </div>
+    </form>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-header">Registros deste celular</div>
+        <ul class="lista-painel p-3 mb-0" id="campoFila"></ul>
+    </div>
+    <p class="small text-muted mt-3">
+        Os registros ficam guardados neste celular até serem enviados. Não saia da conta com registros aguardando envio.
+        A lista de animais é atualizada sempre que houver internet.
+    </p>
+</div>
+
+<partial name="_LeitorDeBrinco" />
+
+@section Scripts {
+    <script src="~/js/leitor-brinco.js" asp-append-version="true"></script>
+    <script src="~/js/campo.js" asp-append-version="true"></script>
+}

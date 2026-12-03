@@ -34,6 +34,17 @@ for pagina in "$LOTE" "$ANIMAL" "${LOTE/Lotes\/Details/Pesagens\/Lote}" /Agenda 
   abrir "$pagina"
 done
 
+# Modo campo: baixa a lista de animais e envia uma pesagem como o celular faria
+abrir /Campo
+TOKEN_CAMPO=$(grep -o 'data-token="[^"]*"' /tmp/demo.html | head -1 | sed 's/data-token="\(.*\)"/\1/')
+abrir /Campo/Dados
+ANIMAL_ID=$(grep -o '"id":[0-9]*' /tmp/demo.html | head -1 | cut -d: -f2)
+RESPOSTA=$(curl -s -b "$COOKIES" -H "Content-Type: application/json" -H "RequestVerificationToken: $TOKEN_CAMPO" \
+  -d "[{\"idLocal\":\"ci1\",\"tipo\":\"pesagem\",\"animalId\":$ANIMAL_ID,\"data\":\"$(date +%Y-%m-%d)\",\"pesoKg\":433.5}]" \
+  "$URL/Campo/Sincronizar")
+echo "Sincronizar -> $RESPOSTA"
+echo "$RESPOSTA" | grep -q '"ok":true' || { echo "O modo campo não salvou a pesagem."; exit 1; }
+
 # Bloqueios da demonstração
 CODIGO=$(curl -s -o /dev/null -w "%{redirect_url}" -b "$COOKIES" "$URL/Identity/Account/Manage")
 echo "Conta na demonstração -> $CODIGO"

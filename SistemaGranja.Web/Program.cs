@@ -163,6 +163,8 @@ builder.Services.AddScoped<IIndicadoresService, IndicadoresService>();
 builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
 builder.Services.AddScoped<IAgendaService, AgendaService>();
 builder.Services.AddScoped<IPrimeirosPassosService, PrimeirosPassosService>();
+// Modo campo: o envio dos registros (JSON) manda o token de segurança no cabeçalho
+builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 builder.Services.AddScoped<SistemaGranja.Web.Relatorios.GeradorDeRelatorios>();
 
 var app = builder.Build();

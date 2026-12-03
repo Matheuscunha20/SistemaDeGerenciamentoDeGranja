@@ -11,8 +11,8 @@ namespace SistemaGranja.Web.Producao
             ["X-Frame-Options"] = "DENY",
             // Ao clicar num link externo, envia só o endereço do site, sem o caminho
             ["Referrer-Policy"] = "strict-origin-when-cross-origin",
-            // Recursos do aparelho que o sistema não usa ficam bloqueados
-            ["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), payment=()",
+            // Recursos do aparelho: só a câmera (leitura do brinco), e só no próprio AgroArca
+            ["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=(), payment=()",
             // Isola a janela de outras origens
             ["Cross-Origin-Opener-Policy"] = "same-origin"
         };

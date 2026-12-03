@@ -1,7 +1,8 @@
 // Service worker do AgroArca: deixa o app instalável e mostra uma tela amigável sem internet.
-// Só guarda arquivos públicos (estilos, scripts, ícones e a tela offline).
-// As páginas com dados da fazenda NUNCA ficam salvas no aparelho.
-const VERSAO = 'agroarca-v3';
+// Guarda arquivos públicos (estilos, scripts, ícones e a tela offline) e a tela do Modo campo,
+// que funciona sem internet. As outras páginas com dados da fazenda não ficam salvas no aparelho.
+const VERSAO = 'agroarca-v4';
+const CAMPO = 'agroarca-campo';
 const ARQUIVOS = [
     '/offline.html',
     '/css/site.css',
@@ -9,6 +10,8 @@ const ARQUIVOS = [
     '/lib/bootstrap/dist/css/bootstrap.min.css',
     '/lib/bootstrap/dist/js/bootstrap.bundle.min.js',
     '/lib/jquery/dist/jquery.min.js',
+    '/js/campo.js',
+    '/js/leitor-brinco.js',
     '/icones/icone-192.png',
     '/icones/icone.svg'
 ];
@@ -22,7 +25,7 @@ self.addEventListener('install', (evento) => {
 self.addEventListener('activate', (evento) => {
     evento.waitUntil(
         caches.keys()
-            .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO).map((n) => caches.delete(n))))
+            .then((nomes) => Promise.all(nomes.filter((n) => n !== VERSAO && n !== CAMPO).map((n) => caches.delete(n))))
             .then(() => self.clients.claim())
     );
 });
@@ -33,6 +36,22 @@ self.addEventListener('fetch', (evento) => {
 
     const url = new URL(pedido.url);
     if (url.origin !== self.location.origin) return;
+
+    // Modo campo: da internet quando possível (e guarda a tela); sem conexão, usa a tela guardada
+    if (pedido.mode === 'navigate' && url.pathname.toLowerCase() === '/campo') {
+        evento.respondWith(
+            fetch(pedido)
+                .then((resposta) => {
+                    if (resposta.ok && !resposta.redirected) {
+                        const copia = resposta.clone();
+                        caches.open(CAMPO).then((cache) => cache.put('/Campo', copia));
+                    }
+                    return resposta;
+                })
+                .catch(() => caches.open(CAMPO).then((cache) => cache.match('/Campo')).then((r) => r || caches.match('/offline.html')))
+        );
+        return;
+    }
 
     // Páginas: sempre da internet; sem conexão, mostra a tela offline
     if (pedido.mode === 'navigate') {

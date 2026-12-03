@@ -10,7 +10,8 @@
 
 <form method="get" class="mb-4" role="search" style="max-width: 640px;">
     <div class="input-group input-group-lg">
-        <input type="search" name="q" value="@Model.Termo" class="form-control" placeholder="Brinco, nome, lote, galpão, alimento, lançamento..." aria-label="O que você procura?" autofocus />
+        <input type="search" id="buscaTermo" name="q" value="@Model.Termo" class="form-control" placeholder="Brinco, nome, lote, galpão, alimento, lançamento..." aria-label="O que você procura?" data-enviar-ao-ler autofocus />
+        <button type="button" class="btn btn-outline-secondary" data-ler-brinco="#buscaTermo" aria-label="Ler o brinco com a câmera">@Icones.Svg("camera", 20)</button>
         <button class="btn btn-agro">@Icones.Svg("buscar", 20)<span class="visually-hidden">Buscar</span></button>
     </div>
 </form>
@@ -119,4 +120,10 @@ else
             </ul>
         </div>
     }
+}
+
+<partial name="_LeitorDeBrinco" />
+
+@section Scripts {
+    <script src="~/js/leitor-brinco.js" asp-append-version="true"></script>
 }

@@ -31,6 +31,7 @@
     @if (User.PodeGerenciar())
     {
         <span class="menu-grupo">Fazenda</span>
+        <a class="menu-item @Ativo("Relatorios")" aria-current="@Atual("Relatorios")" asp-area="" asp-controller="Relatorios" asp-action="Index">@Icones.Svg("relatorio") <span>Relatórios</span></a>
         <a class="menu-item @Ativo("Funcionarios")" aria-current="@Atual("Funcionarios")" asp-area="" asp-controller="Funcionarios" asp-action="Index">@Icones.Svg("funcionarios") <span>Funcionários</span></a>
         <button class="menu-item @(cadastrosAberto ? "" : "collapsed")" type="button" data-bs-toggle="collapse" data-bs-target="#@idCadastros" aria-expanded="@(cadastrosAberto ? "true" : "false")" aria-controls="@idCadastros">
             @Icones.Svg("cadastros") <span>Cadastros</span> <span class="menu-seta ms-auto">@Icones.Svg("seta", 16)</span>
@@ -47,5 +48,6 @@
     @if (User.EhDono())
     {
         <a class="menu-item @Ativo("Equipe", "Fazenda")" aria-current="@Atual("Equipe", "Fazenda")" asp-area="" asp-controller="Equipe" asp-action="Index">@Icones.Svg("equipe") <span>Equipe e fazenda</span></a>
+        <a class="menu-item @Ativo("Historico")" aria-current="@Atual("Historico")" asp-area="" asp-controller="Historico" asp-action="Index">@Icones.Svg("historico") <span>Histórico de alterações</span></a>
     }
 </nav>

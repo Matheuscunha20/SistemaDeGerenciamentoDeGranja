@@ -1,0 +1,122 @@
+@model BuscaController.Resultado
+
+@{
+    ViewData["Title"] = "Buscar";
+}
+
+<div class="page-header">
+    <h1>Buscar</h1>
+</div>
+
+<form method="get" class="mb-4" role="search" style="max-width: 640px;">
+    <div class="input-group input-group-lg">
+        <input type="search" name="q" value="@Model.Termo" class="form-control" placeholder="Brinco, nome, lote, galpão, alimento, lançamento..." aria-label="O que você procura?" autofocus />
+        <button class="btn btn-agro">@Icones.Svg("buscar", 20)<span class="visually-hidden">Buscar</span></button>
+    </div>
+</form>
+
+@if (Model.Termo.Length < 2)
+{
+    <p class="text-muted">Digite pelo menos 2 letras ou números.</p>
+}
+else if (Model.Total == 0)
+{
+    <div class="card shadow-sm"><div class="lista-vazia">Nada encontrado para "@Model.Termo".</div></div>
+}
+else
+{
+    <p class="text-muted">@Model.Total resultado(s) para "<strong>@Model.Termo</strong>"</p>
+
+    @if (Model.Animais.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Animais (@Model.Animais.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var a in Model.Animais)
+                {
+                    <li>
+                        <span class="selo @(a.Ativo ? "selo-sucesso" : "selo-neutro") lista-painel-data">@(a.Ativo ? "Rebanho" : "Saiu")</span>
+                        <span class="lista-painel-texto">
+                            <a asp-controller="Animais" asp-action="Details" asp-route-id="@a.Id" class="fw-semibold">@a.TagIdentificacao@(string.IsNullOrEmpty(a.Nome) ? "" : " · " + a.Nome)</a>
+                            <span class="small text-muted">@(a.Raca?.Especie?.Nome ?? "") @(a.Raca?.Nome ?? "") · @a.Sexo@(a.Lote != null ? " · lote " + a.Lote.CodigoLote : "")</span>
+                        </span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.Lotes.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Lotes (@Model.Lotes.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var l in Model.Lotes)
+                {
+                    <li>
+                        <span class="selo @(l.Ativo ? "selo-sucesso" : "selo-neutro") lista-painel-data">@(l.Ativo ? "Ativo" : "Encerrado")</span>
+                        <span class="lista-painel-texto">
+                            <a asp-controller="Lotes" asp-action="Details" asp-route-id="@l.Id" class="fw-semibold">@l.CodigoLote</a>
+                            <span class="small text-muted">@l.Descricao</span>
+                        </span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.Galpoes.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Galpões (@Model.Galpoes.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var g in Model.Galpoes)
+                {
+                    <li><span class="lista-painel-texto"><a asp-controller="Galpoes" asp-action="Details" asp-route-id="@g.Id" class="fw-semibold">@g.NomeOuNumero</a><span class="small text-muted">@g.TipoInstalacao</span></span></li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.Alimentos.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Alimentos (@Model.Alimentos.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var t in Model.Alimentos)
+                {
+                    <li><span class="lista-painel-texto"><a asp-controller="TiposAlimento" asp-action="Details" asp-route-id="@t.Id" class="fw-semibold">@t.Nome</a><span class="small text-muted">@t.UnidadeMedidaPadrao</span></span></li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.Lancamentos.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Financeiro (@Model.Lancamentos.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var l in Model.Lancamentos)
+                {
+                    var receita = l.Tipo == SistemaGranja.Domain.TipoLancamento.Receita;
+                    <li>
+                        <span class="selo @(receita ? "selo-sucesso" : "selo-perigo") lista-painel-data">@l.Data.ToString("dd/MM/yy")</span>
+                        <span class="lista-painel-texto">
+                            <a asp-controller="Financeiro" asp-action="Edit" asp-route-id="@l.Id" class="fw-semibold">@l.Descricao</a>
+                            <span class="small text-muted">@l.Categoria?.Nome@(l.Pago ? "" : " · em aberto")</span>
+                        </span>
+                        <span class="fw-semibold text-nowrap">@(receita ? "+" : "−") @l.Valor.ToString("C")</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+    @if (Model.Funcionarios.Count > 0)
+    {
+        <div class="card shadow-sm mb-3">
+            <div class="card-header">Funcionários (@Model.Funcionarios.Count)</div>
+            <ul class="lista-painel p-3 mb-0">
+                @foreach (var f in Model.Funcionarios)
+                {
+                    <li><span class="lista-painel-texto"><a asp-controller="Funcionarios" asp-action="Details" asp-route-id="@f.Id" class="fw-semibold">@f.NomeCompleto</a><span class="small text-muted">@f.Cargo</span></span></li>
+                }
+            </ul>
+        </div>
+    }
+}

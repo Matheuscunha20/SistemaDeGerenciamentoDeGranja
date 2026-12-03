@@ -5,5 +5,9 @@ namespace SistemaGranja.Data
     public interface IFazendaAtual
     {
         int? FazendaId { get; }
+
+        // Quem está usando (e-mail). Sem usuário (cadastro de conta, tarefas automáticas, testes),
+        // as alterações não vão para o histórico.
+        string? Usuario => null;
     }
 }

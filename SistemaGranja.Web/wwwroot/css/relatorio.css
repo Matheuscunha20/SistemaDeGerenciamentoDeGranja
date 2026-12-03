@@ -1,0 +1,30 @@
+/* Relatórios para imprimir / salvar em PDF (sempre claros, fonte do sistema) */
+* { box-sizing: border-box; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: #1f2a1f; background: #fff; margin: 0; padding: 24px; font-size: 12px; }
+.barra-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.barra-acoes button, .barra-acoes a { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9d6cb; background: #fff; color: #1f3a26; text-decoration: none; cursor: pointer; }
+.barra-acoes button { background: #2f6b3a; color: #fff; border-color: #2f6b3a; font-weight: 600; }
+.cabecalho { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #2f6b3a; padding-bottom: 10px; margin-bottom: 14px; }
+.marca { color: #2f6b3a; font-weight: 800; font-size: 14px; }
+h1 { margin: 2px 0; font-size: 22px; }
+.sub, .gerado { color: #5b665c; font-size: 12px; }
+.gerado { text-align: right; }
+.resumo { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.resumo div { border: 1px solid #dfe7e0; border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; min-width: 140px; }
+.resumo span { color: #5b665c; font-size: 11px; }
+.resumo strong { font-size: 14px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 5px 6px; border-bottom: 1px solid #e5ebe6; text-align: left; vertical-align: top; }
+th { background: #eef4ef; font-size: 11px; text-transform: uppercase; letter-spacing: .02em; }
+tbody tr:nth-child(even) td { background: #fafcfa; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vazio { color: #5b665c; font-size: 14px; }
+.rodape { color: #7a857b; font-size: 11px; margin-top: 10px; }
+@media (max-width: 700px) { body { padding: 12px; } .cabecalho { flex-direction: column; } .gerado { text-align: left; } table { font-size: 11px; } }
+@media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    body { padding: 0; }
+    .barra-acoes { display: none; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+}

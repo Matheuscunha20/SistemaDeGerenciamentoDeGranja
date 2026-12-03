@@ -799,6 +799,53 @@ namespace SistemaGranja.Data.Migrations
                     b.ToTable("Racas");
                 });
 
+            modelBuilder.Entity("SistemaGranja.Domain.RegistroAlteracao", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Acao")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Detalhes")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<string>("Entidade")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<string>("EntidadeId")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
+                    b.Property<int>("FazendaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Registro")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<string>("Usuario")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("varchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FazendaId", "Data");
+
+                    b.ToTable("RegistrosAlteracao");
+                });
+
             modelBuilder.Entity("SistemaGranja.Domain.RegistroSaude", b =>
                 {
                     b.Property<int>("Id")
@@ -1253,6 +1300,15 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Especie");
+                });
+
+            modelBuilder.Entity("SistemaGranja.Domain.RegistroAlteracao", b =>
+                {
+                    b.HasOne("SistemaGranja.Domain.Fazenda", null)
+                        .WithMany()
+                        .HasForeignKey("FazendaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("SistemaGranja.Domain.RegistroSaude", b =>

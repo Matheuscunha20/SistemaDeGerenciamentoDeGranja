@@ -80,12 +80,12 @@
                             <span class="app-marca-fazenda">@nomeFazenda</span>
                         </span>
                     </a>
-                    <form class="app-busca d-none d-md-flex" asp-area="" asp-controller="Animais" asp-action="Index" method="get" role="search">
+                    <form class="app-busca d-none d-md-flex" asp-area="" asp-controller="Busca" asp-action="Index" method="get" role="search">
                         @Icones.Svg("buscar", 18)
-                        <input type="search" name="busca" placeholder="Buscar animal pelo brinco ou nome" aria-label="Buscar animal pelo brinco ou nome" />
+                        <input type="search" name="q" placeholder="Buscar brinco, lote, galpão, lançamento..." aria-label="Buscar no sistema" />
                     </form>
                     <div class="app-topbar-acoes">
-                        <a class="btn-icone d-md-none" asp-area="" asp-controller="Animais" asp-action="Index" aria-label="Buscar animal">@Icones.Svg("buscar")</a>
+                        <a class="btn-icone d-md-none" asp-area="" asp-controller="Busca" asp-action="Index" aria-label="Buscar">@Icones.Svg("buscar")</a>
                         <button type="button" class="btn-icone" data-alternar-tema aria-label="Alternar modo escuro" title="Alternar modo escuro">
                             <span class="icone-tema-claro">@Icones.Svg("lua")</span>
                             <span class="icone-tema-escuro">@Icones.Svg("sol")</span>

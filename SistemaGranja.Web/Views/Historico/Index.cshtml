@@ -1,0 +1,101 @@
+@model List<SistemaGranja.Domain.RegistroAlteracao>
+@using SistemaGranja.Domain
+
+@{
+    ViewData["Title"] = "Histórico de alterações";
+    var entidades = (List<string>)ViewData["Entidades"]!;
+    var usuarios = (List<string>)ViewData["Usuarios"]!;
+    var pagina = (int)ViewData["Pagina"]!;
+    var paginas = (int)ViewData["Paginas"]!;
+    string Cor(AcaoAlteracao a) => a switch { AcaoAlteracao.Criou => "selo-sucesso", AcaoAlteracao.Alterou => "selo-info", _ => "selo-perigo" };
+}
+
+<div class="page-header">
+    <div>
+        <h1>Histórico de alterações</h1>
+        <p class="text-muted mb-0">Quem cadastrou, alterou ou excluiu cada registro, e quando.</p>
+    </div>
+</div>
+
+<form method="get" class="card shadow-sm mb-3">
+    <div class="card-body row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label class="form-label small" for="entidade">Tipo de registro</label>
+            <select id="entidade" name="entidade" class="form-select">
+                <option value="">Todos</option>
+                @foreach (var e in entidades) { <option value="@e" selected="@(e == (string?)ViewData["Entidade"])">@e</option> }
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <label class="form-label small" for="usuario">Pessoa</label>
+            <select id="usuario" name="usuario" class="form-select">
+                <option value="">Todas</option>
+                @foreach (var u in usuarios) { <option value="@u" selected="@(u == (string?)ViewData["Usuario"])">@u</option> }
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small" for="de">De</label>
+            <input type="date" id="de" name="de" value="@ViewData["De"]" class="form-control" />
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label small" for="ate">Até</label>
+            <input type="date" id="ate" name="ate" value="@ViewData["Ate"]" class="form-control" />
+        </div>
+        <div class="col-12 col-md-2 d-flex gap-2">
+            <input type="search" name="busca" value="@ViewData["Busca"]" class="form-control" placeholder="Brinco, lote..." aria-label="Buscar no histórico" />
+            <button class="btn btn-agro">Filtrar</button>
+        </div>
+    </div>
+</form>
+
+<div class="card shadow-sm">
+    @if (Model.Count == 0)
+    {
+        <div class="lista-vazia">Nenhuma alteração encontrada. O histórico começa a ser gravado a partir desta atualização do sistema.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tabela-cartoes table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Quando</th>
+                        <th>Quem</th>
+                        <th>O quê</th>
+                        <th>Registro</th>
+                        <th>Detalhes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@r.Data.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="small">@r.Usuario</td>
+                        <td><span class="selo @Cor(r.Acao)">@r.AcaoTexto</span> <span class="small text-muted">@r.Entidade</span></td>
+                        <td class="fw-semibold">@r.Registro</td>
+                        <td class="small text-muted" style="max-width: 420px;">@(string.IsNullOrEmpty(r.Detalhes) ? "—" : r.Detalhes)</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@if (paginas > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Páginas">
+        <span class="small text-muted">Página @pagina de @paginas · @ViewData["Total"] registros</span>
+        <div class="btn-group">
+            @if (pagina > 1)
+            {
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-pagina="@(pagina - 1)" asp-route-entidade="@ViewData["Entidade"]" asp-route-usuario="@ViewData["Usuario"]" asp-route-de="@ViewData["De"]" asp-route-ate="@ViewData["Ate"]" asp-route-busca="@ViewData["Busca"]">Anterior</a>
+            }
+            @if (pagina < paginas)
+            {
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Index" asp-route-pagina="@(pagina + 1)" asp-route-entidade="@ViewData["Entidade"]" asp-route-usuario="@ViewData["Usuario"]" asp-route-de="@ViewData["De"]" asp-route-ate="@ViewData["Ate"]" asp-route-busca="@ViewData["Busca"]">Próxima</a>
+            }
+        </div>
+    </nav>
+}

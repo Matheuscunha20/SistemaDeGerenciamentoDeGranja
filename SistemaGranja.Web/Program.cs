@@ -160,6 +160,7 @@ builder.Services.AddScoped<IPesagemService, PesagemService>();
 builder.Services.AddScoped<IIndicadoresService, IndicadoresService>();
 builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
 builder.Services.AddScoped<IAgendaService, AgendaService>();
+builder.Services.AddScoped<SistemaGranja.Web.Relatorios.GeradorDeRelatorios>();
 
 var app = builder.Build();
 var logger = app.Logger;

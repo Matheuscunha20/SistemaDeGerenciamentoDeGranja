@@ -29,7 +29,9 @@ echo "Conta de teste criada com sucesso."
 # Já logado com a conta nova: abre as telas principais e confere que nenhuma dá erro
 PAGINAS="/ /Animais /Animais/Create /Lotes /Lotes/Create /Galpoes /Vacinacoes /Saude /Estoque /Estoque/Create
 /Financeiro /Financeiro/Contas /Financeiro/FluxoDeCaixa /Financeiro/Resultados
-/Pesagens/Create /Reproducao /Reproducao/Create /Agenda /Agenda?dias=90 /Fazenda /Especies /Equipe ${PAGINAS_EXTRAS:-}"
+/Pesagens/Create /Reproducao /Reproducao/Create /Agenda /Agenda?dias=90 /Fazenda /Especies /Equipe
+/Busca /Busca?q=teste /Historico /Relatorios /Relatorios/Ver/rebanho /Relatorios/Ver/financeiro /Relatorios/Ver/sanidade
+/Relatorios/Ver/pesagens /Relatorios/Ver/estoque /Relatorios/Ver/reproducao /Relatorios/Excel/financeiro /Relatorios/ExportarTudo ${PAGINAS_EXTRAS:-}"
 FALHAS=0
 for pagina in $PAGINAS; do
   codigo=$(curl -s -o /tmp/pagina.html -w "%{http_code}" -b "$COOKIES" "$URL$pagina")

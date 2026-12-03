@@ -49,6 +49,34 @@ Desenvolvido em **C# / ASP.NET Core 8 MVC**, **Entity Framework Core** e **MySQL
 - Compra no estoque vira despesa; venda de animais (um a um ou do lote) vira receita
 - Resultados: recebido x pago dos últimos meses, para onde foi o dinheiro e lucro por lote
 
+**Pesagens e desempenho**
+- Histórico de pesagens com gráfico, ganho médio diário (GMD) e pesagem do lote inteiro numa tela
+- Peso de venda do lote e previsão da data em que o lote fica pronto
+- Consumo de ração por lote e indicadores: custo por animal, custo por kg produzido, conversão alimentar e mortalidade
+
+**Reprodução**
+- Coberturas e inseminações, diagnóstico de prenhez em um clique e parto previsto pela gestação da espécie
+- Registro do parto com cadastro dos filhotes (mãe, pai, raça e peso ao nascer)
+- Genealogia (mãe e pai) e indicadores: taxa de prenhez, partos próximos e nascimentos
+
+**Agenda e avisos**
+- Agenda única: vacinas, diagnósticos, partos, lotes no peso de venda, estoque acabando e contas
+- Resumo diário por e-mail para dono e gerentes
+
+**Relatórios e controle**
+- Relatórios para imprimir/salvar em PDF e baixar em Excel (rebanho, financeiro, sanidade, pesagens, estoque, reprodução)
+- Exportar todos os dados da fazenda numa planilha
+- Busca geral (animais, lotes, galpões, alimentos, lançamentos, funcionários)
+- Histórico de alterações: quem mudou o quê, quando e quais campos
+
+**No campo**
+- Modo campo: pesagens e vacinas registradas sem internet, enviadas quando a conexão volta
+- Leitura do brinco pela câmera do celular (código de barras ou QR code)
+
+**Para conhecer**
+- Demonstração sem cadastro: cada visitante ganha uma fazenda de exemplo, apagada em 24 horas
+- Primeiros passos guiados no painel de uma fazenda nova
+
 **Acesso e equipe da fazenda**
 - Cada cliente (fazenda) vê apenas os próprios dados
 - Três perfis: **Dono** (tudo, inclusive equipe), **Gerente** (opera tudo, menos a equipe) e **Funcionário** (dia a dia, sem excluir e sem alterar cadastros)

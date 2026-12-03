@@ -1141,3 +1141,8 @@ a.selo:hover { filter: brightness(0.96); }
 .passo-marca { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--bs-border-color); display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
 .passos-lista li.feito .passo-marca { background: var(--aa-verde); border-color: var(--aa-verde); color: #fff; }
 .passos-lista li.feito .fw-semibold { text-decoration: line-through; color: var(--bs-secondary-color); }
+
+/* Leitor de brinco pela câmera */
+.leitor-video { position: relative; border-radius: .75rem; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
+.leitor-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.leitor-mira { position: absolute; inset: 22% 12%; border: 3px solid rgba(255,255,255,.85); border-radius: .75rem; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }

@@ -47,6 +47,15 @@ document.querySelectorAll('table.tabela-cartoes').forEach(function (tabela) {
 });
 
 // App instalável (PWA): registra o service worker e mostra "Instalar o app" quando o navegador permitir.
+// Saiu da conta: apaga do aparelho a tela e a lista de animais do Modo campo
+// (os registros ainda não enviados ficam guardados para quando a pessoa entrar de novo)
+if (document.body.classList.contains('app-visitante')) {
+    try { if (window.caches) caches.delete('agroarca-campo'); } catch (e) { }
+    try {
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('agroarca-campo-dados:') === 0) localStorage.removeItem(k); });
+    } catch (e) { }
+}
+
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
         navigator.serviceWorker.register('/sw.js').catch(function () { /* sem PWA, o site funciona normal */ });

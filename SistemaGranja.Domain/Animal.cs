@@ -125,6 +125,7 @@ namespace SistemaGranja.Domain
 
         public virtual ICollection<RegistroSaude> RegistrosSaude { get; set; }
         public virtual ICollection<RegistroVacinacao> RegistrosVacinacao { get; set; }
+        public virtual ICollection<Pesagem> Pesagens { get; set; }
 
         public Animal()
         {
@@ -135,6 +136,7 @@ namespace SistemaGranja.Domain
             DataNascimento = DateTime.Today;
             RegistrosSaude = new HashSet<RegistroSaude>();
             RegistrosVacinacao = new HashSet<RegistroVacinacao>();
+            Pesagens = new HashSet<Pesagem>();
         }
     }
 }

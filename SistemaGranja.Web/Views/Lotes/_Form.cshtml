@@ -21,3 +21,13 @@
     <textarea asp-for="Descricao" class="form-control" rows="3" placeholder="Ex.: Bezerras desmamadas para recria"></textarea>
     <span asp-validation-for="Descricao" class="text-danger"></span>
 </div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="PesoAlvoKg" class="form-label"></label>
+            <input asp-for="PesoAlvoKg" class="form-control" inputmode="decimal" value="@(Model.PesoAlvoKg?.ToString("0.###") ?? "")" placeholder="Opcional. Ex.: 450" />
+            <div class="form-text">Com o peso de venda, o sistema prevê quando o lote fica pronto, pelo ganho de peso das pesagens.</div>
+            <span asp-validation-for="PesoAlvoKg" class="text-danger"></span>
+        </div>
+    </div>
+</div>

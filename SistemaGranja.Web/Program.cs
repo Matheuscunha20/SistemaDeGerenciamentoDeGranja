@@ -155,6 +155,7 @@ builder.Services.AddScoped<IEquipeService, EquipeService>();
 builder.Services.AddScoped<IFazendaService, FazendaService>();
 builder.Services.AddScoped<IFinanceiroService, FinanceiroService>();
 builder.Services.AddScoped<ISaidaDeAnimaisService, SaidaDeAnimaisService>();
+builder.Services.AddScoped<IPesagemService, PesagemService>();
 
 var app = builder.Build();
 var logger = app.Logger;

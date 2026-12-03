@@ -16,9 +16,11 @@ public class LotesController : Controller
     private readonly IGalpaoService _galpaoService;
     private readonly ISaidaDeAnimaisService _saidaService;
     private readonly IFinanceiroService _financeiro;
+    private readonly IPesagemService _pesagens;
 
-    public LotesController(ILoteService loteService, IEspecieService especieService, IGalpaoService galpaoService, ISaidaDeAnimaisService saidaService, IFinanceiroService financeiro)
+    public LotesController(ILoteService loteService, IEspecieService especieService, IGalpaoService galpaoService, ISaidaDeAnimaisService saidaService, IFinanceiroService financeiro, IPesagemService pesagens)
     {
+        _pesagens = pesagens;
         _financeiro = financeiro;
         _saidaService = saidaService;
         _loteService = loteService;
@@ -49,6 +51,7 @@ public class LotesController : Controller
         if (lote == null) return NotFound();
 
         ViewData["QueSairam"] = await _loteService.ObterAnimaisQueSairamAsync(lote.Id);
+        ViewData["Evolucao"] = await _pesagens.ObterEvolucaoDoLoteAsync(lote.Id, DateTime.Today);
         // Custo e lucro do lote: só para quem vê o financeiro
         if (User.PodeGerenciar())
             ViewData["Resultado"] = await _financeiro.ObterResultadoDoLoteAsync(lote.Id);
@@ -122,7 +125,7 @@ public class LotesController : Controller
     [Authorize(Policy = Politicas.Gestao)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("CodigoLote,DataCriacao,Descricao")] Lote lote)
+    public async Task<IActionResult> Create([Bind("CodigoLote,DataCriacao,Descricao,PesoAlvoKg")] Lote lote)
     {
         ModelState.Remove(nameof(Lote.Animais));
         await ValidarAsync(lote);
@@ -149,7 +152,7 @@ public class LotesController : Controller
     [Authorize(Policy = Politicas.Gestao)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, [Bind("Id,CodigoLote,DataCriacao,Descricao,Ativo")] Lote lote)
+    public async Task<IActionResult> Edit(int id, [Bind("Id,CodigoLote,DataCriacao,Descricao,Ativo,PesoAlvoKg")] Lote lote)
     {
         if (id != lote.Id) return NotFound();
 

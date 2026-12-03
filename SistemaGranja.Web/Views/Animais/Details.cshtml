@@ -73,6 +73,84 @@
 </div>
 
 @{
+    var pesagens = ViewData["Pesagens"] as List<SistemaGranja.Domain.Pesagem> ?? new();
+    var evolucaoPeso = ViewData["EvolucaoPeso"] as SistemaGranja.Services.EvolucaoDoPeso;
+}
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Peso</span>
+        @if (Model.Ativo)
+        {
+            <a asp-controller="Pesagens" asp-action="Create" asp-route-animalId="@Model.Id" class="btn btn-sm btn-agro">+ Registrar pesagem</a>
+        }
+    </div>
+    @if (pesagens.Count == 0)
+    {
+        <div class="lista-vazia">Nenhuma pesagem registrada. Registre pesagens para acompanhar o ganho de peso.</div>
+    }
+    else
+    {
+        <div class="card-body">
+            @if (evolucaoPeso != null)
+            {
+                <section class="painel-avisos mb-3" aria-label="Ganho de peso">
+                    <div class="aviso aviso-neutro">
+                        <span class="aviso-titulo">Ganho médio diário</span>
+                        <span class="aviso-numero indicador-gmd">@(evolucaoPeso.Gmd.HasValue ? evolucaoPeso.Gmd.Value.ToString("N3") + " kg/dia" : "—")</span>
+                        <span class="aviso-texto">@(evolucaoPeso.Gmd.HasValue ? "Desde " + evolucaoPeso.Primeira!.Data.ToString("dd/MM/yyyy") : "Precisa de 2 pesagens em dias diferentes")</span>
+                    </div>
+                    <div class="aviso aviso-neutro">
+                        <span class="aviso-titulo">Ganho total</span>
+                        <span class="aviso-numero">@(evolucaoPeso.GanhoTotalKg.HasValue ? evolucaoPeso.GanhoTotalKg.Value.ToString("+0.0;-0.0") + " kg" : "—")</span>
+                    </div>
+                    <div class="aviso aviso-neutro">
+                        <span class="aviso-titulo">Última pesagem</span>
+                        <span class="aviso-numero">@evolucaoPeso.Ultima!.PesoKg.ToString("N1") kg</span>
+                        <span class="aviso-texto">@evolucaoPeso.Ultima.Data.ToString("dd/MM/yyyy")@(evolucaoPeso.GmdRecente.HasValue ? " · " + evolucaoPeso.GmdRecente.Value.ToString("N3") + " kg/dia desde a anterior" : "")</span>
+                    </div>
+                </section>
+                @if (evolucaoPeso.Pontos.Count > 1)
+                {
+                    @GraficoDePeso.Svg(evolucaoPeso.Pontos)
+                }
+            }
+        </div>
+        <div class="table-responsive">
+            <table class="table tabela-cartoes table-sm table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Peso</th>
+                        <th>Observações</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var p in pesagens.OrderByDescending(p => p.Data).ThenByDescending(p => p.CriadoEm))
+                {
+                    <tr>
+                        <td>@p.Data.ToString("dd/MM/yyyy")</td>
+                        <td class="fw-semibold">@p.PesoKg.ToString("N1") kg</td>
+                        <td>@(string.IsNullOrEmpty(p.Observacoes) ? "—" : p.Observacoes)</td>
+                        <td class="text-end">
+                            @if (User.PodeGerenciar())
+                            {
+                                <form asp-controller="Pesagens" asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Excluir a pesagem de @p.Data.ToString("dd/MM/yyyy")?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@{
     var vacinacoes = ViewData["Vacinacoes"] as List<SistemaGranja.Domain.RegistroVacinacao> ?? new List<SistemaGranja.Domain.RegistroVacinacao>();
 }
 

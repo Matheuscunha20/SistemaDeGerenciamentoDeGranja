@@ -1114,3 +1114,11 @@ a.selo:hover { filter: brightness(0.96); }
 
 .legenda-receita { background: var(--aa-verde); }
 .legenda-despesa { background: #C2410C; }
+
+/* Gráfico de peso (pesagens) */
+.grafico-peso { width: 100%; height: auto; max-height: 260px; display: block; }
+.grafico-peso-grade { stroke: var(--bs-border-color); stroke-width: 1; stroke-dasharray: 3 4; }
+.grafico-peso-eixo { fill: var(--bs-secondary-color); font-size: 11px; font-family: Inter, sans-serif; }
+.grafico-peso-linha { fill: none; stroke: var(--aa-verde); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico-peso-ponto { fill: var(--bs-body-bg); stroke: var(--aa-verde); stroke-width: 2.5; }
+.indicador-gmd { font-variant-numeric: tabular-nums; }

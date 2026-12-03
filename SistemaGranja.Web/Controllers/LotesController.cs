@@ -17,9 +17,11 @@ public class LotesController : Controller
     private readonly ISaidaDeAnimaisService _saidaService;
     private readonly IFinanceiroService _financeiro;
     private readonly IPesagemService _pesagens;
+    private readonly IIndicadoresService _indicadores;
 
-    public LotesController(ILoteService loteService, IEspecieService especieService, IGalpaoService galpaoService, ISaidaDeAnimaisService saidaService, IFinanceiroService financeiro, IPesagemService pesagens)
+    public LotesController(ILoteService loteService, IEspecieService especieService, IGalpaoService galpaoService, ISaidaDeAnimaisService saidaService, IFinanceiroService financeiro, IPesagemService pesagens, IIndicadoresService indicadores)
     {
+        _indicadores = indicadores;
         _pesagens = pesagens;
         _financeiro = financeiro;
         _saidaService = saidaService;
@@ -54,7 +56,10 @@ public class LotesController : Controller
         ViewData["Evolucao"] = await _pesagens.ObterEvolucaoDoLoteAsync(lote.Id, DateTime.Today);
         // Custo e lucro do lote: só para quem vê o financeiro
         if (User.PodeGerenciar())
+        {
             ViewData["Resultado"] = await _financeiro.ObterResultadoDoLoteAsync(lote.Id);
+            ViewData["Indicadores"] = await _indicadores.ObterDoLoteAsync(lote.Id);
+        }
         return View(lote);
     }
 

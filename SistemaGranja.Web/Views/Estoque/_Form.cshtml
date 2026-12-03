@@ -51,6 +51,17 @@
         </div>
     </div>
 </div>
+<div class="row" id="campoLote">
+    <div class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="LoteId" class="form-label"></label>
+            <select asp-for="LoteId" class="form-select" asp-items="ViewBag.Lotes">
+                <option value="">-- Nenhum lote --</option>
+            </select>
+            <div class="form-text">Escolha o lote para calcular o custo de alimentação e a conversão alimentar dele.</div>
+        </div>
+    </div>
+</div>
 <div class="row" id="camposCompra">
     <div class="col-md-6">
         <div class="mb-3">

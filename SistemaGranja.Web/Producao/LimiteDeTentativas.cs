@@ -15,7 +15,8 @@ namespace SistemaGranja.Web.Producao
             "/Identity/Account/ForgotPassword",
             "/Identity/Account/ResetPassword",
             "/Identity/Account/ResendEmailConfirmation",
-            "/Identity/Account/AceitarConvite"
+            "/Identity/Account/AceitarConvite",
+            "/Demonstracao/Entrar"
         };
 
         public static bool EhProtegido(HttpRequest pedido) =>

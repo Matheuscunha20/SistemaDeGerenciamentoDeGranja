@@ -73,3 +73,19 @@ document.addEventListener('click', function (evento) {
 window.addEventListener('appinstalled', function () {
     document.querySelectorAll('[data-instalar-app]').forEach(function (i) { i.classList.add('d-none'); });
 });
+
+// Cartões que a pessoa pode esconder (ex.: "Primeiros passos"): lembra a escolha neste aparelho
+(function () {
+    function oculto(chave) { try { return localStorage.getItem('agroarca-oculto-' + chave) === '1'; } catch (e) { return false; } }
+    document.querySelectorAll('[data-ocultavel]').forEach(function (el) {
+        if (oculto(el.getAttribute('data-ocultavel'))) el.remove();
+    });
+    document.addEventListener('click', function (e) {
+        var botao = e.target.closest && e.target.closest('[data-ocultar]');
+        if (!botao) return;
+        var chave = botao.getAttribute('data-ocultar');
+        try { localStorage.setItem('agroarca-oculto-' + chave, '1'); } catch (erro) { }
+        var alvo = document.querySelector('[data-ocultavel="' + chave + '"]');
+        if (alvo) alvo.remove();
+    });
+})();

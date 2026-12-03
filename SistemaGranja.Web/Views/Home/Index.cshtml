@@ -7,6 +7,10 @@
     <p class="lead text-muted mb-4">Cuide do seu rebanho como um bom pastor.</p>
     <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-agro btn-lg me-2">Entrar</a>
     <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary btn-lg">Criar conta</a>
+    <form asp-controller="Demonstracao" asp-action="Entrar" method="post" class="mt-4">
+        <button type="submit" class="btn btn-link btn-lg fw-semibold">Ver demonstração sem cadastro →</button>
+        <div class="small text-muted">Uma fazenda de exemplo com rebanho, pesagens, vacinas, reprodução e financeiro.</div>
+    </form>
 </div>
 
 <div class="row g-4 pb-4">

@@ -68,6 +68,9 @@ jobs:
       - name: Criar uma conta de teste (grava no banco)
         run: bash .github/scripts/testar-cadastro.sh http://localhost:8080
 
+      - name: Entrar na demonstração e abrir as telas com dados
+        run: bash .github/scripts/testar-demonstracao.sh http://localhost:8080
+
       - name: Mostrar o log do sistema
         if: always()
         run: docker compose -f docker-compose.producao.yml logs app | tail -n 80
@@ -119,6 +122,9 @@ jobs:
 
       - name: Criar uma conta de teste (grava no TiDB)
         run: bash .github/scripts/testar-cadastro.sh http://localhost:8080
+
+      - name: Entrar na demonstração e abrir as telas com dados (TiDB)
+        run: bash .github/scripts/testar-demonstracao.sh http://localhost:8080
 
       - name: Testar o backup do banco (gera, abre e confere)
         env:

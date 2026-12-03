@@ -481,6 +481,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<DateTime>("DataCriacao")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<bool>("Demonstracao")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(150)

@@ -77,7 +77,8 @@ namespace SistemaGranja.Web.Areas.Identity.Pages.Account
             // Fazenda, usuário e dados iniciais são criados juntos: ou tudo dá certo, ou nada fica gravado
             await using var transacao = await _db.Database.BeginTransactionAsync();
 
-            var fazenda = new Fazenda { Nome = Input.NomeFazenda.Trim() };
+            // Toda fazenda nova começa com o teste grátis (tudo do plano Produtor)
+            var fazenda = new Fazenda { Nome = Input.NomeFazenda.Trim(), TesteGratisAte = DateTime.Today.AddDays(CatalogoDePlanos.DiasDeTesteGratis - 1) };
             _db.Fazendas.Add(fazenda);
             await _db.SaveChangesAsync();
 

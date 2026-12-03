@@ -489,8 +489,17 @@ namespace SistemaGranja.Data.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("varchar(150)");
 
+                    b.Property<int>("Plano")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PlanoValidoAte")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<bool>("ResumoDiarioAtivo")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("TesteGratisAte")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("UltimoResumoEm")
                         .HasColumnType("datetime(6)");

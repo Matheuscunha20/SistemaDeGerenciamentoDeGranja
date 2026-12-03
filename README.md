@@ -77,6 +77,11 @@ Desenvolvido em **C# / ASP.NET Core 8 MVC**, **Entity Framework Core** e **MySQL
 - Demonstração sem cadastro: cada visitante ganha uma fazenda de exemplo, apagada em 24 horas
 - Primeiros passos guiados no painel de uma fazenda nova
 
+**Planos**
+- Grátis (até 30 animais, só o dono), Produtor e Fazenda, com teste grátis de 14 dias de tudo
+- Limites de animais e de pessoas, recursos por plano e tela "Meu plano" com o uso
+- Área do administrador para ativar planos (e-mails em `Administracao__Emails`)
+
 **Acesso e equipe da fazenda**
 - Cada cliente (fazenda) vê apenas os próprios dados
 - Três perfis: **Dono** (tudo, inclusive equipe), **Gerente** (opera tudo, menos a equipe) e **Funcionário** (dia a dia, sem excluir e sem alterar cadastros)

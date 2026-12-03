@@ -1,5 +1,6 @@
 @model SistemaGranja.Services.ResumoPainel
 @using SistemaGranja.Services
+@using SistemaGranja.Domain
 
 @{
     ViewData["Title"] = "Painel";
@@ -41,6 +42,34 @@
     var agendaHoje = ViewData["AgendaHoje"] as List<Compromisso> ?? new();
     var atrasadosAgenda = agendaHoje.Count(c => c.Atrasado(hoje));
 }
+@{
+    var plano = ViewData["Plano"] as SituacaoDoPlano;
+}
+@if (plano != null && !plano.Demonstracao)
+{
+    if (plano.AcimaDoLimite)
+    {
+        <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>A fazenda está acima do limite do plano @plano.Atual.Nome. Seus dados estão guardados, mas não dá para cadastrar novos animais ou pessoas.</span>
+            <a asp-controller="Plano" asp-action="Index" class="btn btn-sm btn-agro">Ver planos</a>
+        </div>
+    }
+    else if (plano.EmTeste && plano.DiasDeTesteRestantes <= 5)
+    {
+        <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Seu teste grátis termina em <strong>@plano.DiasDeTesteRestantes @(plano.DiasDeTesteRestantes == 1 ? "dia" : "dias")</strong>. Depois, a fazenda passa para o plano Grátis (até @CatalogoDePlanos.Obter(SistemaGranja.Domain.TipoPlano.Gratis).LimiteDeAnimais animais).</span>
+            <a asp-controller="Plano" asp-action="Index" class="btn btn-sm btn-agro">Ver planos</a>
+        </div>
+    }
+    else if (plano.TesteTerminou && plano.Atual.Tipo == SistemaGranja.Domain.TipoPlano.Gratis)
+    {
+        <div class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>Você está no plano Grátis. Relatórios, indicadores do lote, histórico e resumo por e-mail estão nos planos pagos.</span>
+            <a asp-controller="Plano" asp-action="Index" class="btn btn-sm btn-outline-primary">Ver planos</a>
+        </div>
+    }
+}
+
 @{
     var passos = ViewData["PrimeirosPassos"] as List<PassoInicial> ?? new();
     var feitos = passos.Count(p => p.Feito);

@@ -24,6 +24,7 @@ public class RelatoriosController : Controller
         return (inicio, fim);
     }
 
+    [RequerRecurso(SistemaGranja.Domain.Recurso.Relatorios)]
     public IActionResult Index(DateTime? de, DateTime? ate)
     {
         var (inicio, fim) = Periodo(de, ate);
@@ -33,6 +34,7 @@ public class RelatoriosController : Controller
     }
 
     // GET: Relatorios/Ver/financeiro?de=...&ate=... — página pronta para imprimir ou salvar em PDF
+    [RequerRecurso(SistemaGranja.Domain.Recurso.Relatorios)]
     public async Task<IActionResult> Ver(string id, DateTime? de, DateTime? ate)
     {
         var (inicio, fim) = Periodo(de, ate);
@@ -44,6 +46,7 @@ public class RelatoriosController : Controller
     }
 
     // GET: Relatorios/Excel/financeiro?de=...&ate=...
+    [RequerRecurso(SistemaGranja.Domain.Recurso.Relatorios)]
     public async Task<IActionResult> Excel(string id, DateTime? de, DateTime? ate)
     {
         var (inicio, fim) = Periodo(de, ate);

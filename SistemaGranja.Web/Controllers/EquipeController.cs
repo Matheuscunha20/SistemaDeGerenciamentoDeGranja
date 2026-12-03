@@ -53,8 +53,14 @@ public class EquipeController : Controller
     // POST: Equipe/Convidar
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Convidar([Bind(Prefix = "NovoConvite")] NovoConvite novoConvite)
+    public async Task<IActionResult> Convidar([Bind(Prefix = "NovoConvite")] NovoConvite novoConvite, [FromServices] IPlanoService planos)
     {
+        // Limite de pessoas do plano (contando convites pendentes)
+        var situacao = await planos.ObterSituacaoAsync();
+        if (!situacao.PodeAdicionarUsuario)
+            ModelState.AddModelError("NovoConvite.Email",
+                $"Seu plano {situacao.Atual.Nome} permite até {situacao.Atual.LimiteDeUsuarios} pessoa(s). Veja os planos em Meu plano para convidar mais gente.");
+
         if (ModelState.IsValid)
         {
             var (convite, erro) = await _equipeService.CriarConviteAsync(novoConvite.Email, novoConvite.Perfil);

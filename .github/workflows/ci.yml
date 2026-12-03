@@ -79,6 +79,7 @@ jobs:
           docker run --rm -e DOMINIO=exemplo.com.br \
             -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2 caddy validate --config /etc/caddy/Caddyfile
           bash -n deploy/preparar-servidor.sh
+          bash -n .github/scripts/backup-banco.sh
 
   # Sobe o AgroArca com um banco TiDB (o mesmo tipo do TiDB Cloud, usado no portfólio grátis)
   # e confere se todas as atualizações do banco funcionam nele
@@ -93,7 +94,7 @@ jobs:
       - name: Subir TiDB e AgroArca
         run: |
           docker network create agroarca
-          docker run -d --name tidb --network agroarca pingcap/tidb:v8.5.0
+          docker run -d --name tidb --network agroarca -p 4000:4000 pingcap/tidb:v8.5.0
           docker build -t agroarca .
           docker run -d --name app --network agroarca -p 8080:8080 \
             -e "ConnectionStrings__DefaultConnection=Server=tidb;Port=4000;Database=AgroArcaDB;User=root;Password=;" \
@@ -118,6 +119,22 @@ jobs:
 
       - name: Criar uma conta de teste (grava no TiDB)
         run: bash .github/scripts/testar-cadastro.sh http://localhost:8080
+
+      - name: Testar o backup do banco (gera, abre e confere)
+        env:
+          BANCO_HOST: 127.0.0.1
+          BANCO_PORTA: "4000"
+          BANCO_USUARIO: root
+          BANCO_SENHA: ""
+          BANCO_SSL: DISABLED
+          BACKUP_SENHA: senha-de-teste
+        run: |
+          bash .github/scripts/backup-banco.sh /tmp/backup
+          arquivo=$(ls /tmp/backup/*.sql.gz.enc)
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_SENHA -in "$arquivo" | gunzip > /tmp/backup.sql
+          grep -q 'CREATE TABLE `Animais`' /tmp/backup.sql
+          grep -q 'INSERT INTO `AspNetUsers`' /tmp/backup.sql
+          echo "Backup confere: $(wc -l < /tmp/backup.sql) linhas"
 
       - name: Mostrar o log do sistema
         if: always()

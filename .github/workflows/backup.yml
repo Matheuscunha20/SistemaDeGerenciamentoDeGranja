@@ -1,0 +1,56 @@
+# Backup diário do banco de dados do AgroArca (TiDB Cloud ou MySQL).
+# O arquivo sai CRIPTOGRAFADO (só abre com a senha BACKUP_SENHA) e fica guardado
+# por 30 dias em Actions > Backup do banco > (execução) > Artifacts.
+# Para ligar, crie em Settings > Secrets and variables > Actions > Secrets:
+#   BANCO_HOST, BANCO_PORTA, BANCO_USUARIO, BANCO_SENHA, BANCO_NOME e BACKUP_SENHA
+name: Backup do banco
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # todo dia às 3h (Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Conferir se os segredos existem
+        id: segredos
+        env:
+          BANCO_HOST: ${{ secrets.BANCO_HOST }}
+          BACKUP_SENHA: ${{ secrets.BACKUP_SENHA }}
+        run: |
+          if [ -z "$BANCO_HOST" ] || [ -z "$BACKUP_SENHA" ]; then
+            echo "Segredos do backup ainda não configurados: nada a fazer."
+            echo "configurado=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configurado=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gerar o backup criptografado
+        if: steps.segredos.outputs.configurado == 'true'
+        env:
+          BANCO_HOST: ${{ secrets.BANCO_HOST }}
+          BANCO_PORTA: ${{ secrets.BANCO_PORTA }}
+          BANCO_USUARIO: ${{ secrets.BANCO_USUARIO }}
+          BANCO_SENHA: ${{ secrets.BANCO_SENHA }}
+          BANCO_NOME: ${{ secrets.BANCO_NOME }}
+          BACKUP_SENHA: ${{ secrets.BACKUP_SENHA }}
+          BANCO_SSL: REQUIRED
+        run: bash .github/scripts/backup-banco.sh backup
+
+      - name: Guardar o backup (30 dias)
+        if: steps.segredos.outputs.configurado == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-agroarca-${{ github.run_number }}
+          path: backup/*.sql.gz.enc
+          retention-days: 30
+          if-no-files-found: error

@@ -166,6 +166,16 @@ O sistema fica na porta **8080**. O HTTPS é feito por um proxy na frente (Caddy
 - `.github/workflows/publicar.yml`: quando o CI passa na `master`, monta a imagem, envia para o GitHub Container Registry e atualiza o servidor, conferindo `/saude`. Precisa dos segredos `SERVIDOR_IP` e `SERVIDOR_CHAVE_SSH`.
 - Sem domínio ainda, o sistema fica em `https://<ip-com-traços>.sslip.io`.
 
+### Backups, monitoramento e e-mails
+
+- **Despertador e alerta** (`.github/workflows/despertador.yml`): acessa `/saude` a cada 10 minutos, das 6h às 22h, para o Render grátis não "dormir" no horário de uso. Se o sistema não responder, o GitHub manda um e-mail avisando. Para ligar, crie a *variável* `ENDERECO_DO_SITE` (ex.: `https://agroarca.onrender.com`).
+- **Backup diário** (`.github/workflows/backup.yml`): todo dia às 3h gera uma cópia do banco, compactada e **criptografada**, guardada por 30 dias em *Actions → Backup do banco → Artifacts*. Precisa dos *segredos* `BANCO_HOST`, `BANCO_PORTA`, `BANCO_USUARIO`, `BANCO_SENHA`, `BANCO_NOME` e `BACKUP_SENHA`. Para abrir um backup:
+  ```bash
+  openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in arquivo.sql.gz.enc -out arquivo.sql.gz
+  gunzip arquivo.sql.gz   # gera o .sql para importar no MySQL
+  ```
+- **E-mails com Brevo** (grátis até 300 e-mails por dia): no Render, preencha `Email__Servidor=smtp-relay.brevo.com`, `Email__Usuario` (o login SMTP do Brevo), `Email__Senha` (a chave SMTP) e `Email__Remetente` (o e-mail verificado como remetente).
+
 ## Testes
 
 ```bash

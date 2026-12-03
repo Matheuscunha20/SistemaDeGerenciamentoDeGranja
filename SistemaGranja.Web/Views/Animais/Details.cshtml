@@ -68,6 +68,10 @@
             <dd class="col-sm-8">@(Model.Galpao?.NomeOuNumero ?? "—")</dd>
             <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Lote)</dt>
             <dd class="col-sm-8">@(Model.Lote?.CodigoLote ?? "—")</dd>
+            <dt class="col-sm-4">Mãe</dt>
+            <dd class="col-sm-8">@if (Model.Mae != null) { <a asp-action="Details" asp-route-id="@Model.Mae.Id">@Model.Mae.TagIdentificacao</a> } else { <span>—</span> }</dd>
+            <dt class="col-sm-4">Pai</dt>
+            <dd class="col-sm-8">@if (Model.Pai != null) { <a asp-action="Details" asp-route-id="@Model.Pai.Id">@Model.Pai.TagIdentificacao</a> } else { <span>—</span> }</dd>
         </dl>
     </div>
 </div>
@@ -149,6 +153,58 @@
         </div>
     }
 </div>
+
+@{
+    var coberturas = ViewData["Coberturas"] as List<SistemaGranja.Domain.Cobertura> ?? new();
+    var filhos = ViewData["Filhos"] as List<SistemaGranja.Domain.Animal> ?? new();
+    var ehFemea = SistemaGranja.Services.ReproducaoService.EhFemea(Model.Sexo);
+}
+@if (ehFemea || coberturas.Count > 0 || filhos.Count > 0)
+{
+    <div class="card shadow-sm mt-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Reprodução e filhos</span>
+            @if (ehFemea && Model.Ativo)
+            {
+                <a asp-controller="Reproducao" asp-action="Create" asp-route-femeaId="@Model.Id" class="btn btn-sm btn-agro">+ Registrar cobertura</a>
+            }
+        </div>
+        <div class="card-body">
+            @if (coberturas.Count > 0)
+            {
+                <ul class="lista-painel mb-3">
+                    @foreach (var c in coberturas)
+                    {
+                        <li>
+                            <span class="selo lista-painel-data">@c.Data.ToString("dd/MM/yy")</span>
+                            <span class="lista-painel-texto">
+                                <span class="fw-semibold">@SistemaGranja.Domain.ReproducaoExtensions.NomeExibicao(c.Tipo)@(c.Macho != null ? " · " + c.Macho.TagIdentificacao : "")</span>
+                                <span class="small text-muted">
+                                    @(c.DataParto.HasValue ? $"Parto em {c.DataParto:dd/MM/yyyy}: {c.NascidosVivos} vivo(s)" : c.PartoPrevisto.HasValue && c.EmAndamento ? $"Parto previsto: {c.PartoPrevisto:dd/MM/yyyy}" : "")
+                                </span>
+                            </span>
+                            <span class="badge @SistemaGranja.Domain.ReproducaoExtensions.CorExibicao(c.Situacao)">@SistemaGranja.Domain.ReproducaoExtensions.NomeExibicao(c.Situacao)</span>
+                        </li>
+                    }
+                </ul>
+            }
+            @if (filhos.Count > 0)
+            {
+                <div class="small text-muted mb-1">Filhos (@filhos.Count)</div>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var f in filhos)
+                    {
+                        <a asp-action="Details" asp-route-id="@f.Id" class="btn btn-sm btn-outline-secondary">@f.TagIdentificacao · @f.Sexo · @f.DataNascimento.ToString("dd/MM/yy")</a>
+                    }
+                </div>
+            }
+            @if (coberturas.Count == 0 && filhos.Count == 0)
+            {
+                <p class="text-muted mb-0">Nenhuma cobertura ou filho registrado.</p>
+            }
+        </div>
+    </div>
+}
 
 @{
     var vacinacoes = ViewData["Vacinacoes"] as List<SistemaGranja.Domain.RegistroVacinacao> ?? new List<SistemaGranja.Domain.RegistroVacinacao>();

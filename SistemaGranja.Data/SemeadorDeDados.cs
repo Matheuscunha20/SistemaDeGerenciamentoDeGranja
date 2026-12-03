@@ -127,6 +127,19 @@ namespace SistemaGranja.Data
             await db.SaveChangesAsync();
         }
 
+        // Duração média da gestação de cada espécie (para prever o parto)
+        public static int? GestacaoPadrao(string especie) => especie switch
+        {
+            "Bovino" => 283,
+            "Bubalino" => 310,
+            "Suíno" => 114,
+            "Ovino" => 150,
+            "Caprino" => 150,
+            "Equino" => 340,
+            "Coelho" => 31,
+            _ => null
+        };
+
         public static async Task SemearEspeciesERacasAsync(AppDbContext db)
         {
             var especiesExistentes = await db.Especies
@@ -137,7 +150,7 @@ namespace SistemaGranja.Data
             {
                 if (!especiesExistentes.TryGetValue(nomeEspecie, out var especie))
                 {
-                    especie = new Especie { Nome = nomeEspecie };
+                    especie = new Especie { Nome = nomeEspecie, DiasGestacao = GestacaoPadrao(nomeEspecie) };
                     db.Especies.Add(especie);
                 }
 

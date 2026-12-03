@@ -19,6 +19,7 @@
     <span class="menu-grupo">Manejo</span>
     <a class="menu-item @Ativo("Vacinacoes")" aria-current="@Atual("Vacinacoes")" asp-area="" asp-controller="Vacinacoes" asp-action="Index">@Icones.Svg("sanidade") <span>Vacinação</span></a>
     <a class="menu-item @Ativo("Saude")" aria-current="@Atual("Saude")" asp-area="" asp-controller="Saude" asp-action="Index">@Icones.Svg("saude") <span>Saúde</span></a>
+    <a class="menu-item @Ativo("Reproducao")" aria-current="@Atual("Reproducao")" asp-area="" asp-controller="Reproducao" asp-action="Index">@Icones.Svg("reproducao") <span>Reprodução</span></a>
     <a class="menu-item @Ativo("Estoque")" aria-current="@Atual("Estoque")" asp-area="" asp-controller="Estoque" asp-action="Index">@Icones.Svg("estoque") <span>Estoque</span></a>
     @if (User.PodeGerenciar())
     {

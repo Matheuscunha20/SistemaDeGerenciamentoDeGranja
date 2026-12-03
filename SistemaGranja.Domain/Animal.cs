@@ -78,6 +78,19 @@ namespace SistemaGranja.Domain
         [Display(Name = "Lote")]
         public virtual Lote? Lote { get; set; }
 
+        // Genealogia: mãe e pai (opcionais; podem ser animais que já saíram do rebanho)
+        [Display(Name = "Mãe")]
+        public int? MaeId { get; set; }
+
+        [Display(Name = "Mãe")]
+        public virtual Animal? Mae { get; set; }
+
+        [Display(Name = "Pai")]
+        public int? PaiId { get; set; }
+
+        [Display(Name = "Pai")]
+        public virtual Animal? Pai { get; set; }
+
         // Idade calculada a partir da data de nascimento (não vai para o banco)
         [Display(Name = "Idade")]
         public string IdadeDescricao

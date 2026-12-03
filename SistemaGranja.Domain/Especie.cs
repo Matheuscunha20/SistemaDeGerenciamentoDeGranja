@@ -16,6 +16,11 @@ namespace SistemaGranja.Domain
         [MaxLength(100, ErrorMessage = "Use no máximo {1} caracteres.")]
         public string Nome { get; set; }
 
+        // Usado para prever a data do parto (ex.: bovino 283, suíno 114, ovino e caprino 150)
+        [Display(Name = "Dias de gestação")]
+        [Range(1, 500, ErrorMessage = "Informe entre {1} e {2} dias.")]
+        public int? DiasGestacao { get; set; }
+
         public virtual ICollection<Raca> Racas { get; set; }
 
         public Especie()

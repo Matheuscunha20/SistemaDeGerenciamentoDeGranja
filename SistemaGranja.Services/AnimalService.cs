@@ -65,6 +65,8 @@ namespace SistemaGranja.Services
         public async Task<Animal?> ObterPorIdComRelacionamentosAsync(int id)
         {
             return await ConsultaComRelacionamentos()
+                .Include(a => a.Mae)
+                .Include(a => a.Pai)
                 .FirstOrDefaultAsync(a => a.Id == id);
         }
 
@@ -75,6 +77,11 @@ namespace SistemaGranja.Services
             return await _context.Animais
                 .AnyAsync(a => a.Ativo && a.TagIdentificacao.ToLower() == tagNormalizada && a.Id != ignorarId);
         }
+
+        public Task<List<Animal>> ObterParaGenealogiaAsync() =>
+            _context.Animais.AsNoTracking()
+                .OrderByDescending(a => a.Ativo).ThenBy(a => a.TagIdentificacao)
+                .ToListAsync();
 
         public async Task AdicionarAsync(Animal animal)
         {

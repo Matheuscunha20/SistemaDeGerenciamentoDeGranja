@@ -25,3 +25,16 @@ if [ "$CODIGO" != "302" ]; then
   exit 1
 fi
 echo "Conta de teste criada com sucesso."
+
+# Já logado com a conta nova: abre as telas principais e confere que nenhuma dá erro
+PAGINAS="/ /Animais /Animais/Create /Lotes /Lotes/Create /Galpoes /Vacinacoes /Saude /Estoque /Estoque/Create
+/Financeiro /Financeiro/Contas /Financeiro/FluxoDeCaixa /Financeiro/Resultados
+/Pesagens/Create /Reproducao /Reproducao/Create /Especies /Equipe ${PAGINAS_EXTRAS:-}"
+FALHAS=0
+for pagina in $PAGINAS; do
+  codigo=$(curl -s -o /tmp/pagina.html -w "%{http_code}" -b "$COOKIES" "$URL$pagina")
+  echo "$pagina -> $codigo"
+  if [ "$codigo" != "200" ]; then FALHAS=$((FALHAS + 1)); fi
+done
+if [ "$FALHAS" -gt 0 ]; then echo "$FALHAS tela(s) com erro."; exit 1; fi
+echo "Todas as telas abriram."

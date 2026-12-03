@@ -13,6 +13,8 @@ namespace SistemaGranja.Services
         Task<IEnumerable<Animal>> ObterFiltradosAsync(string? busca, int? especieId, int? galpaoId, string? statusSaude, bool foraDoRebanho = false);
 
         Task<Animal?> ObterPorIdComRelacionamentosAsync(int id);
+        // Todos os animais (também os que saíram), para escolher mãe, pai ou reprodutor
+        Task<List<Animal>> ObterParaGenealogiaAsync();
         Task<bool> ExisteTagAsync(string tag, int? ignorarId = null);
         Task AdicionarAsync(Animal animal);
         Task AtualizarAsync(Animal animal);

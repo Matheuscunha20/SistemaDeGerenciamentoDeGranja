@@ -31,7 +31,7 @@ PAGINAS="/ /Animais /Animais/Create /Lotes /Lotes/Create /Galpoes /Vacinacoes /S
 /Financeiro /Financeiro/Contas /Financeiro/FluxoDeCaixa /Financeiro/Resultados
 /Pesagens/Create /Reproducao /Reproducao/Create /Agenda /Agenda?dias=90 /Fazenda /Especies /Equipe
 /Busca /Busca?q=teste /Historico /Relatorios /Relatorios/Ver/rebanho /Relatorios/Ver/financeiro /Relatorios/Ver/sanidade
-/Relatorios/Ver/pesagens /Relatorios/Ver/estoque /Relatorios/Ver/reproducao /Relatorios/Excel/financeiro /Relatorios/ExportarTudo /Campo /Campo/Dados ${PAGINAS_EXTRAS:-}"
+/Relatorios/Ver/pesagens /Relatorios/Ver/estoque /Relatorios/Ver/reproducao /Relatorios/Excel/financeiro /Relatorios/ExportarTudo /Campo /Campo/Dados /Plano ${PAGINAS_EXTRAS:-}"
 FALHAS=0
 for pagina in $PAGINAS; do
   codigo=$(curl -s -o /tmp/pagina.html -w "%{http_code}" -b "$COOKIES" "$URL$pagina")
@@ -40,3 +40,7 @@ for pagina in $PAGINAS; do
 done
 if [ "$FALHAS" -gt 0 ]; then echo "$FALHAS tela(s) com erro."; exit 1; fi
 echo "Todas as telas abriram."
+
+# Conta nova começa no teste grátis
+curl -s -b "$COOKIES" "$URL/Plano" | grep -q "Teste grátis" || { echo "A conta nova deveria estar no teste grátis."; exit 1; }
+echo "Conta nova no teste grátis."

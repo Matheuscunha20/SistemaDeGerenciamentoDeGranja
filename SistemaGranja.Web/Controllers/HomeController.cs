@@ -31,6 +31,8 @@ namespace SistemaGranja.Web.Controllers
             var agenda = await _agenda.ObterAsync(DateTime.Today, 0, User.PodeGerenciar());
             ViewData["AgendaHoje"] = agenda;
             ViewData["PrimeirosPassos"] = await _passos.ObterAsync(User.EhDono());
+            if (User.EhDono())
+                ViewData["Plano"] = await HttpContext.RequestServices.GetRequiredService<IPlanoService>().ObterSituacaoAsync();
             return View("Painel", await _painelService.ObterResumoAsync());
         }
 

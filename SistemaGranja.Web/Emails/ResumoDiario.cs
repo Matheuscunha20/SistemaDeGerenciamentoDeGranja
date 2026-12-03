@@ -61,6 +61,15 @@ namespace SistemaGranja.Web.Emails
                 db.DefinirFazenda(fazendaId);
 
                 var fazenda = await db.Fazendas.FirstAsync(f => f.Id == fazendaId, parar);
+
+                // Resumo por e-mail depende do plano
+                var plano = await escopo.ServiceProvider.GetRequiredService<IPlanoService>().ObterSituacaoAsync(fazendaId);
+                if (!plano.Tem(Recurso.ResumoDiarioPorEmail))
+                {
+                    fazenda.UltimoResumoEm = hoje;
+                    await db.SaveChangesAsync(parar);
+                    continue;
+                }
                 var agenda = await escopo.ServiceProvider.GetRequiredService<IAgendaService>().ObterAsync(hoje, 0, incluirFinanceiro: true);
 
                 if (agenda.Count > 0)

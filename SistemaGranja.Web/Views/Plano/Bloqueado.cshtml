@@ -1,0 +1,14 @@
+@model SistemaGranja.Domain.Recurso
+@using SistemaGranja.Domain
+@{
+    ViewData["Title"] = CatalogoDePlanos.NomeDoRecurso(Model);
+    var produtor = CatalogoDePlanos.Obter(TipoPlano.Produtor);
+}
+<div class="card shadow-sm mx-auto my-4 text-center" style="max-width: 560px;">
+    <div class="card-body p-4">
+        <div class="mb-3 text-success">@Icones.Svg("relatorio", 40)</div>
+        <h1 class="h4">@CatalogoDePlanos.NomeDoRecurso(Model)</h1>
+        <p class="text-muted">Este recurso faz parte do plano <strong>@produtor.Nome</strong> (@produtor.PrecoMensal.ToString("C")/mês) e do plano Fazenda. Seus dados continuam todos guardados.</p>
+        <a asp-controller="Plano" asp-action="Index" class="btn btn-agro">Ver planos</a>
+    </div>
+</div>

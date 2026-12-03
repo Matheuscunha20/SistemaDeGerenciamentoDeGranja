@@ -174,10 +174,16 @@ public class AnimaisController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
         [Bind("TagIdentificacao,Nome,RacaId,DataNascimento,Sexo,PesoAtual,StatusSaude,GalpaoId,LoteId,MaeId,PaiId")] Animal animal,
-        int? especieId)
+        int? especieId,
+        [FromServices] IPlanoService planos)
     {
         LimparValidacaoDeNavegacao();
         await ValidarAsync(animal);
+
+        // Limite de animais do plano
+        var situacao = await planos.ObterSituacaoAsync();
+        if (!situacao.PodeAdicionarAnimais())
+            ModelState.AddModelError(string.Empty, situacao.MensagemLimiteDeAnimais);
 
         if (ModelState.IsValid)
         {

@@ -7,6 +7,7 @@ using SistemaGranja.Domain;
 
 // Histórico de alterações: quem cadastrou, alterou ou excluiu o quê, e quando (só o dono vê)
 [Authorize(Policy = Politicas.Dono)]
+[RequerRecurso(Recurso.HistoricoDeAlteracoes)]
 public class HistoricoController : Controller
 {
     private const int PorPagina = 50;

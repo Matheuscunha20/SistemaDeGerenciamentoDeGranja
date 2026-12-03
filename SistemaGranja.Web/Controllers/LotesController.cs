@@ -58,7 +58,10 @@ public class LotesController : Controller
         if (User.PodeGerenciar())
         {
             ViewData["Resultado"] = await _financeiro.ObterResultadoDoLoteAsync(lote.Id);
-            ViewData["Indicadores"] = await _indicadores.ObterDoLoteAsync(lote.Id);
+            if ((await HttpContext.RequestServices.GetRequiredService<IPlanoService>().ObterSituacaoAsync()).Tem(SistemaGranja.Domain.Recurso.IndicadoresDoLote))
+                ViewData["Indicadores"] = await _indicadores.ObterDoLoteAsync(lote.Id);
+            else
+                ViewData["IndicadoresBloqueados"] = true;
         }
         return View(lote);
     }

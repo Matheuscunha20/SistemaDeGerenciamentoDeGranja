@@ -103,10 +103,23 @@ public class ReproducaoController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Parto(int id, DateTime data, int vivos, int mortos, string? observacoes, List<FilhoteNovo>? filhotes)
+    public async Task<IActionResult> Parto(int id, DateTime data, int vivos, int mortos, string? observacoes, List<FilhoteNovo>? filhotes,
+        [FromServices] IPlanoService planos)
     {
         var cobertura = await _reproducao.ObterPorIdAsync(id);
         if (cobertura == null) return NotFound();
+
+        // Filhotes entram no rebanho: respeitam o limite do plano
+        var novos = (filhotes ?? new()).Count(f => !string.IsNullOrWhiteSpace(f.Tag));
+        var situacao = await planos.ObterSituacaoAsync();
+        if (novos > 0 && !situacao.PodeAdicionarAnimais(novos))
+        {
+            ModelState.AddModelError(string.Empty, $"Seu plano {situacao.Atual.Nome} tem vaga para mais {situacao.VagasDeAnimais} animal(is). Registre o parto sem cadastrar os filhotes ou veja os planos em Meu plano.");
+            ViewData["Filhotes"] = filhotes;
+            ViewData["Vivos"] = vivos;
+            ViewData["Mortos"] = mortos;
+            return View(cobertura);
+        }
 
         var resultado = await _reproducao.RegistrarPartoAsync(id, data, vivos, mortos, filhotes ?? new(), observacoes);
         if (!resultado.Sucesso)

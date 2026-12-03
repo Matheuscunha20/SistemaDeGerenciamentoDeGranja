@@ -1,0 +1,63 @@
+@model List<AdminController.LinhaCliente>
+@using SistemaGranja.Domain
+@{
+    ViewData["Title"] = "Clientes do AgroArca";
+    var demonstracoes = (bool)ViewData["Demonstracoes"]!;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Clientes do AgroArca</h1>
+        <p class="text-muted mb-0">Área do administrador: @Model.Count fazenda(s). Ative o plano depois de receber o pagamento.</p>
+    </div>
+    <a asp-action="Index" asp-route-demonstracoes="@(!demonstracoes)" class="btn btn-sm btn-outline-secondary">@(demonstracoes ? "Esconder demonstrações" : "Mostrar demonstrações")</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table tabela-cartoes align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Fazenda</th>
+                    <th>Dono</th>
+                    <th>Criada em</th>
+                    <th>Plano em uso</th>
+                    <th>Uso</th>
+                    <th>Ativar plano</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var l in Model)
+            {
+                var s = l.Situacao;
+                <tr>
+                    <td class="fw-semibold">@l.Fazenda.Nome @if (l.Fazenda.Demonstracao) { <span class="badge bg-info">Demo</span> }</td>
+                    <td class="small">@(l.EmailDoDono ?? "—")</td>
+                    <td>@l.Fazenda.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @s.Atual.Nome
+                        <div class="small text-muted">
+                            @(s.EmTeste ? $"teste até {s.TesteAte:dd/MM}" : s.Atual.Tipo != TipoPlano.Gratis && !s.Demonstracao ? $"pago até {s.ValidoAte:dd/MM/yyyy}" : s.TesteTerminou ? "teste terminou" : "")
+                        </div>
+                    </td>
+                    <td class="small">@s.AnimaisAtivos animais · @s.Usuarios pessoa(s)</td>
+                    <td>
+                        <form asp-action="DefinirPlano" method="post" class="d-flex flex-wrap gap-1 align-items-center">
+                            <input type="hidden" name="fazendaId" value="@l.Fazenda.Id" />
+                            <select name="plano" class="form-select form-select-sm" style="width: auto;" aria-label="Plano">
+                                @foreach (var p in CatalogoDePlanos.Planos)
+                                {
+                                    <option value="@p.Tipo" selected="@(p.Tipo == l.Fazenda.Plano)">@p.Nome</option>
+                                }
+                            </select>
+                            <input type="date" name="validoAte" class="form-control form-control-sm" style="width: auto;" value="@(l.Fazenda.PlanoValidoAte?.ToString("yyyy-MM-dd") ?? DateTime.Today.AddMonths(1).ToString("yyyy-MM-dd"))" aria-label="Pago até" />
+                            <button class="btn btn-sm btn-agro">Salvar</button>
+                            <button class="btn btn-sm btn-outline-secondary" name="estenderTesteDias" value="14" title="Dar mais 14 dias de teste">+14 dias de teste</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

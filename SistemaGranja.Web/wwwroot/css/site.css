@@ -1146,3 +1146,8 @@ a.selo:hover { filter: brightness(0.96); }
 .leitor-video { position: relative; border-radius: .75rem; overflow: hidden; background: #000; aspect-ratio: 4 / 3; }
 .leitor-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .leitor-mira { position: absolute; inset: 22% 12%; border: 3px solid rgba(255,255,255,.85); border-radius: .75rem; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+
+/* Meu plano */
+.plano-destaque { border: 2px solid var(--aa-verde); }
+.plano-preco { font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 1.8rem; }
+.plano-itens li { padding: .2rem 0; }

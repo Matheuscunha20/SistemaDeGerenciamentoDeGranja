@@ -1,8 +1,14 @@
-@* Opções da conta: Minha conta, Equipe, Dados da fazenda e Sair *@
+@* Opções da conta: Minha conta, Equipe, Dados da fazenda, Meu plano e Sair *@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuracao
 @if (User.EhDono())
 {
     <li><a class="dropdown-item" asp-area="" asp-controller="Equipe" asp-action="Index">@Icones.Svg("equipe", 18) Equipe</a></li>
     <li><a class="dropdown-item" asp-area="" asp-controller="Fazenda" asp-action="Index">@Icones.Svg("galpoes", 18) Dados da fazenda</a></li>
+    <li><a class="dropdown-item" asp-area="" asp-controller="Plano" asp-action="Index">@Icones.Svg("relatorio", 18) Meu plano</a></li>
+}
+@if (SistemaGranja.Web.Identidade.AdministradorDoSistema.Eh(User, Configuracao))
+{
+    <li><a class="dropdown-item" asp-area="" asp-controller="Admin" asp-action="Index">@Icones.Svg("equipe", 18) Clientes (admin)</a></li>
 }
 @* Aparece só quando o navegador permite instalar o app (Chrome, Edge, Android) *@
 <li class="d-none" data-instalar-app><button type="button" class="dropdown-item">@Icones.Svg("baixar", 18) Instalar o app</button></li>

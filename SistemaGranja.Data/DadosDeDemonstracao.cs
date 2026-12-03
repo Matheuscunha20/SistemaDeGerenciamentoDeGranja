@@ -161,6 +161,9 @@ namespace SistemaGranja.Data
             db.Coberturas.Add(new Cobertura { FemeaId = vacas[7].Id, MachoId = touro.Id, Data = hoje.AddDays(-34), PartoPrevisto = hoje.AddDays(-34 + 283) });
             db.Coberturas.Add(new Cobertura { FemeaId = vacas[8].Id, Tipo = TipoCobertura.Inseminacao, ReprodutorExterno = "Sêmen Angus - partida 1020", Data = hoje.AddDays(-80), Diagnostico = ResultadoPrenhez.Vazia, DataDiagnostico = hoje.AddDays(-40) });
 
+            // Salva aqui: no MySQL os Ids dos bezerros só existem depois de gravar
+            await db.SaveChangesAsync();
+
             // Vacinas: clostridioses em todo o rebanho; raiva com reforço chegando; leptospirose atrasada nas vacas
             var clostridioses = vacinas.FirstOrDefault(v => v.NomeVacina.StartsWith("Clostridioses"));
             var raiva = vacinas.FirstOrDefault(v => v.NomeVacina == "Raiva");

@@ -74,7 +74,7 @@
     var passos = ViewData["PrimeirosPassos"] as List<PassoInicial> ?? new();
     var feitos = passos.Count(p => p.Feito);
 }
-@if (passos.Count > 0 && feitos < passos.Count)
+@if (passos.Count > 0 && feitos < passos.Count && !(plano?.Demonstracao ?? false) && !SistemaGranja.Web.Demonstracao.ServicoDeDemonstracao.EhDemonstracao(User))
 {
     <div class="card shadow-sm mb-3 primeiros-passos" data-ocultavel="primeiros-passos">
         <div class="card-header d-flex justify-content-between align-items-center">

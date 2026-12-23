@@ -1,0 +1,16 @@
+@* Painel verde ao lado das telas de Entrar e Criar conta *@
+@using SistemaGranja.Domain
+<div class="conta-lado">
+    <a class="app-marca mb-4" asp-area="" asp-controller="Home" asp-action="Index">
+        <span class="app-marca-icone">@Icones.Svg("marca", 22)</span>
+        <span class="app-marca-nome">AgroArca</span>
+    </a>
+    <h2>Sua fazenda organizada no celular.</h2>
+    <ul>
+        <li>Pesagens e ganho de peso por lote</li>
+        <li>Agenda de vacinas, partos e contas</li>
+        <li>Custo por kg e resultado de cada lote</li>
+        <li>Modo campo: funciona sem internet</li>
+    </ul>
+    <p class="conta-lado-rodape">@CatalogoDePlanos.DiasDeTesteGratis dias grátis com tudo liberado · sem cartão de crédito</p>
+</div>

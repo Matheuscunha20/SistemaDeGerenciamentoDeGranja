@@ -1,35 +1,229 @@
+@using SistemaGranja.Domain
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuracao
 @{
-    ViewData["Title"] = "Início";
+    ViewData["Title"] = "Gestão de rebanho e fazenda pelo celular";
+    ViewData["PaginaInteira"] = true;
+    ViewData["Descricao"] = "AgroArca: controle o rebanho, as pesagens, a sanidade, a reprodução, o estoque e o financeiro da fazenda pelo celular, até sem internet no curral. Teste grátis por 14 dias.";
+    var produtor = CatalogoDePlanos.Obter(TipoPlano.Produtor);
 }
 
-<div class="text-center py-5">
-    <h1 class="display-4 fw-bold">AgroArca</h1>
-    <p class="lead text-muted mb-4">Cuide do seu rebanho como um bom pastor.</p>
-    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-agro btn-lg me-2">Entrar</a>
-    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary btn-lg">Criar conta</a>
-    <form asp-controller="Demonstracao" asp-action="Entrar" method="post" class="mt-4">
-        <button type="submit" class="btn btn-link btn-lg fw-semibold">Ver demonstração sem cadastro →</button>
-        <div class="small text-muted">Uma fazenda de exemplo com rebanho, pesagens, vacinas, reprodução e financeiro.</div>
-    </form>
-</div>
 
-<div class="row g-4 pb-4">
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm"><div class="card-body">
-            <h2 class="h5">Rebanho organizado</h2>
-            <p class="text-muted mb-0">Animais de qualquer espécie, com raça, idade, galpão e lote. Busca e filtros para achar qualquer um em segundos.</p>
-        </div></div>
+<section class="vendas-abertura">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="vendas-selo">Para pecuaristas e criadores de qualquer espécie</span>
+                <h1 class="vendas-titulo">Sua fazenda organizada no celular, <span>até sem internet no curral.</span></h1>
+                <p class="vendas-subtitulo">Rebanho, pesagens, vacinas, reprodução, estoque e financeiro num só lugar. Saiba quanto cada lote ganha por dia, o que está atrasado e se você está tendo lucro.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-lg vendas-botao-principal">Começar teste grátis de @CatalogoDePlanos.DiasDeTesteGratis dias</a>
+                    <form asp-controller="Demonstracao" asp-action="Entrar" method="post">
+                        <button type="submit" class="btn btn-lg btn-outline-light">Ver demonstração</button>
+                    </form>
+                </div>
+                <ul class="vendas-confianca">
+                    <li>Sem cartão de crédito</li>
+                    <li>Plano grátis para sempre</li>
+                    <li>Seus dados só seus</li>
+                </ul>
+            </div>
+            <div class="col-lg-6">
+                <div class="vendas-aparelhos" aria-hidden="true">
+                    <div class="moldura-navegador">
+                        <div class="moldura-barra"><span></span><span></span><span></span></div>
+                        <img src="~/img/vendas/painel.webp" alt="" width="1600" height="1000" />
+                    </div>
+                    <div class="moldura-celular">
+                        <img src="~/img/vendas/celular-campo.webp" alt="" width="780" height="1688" />
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm"><div class="card-body">
-            <h2 class="h5">Sanidade em dia</h2>
-            <p class="text-muted mb-0">Agenda de vacinas com doses atrasadas, vacinação em grupo e histórico de saúde de cada animal.</p>
-        </div></div>
+</section>
+
+<section class="vendas-destaques">
+    <div class="container">
+        <ul class="vendas-destaques-lista">
+            <li>@Icones.Svg("animais", 22) <span><strong>Qualquer criação</strong> bovinos, suínos, ovinos, caprinos, aves...</span></li>
+            <li>@Icones.Svg("campo", 22) <span><strong>Funciona offline</strong> registra no curral, envia depois</span></li>
+            <li>@Icones.Svg("equipe", 22) <span><strong>Equipe com permissões</strong> dono, gerente e funcionário</span></li>
+            <li>@Icones.Svg("relatorio", 22) <span><strong>Relatórios prontos</strong> PDF e Excel para o contador</span></li>
+        </ul>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100 shadow-sm"><div class="card-body">
-            <h2 class="h5">Estoque sob controle</h2>
-            <p class="text-muted mb-0">Entradas e saídas de alimento, aviso de estoque baixo e previsão de quantos dias o estoque dura.</p>
-        </div></div>
+</section>
+
+<section class="vendas-secao" id="recursos">
+    <div class="container">
+        <div class="vendas-cabecalho">
+            <h2>Feito para as perguntas do dia a dia da fazenda</h2>
+            <p>Cada tela responde uma dúvida que o produtor tem todo dia.</p>
+        </div>
+
+        <div class="vendas-recurso">
+            <div class="vendas-recurso-texto">
+                <span class="vendas-pergunta">"Quanto meu lote está ganhando por dia?"</span>
+                <h3>Pesagens, ganho de peso e previsão de venda</h3>
+                <p>Pese um animal ou o lote inteiro numa tela só. O AgroArca calcula o ganho médio diário (GMD), mostra a evolução no gráfico e avisa quando o lote chega ao peso de venda.</p>
+                <ul>
+                    <li>Animais que ganham pouco aparecem em destaque</li>
+                    <li>Previsão da data de venda pelo ritmo atual</li>
+                </ul>
+            </div>
+            <div class="vendas-recurso-imagem"><img src="~/img/vendas/lote-peso.webp" alt="Tela de ganho de peso do lote com GMD, peso de venda, previsão e gráfico" width="1600" height="872" loading="lazy" /></div>
+        </div>
+
+        <div class="vendas-recurso invertido">
+            <div class="vendas-recurso-texto">
+                <span class="vendas-pergunta">"Qual vacina está atrasada?"</span>
+                <h3>Agenda única da fazenda</h3>
+                <p>Vacinas a reforçar, diagnósticos de prenhez, partos previstos, estoque acabando e contas a pagar, tudo organizado por dia. Um clique e você já registra o que precisa.</p>
+                <ul>
+                    <li>Atrasados em vermelho, no topo</li>
+                    <li>Resumo do dia por e-mail, de manhã</li>
+                </ul>
+            </div>
+            <div class="vendas-recurso-imagem"><img src="~/img/vendas/agenda.webp" alt="Tela da agenda com vacinas atrasadas, diagnóstico e contas" width="1600" height="1000" loading="lazy" /></div>
+        </div>
+
+        <div class="vendas-recurso">
+            <div class="vendas-recurso-texto">
+                <span class="vendas-pergunta">"Quando essa vaca vai parir?"</span>
+                <h3>Reprodução e genealogia</h3>
+                <p>Registre coberturas e inseminações, marque o diagnóstico de prenhez com um toque e veja a data prevista do parto. No parto, os filhotes já entram no rebanho com mãe e pai.</p>
+                <ul>
+                    <li>Taxa de prenhez e nascimentos do ano</li>
+                    <li>Partos atrasados em destaque</li>
+                </ul>
+            </div>
+            <div class="vendas-recurso-imagem"><img src="~/img/vendas/reproducao.webp" alt="Tela de reprodução com fêmeas prenhes e partos previstos" width="1600" height="1000" loading="lazy" /></div>
+        </div>
+
+        <div class="vendas-recurso invertido">
+            <div class="vendas-recurso-texto">
+                <span class="vendas-pergunta">"Estou tendo lucro com esse lote?"</span>
+                <h3>Custos, indicadores e financeiro</h3>
+                <p>A ração consumida e as despesas entram no custo do lote. Você vê custo por animal, custo por kg produzido e conversão alimentar, além de contas a pagar, fluxo de caixa e resultado por lote.</p>
+                <ul>
+                    <li>Compra no estoque vira despesa sozinha</li>
+                    <li>Venda de animais vira receita sozinha</li>
+                </ul>
+            </div>
+            <div class="vendas-recurso-imagem"><img src="~/img/vendas/lote-indicadores.webp" alt="Indicadores do lote: custo por animal, custo por kg, conversão alimentar e mortalidade" width="1600" height="585" loading="lazy" /></div>
+        </div>
+
+        <div class="vendas-recurso">
+            <div class="vendas-recurso-texto">
+                <span class="vendas-pergunta">"No curral não pega internet."</span>
+                <h3>Modo campo, feito para o curral</h3>
+                <p>Registre pesagens e vacinas sem sinal. Tudo fica guardado no celular e é enviado sozinho quando a internet volta. O brinco pode ser lido pela câmera.</p>
+                <ul>
+                    <li>Instale como app na tela do celular</li>
+                    <li>Letras grandes e botões fáceis de tocar</li>
+                </ul>
+            </div>
+            <div class="vendas-recurso-imagem vendas-recurso-celular">
+                <div class="moldura-celular moldura-celular-solta"><img src="~/img/vendas/celular-campo.webp" alt="Modo campo no celular registrando uma pesagem" width="780" height="1688" loading="lazy" /></div>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+<section class="vendas-secao vendas-secao-clara">
+    <div class="container">
+        <div class="vendas-cabecalho">
+            <h2>Comece em 3 passos</h2>
+        </div>
+        <ol class="vendas-passos">
+            <li><span>1</span><h3>Crie sua conta</h3><p>Só o nome da fazenda, e-mail e senha. Leva um minuto.</p></li>
+            <li><span>2</span><h3>Cadastre o rebanho</h3><p>Galpões, lotes e animais. As raças das principais espécies já vêm prontas.</p></li>
+            <li><span>3</span><h3>Acompanhe pelo celular</h3><p>Pesagens, vacinas e o painel com o que precisa da sua atenção hoje.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="vendas-secao" id="planos">
+    <div class="container">
+        <div class="vendas-cabecalho">
+            <h2>Planos simples, sem surpresa</h2>
+            <p>Teste tudo por @CatalogoDePlanos.DiasDeTesteGratis dias. Depois, continue no Grátis ou escolha um plano.</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+            @foreach (var plano in CatalogoDePlanos.Planos)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 plano-cartao @(plano.Destaque ? "plano-destaque" : "")">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="h5 mb-0">@plano.Nome</h3>
+                                @if (plano.Destaque) { <span class="badge bg-success">Recomendado</span> }
+                            </div>
+                            <p class="text-muted small mt-1">@plano.Resumo</p>
+                            <div class="plano-preco mb-3">
+                                @if (plano.PrecoMensal == 0) { <span>R$ 0</span><small class="text-muted"> para sempre</small> }
+                                else { <span>@plano.PrecoMensal.ToString("C")</span><small class="text-muted"> /mês</small> }
+                            </div>
+                            <ul class="list-unstyled small flex-grow-1 plano-itens">
+                                <li>Até <strong>@plano.LimiteDeAnimais.ToString("N0")</strong> animais</li>
+                                <li>@(plano.LimiteDeUsuarios == 1 ? "1 pessoa (o dono)" : $"Até {plano.LimiteDeUsuarios} pessoas na equipe")</li>
+                                <li>Rebanho, pesagens, sanidade, reprodução, estoque, financeiro, agenda e modo campo</li>
+                                @foreach (var r in Enum.GetValues<Recurso>())
+                                {
+                                    <li class="@(plano.Tem(r) ? "" : "text-muted text-decoration-line-through")">@CatalogoDePlanos.NomeDoRecurso(r)</li>
+                                }
+                            </ul>
+                            <a asp-area="Identity" asp-page="/Account/Register" class="btn w-100 @(plano.Destaque ? "btn-agro" : "btn-outline-primary")">@(plano.PrecoMensal == 0 ? "Criar conta grátis" : "Começar teste grátis")</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="vendas-secao vendas-secao-clara" id="duvidas">
+    <div class="container" style="max-width: 820px;">
+        <div class="vendas-cabecalho">
+            <h2>Dúvidas frequentes</h2>
+        </div>
+        <div class="vendas-duvidas">
+            <details open>
+                <summary>Funciona mesmo sem internet?</summary>
+                <p>Sim, no Modo campo. Você registra pesagens e vacinas no curral e elas ficam guardadas no celular. Quando a internet volta, o envio acontece sozinho. As outras telas precisam de conexão.</p>
+            </details>
+            <details>
+                <summary>Quais animais posso cadastrar?</summary>
+                <p>Bovinos, bubalinos, suínos, ovinos, caprinos, equinos, aves e outras espécies que você cadastrar. As raças mais comuns já vêm prontas.</p>
+            </details>
+            <details>
+                <summary>Preciso instalar algum programa?</summary>
+                <p>Não. O AgroArca abre no navegador do celular ou do computador. No celular, você pode instalar como app na tela inicial com um toque.</p>
+            </details>
+            <details>
+                <summary>Meus dados ficam seguros?</summary>
+                <p>Cada fazenda só vê os próprios dados, o acesso é protegido por senha e a conexão é criptografada. Você pode baixar todos os seus dados em Excel quando quiser.</p>
+            </details>
+            <details>
+                <summary>O que acontece quando o teste grátis termina?</summary>
+                <p>A fazenda passa para o plano Grátis (até @CatalogoDePlanos.Obter(TipoPlano.Gratis).LimiteDeAnimais animais) sem perder nenhum dado. Para continuar com tudo, é só escolher um plano.</p>
+            </details>
+            <details>
+                <summary>Posso colocar minha equipe?</summary>
+                <p>Sim. Convide gerentes e funcionários por link (até pelo WhatsApp). Cada pessoa tem o próprio acesso, e o funcionário não vê o financeiro nem apaga registros.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="vendas-chamada">
+    <div class="container text-center">
+        <h2>Cuide do seu rebanho como um bom pastor.</h2>
+        <p>Teste grátis por @CatalogoDePlanos.DiasDeTesteGratis dias. Sem cartão, sem compromisso.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-lg vendas-botao-principal">Começar agora</a>
+            <form asp-controller="Demonstracao" asp-action="Entrar" method="post">
+                <button type="submit" class="btn btn-lg btn-outline-light">Ver demonstração</button>
+            </form>
+        </div>
+    </div>
+</section>

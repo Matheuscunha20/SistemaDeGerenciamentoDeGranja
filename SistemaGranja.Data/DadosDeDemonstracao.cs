@@ -233,7 +233,8 @@ namespace SistemaGranja.Data
                 db.MovimentacoesEstoqueAlimento.Add(new MovimentacaoEstoqueAlimento
                 {
                     TipoAlimentoId = silagem.Id, TipoMovimentacao = TipoMovimentacaoEstoque.SaidaConsumo, DataMovimentacao = hoje.AddDays(-semana * 7),
-                    Quantidade = 1300, UnidadeMedida = "Kg", FornecedorOuDestino = "Confinamento 1", LoteId = loteEngorda.Id, FuncionarioId = joao.Id
+                    // Silagem (volumoso) não entra na conversão alimentar do lote: só a ração
+                    Quantidade = 1300, UnidadeMedida = "Kg", FornecedorOuDestino = "Confinamento 1", FuncionarioId = joao.Id
                 });
                 db.MovimentacoesEstoqueAlimento.Add(new MovimentacaoEstoqueAlimento
                 {

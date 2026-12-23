@@ -22,6 +22,14 @@
     <meta name="apple-mobile-web-app-title" content="AgroArca" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>@ViewData["Title"] - AgroArca</title>
+    @if (ViewData["Descricao"] is string descricao)
+    {
+        <meta name="description" content="@descricao" />
+        <meta property="og:title" content="AgroArca - @ViewData["Title"]" />
+        <meta property="og:description" content="@descricao" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="@($"{Context.Request.Scheme}://{Context.Request.Host}/img/vendas/painel.webp")" />
+    }
     @* Aplica o tema (claro/escuro) antes de desenhar a página, para não piscar *@
     <script>
         (function () {
@@ -39,7 +47,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="@(logado ? "app-logado" : "app-visitante")">
+<body class="@(logado ? "app-logado" : "app-visitante")@(ViewData["PaginaInteira"] is true ? " pagina-de-vendas" : "")">
     @if (logado)
     {
         <div class="app-shell">
@@ -187,6 +195,50 @@
                 </div>
             </div>
         </div>
+    }
+    else if (ViewData["PaginaInteira"] is true)
+    {
+        @* Página de vendas: seções de largura total *@
+        <header class="vendas-topo">
+            <div class="container d-flex align-items-center justify-content-between gap-3">
+                <a class="app-marca" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="app-marca-icone">@Icones.Svg("marca", 22)</span>
+                    <span class="app-marca-nome">AgroArca</span>
+                </a>
+                <nav class="vendas-menu d-none d-md-flex" aria-label="Seções">
+                    <a href="#recursos">Recursos</a>
+                    <a href="#planos">Planos</a>
+                    <a href="#duvidas">Dúvidas</a>
+                </nav>
+                <div class="d-flex align-items-center gap-2">
+                    <a class="btn btn-outline-light" asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+                    <a class="btn vendas-botao-principal d-none d-sm-inline-block" asp-area="Identity" asp-page="/Account/Register">Teste grátis</a>
+                </div>
+            </div>
+        </header>
+        <main role="main">
+            @if (TempData["Erro"] is string erroVendas)
+            {
+                <div class="container pt-3"><div class="alert alert-danger mb-0" role="alert">@erroVendas</div></div>
+            }
+            @RenderBody()
+        </main>
+        <footer class="vendas-rodape">
+            <div class="container d-flex flex-wrap justify-content-between gap-3">
+                <div>
+                    <div class="app-marca-nome">AgroArca</div>
+                    <div class="small">Cuide do seu rebanho como um bom pastor.</div>
+                </div>
+                <nav class="d-flex flex-wrap gap-3 small" aria-label="Rodapé">
+                    <a href="#recursos">Recursos</a>
+                    <a href="#planos">Planos</a>
+                    <a href="#duvidas">Dúvidas</a>
+                    <a asp-area="Identity" asp-page="/Account/Login">Entrar</a>
+                    <a asp-area="Identity" asp-page="/Account/Register">Criar conta</a>
+                </nav>
+                <div class="small w-100">&copy; @DateTime.Now.Year AgroArca</div>
+            </div>
+        </footer>
     }
     else
     {

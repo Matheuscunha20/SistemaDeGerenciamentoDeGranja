@@ -55,6 +55,10 @@ namespace SistemaGranja.Web.Areas.Identity.Pages.Account
             [Display(Name = "Confirmar senha")]
             [Compare(nameof(Senha), ErrorMessage = "As senhas não conferem.")]
             public string ConfirmarSenha { get; set; } = string.Empty;
+
+            // LGPD: aceite dos Termos de Uso e da Política de Privacidade
+            [Range(typeof(bool), "true", "true", ErrorMessage = "Para entrar na equipe, aceite os Termos de Uso e a Política de Privacidade.")]
+            public bool AceitoTermos { get; set; }
         }
 
         public async Task OnGetAsync()
@@ -79,7 +83,9 @@ namespace SistemaGranja.Web.Areas.Identity.Pages.Account
                 UserName = Convite.Email,
                 Email = Convite.Email,
                 FazendaId = Convite.FazendaId,
-                Perfil = Convite.Perfil
+                Perfil = Convite.Perfil,
+                AceiteTermosEm = DateTime.UtcNow,
+                VersaoTermosAceita = SistemaGranja.Web.Legal.DocumentosLegais.VersaoAtual
             };
             var resultado = await _userManager.CreateAsync(usuario, Input.Senha);
             if (!resultado.Succeeded)

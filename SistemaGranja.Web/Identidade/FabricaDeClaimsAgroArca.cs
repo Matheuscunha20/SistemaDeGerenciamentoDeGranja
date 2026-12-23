@@ -33,6 +33,10 @@ namespace SistemaGranja.Web.Identidade
                 identidade.AddClaim(new Claim(Options.ClaimsIdentity.RoleClaimType, user.Perfil.ToString()));
             }
 
+            // Versão dos Termos/Privacidade que a pessoa aceitou (LGPD)
+            if (!string.IsNullOrEmpty(user.VersaoTermosAceita))
+                identidade.AddClaim(new Claim(Legal.DocumentosLegais.ClaimVersaoAceita, user.VersaoTermosAceita));
+
             return identidade;
         }
     }

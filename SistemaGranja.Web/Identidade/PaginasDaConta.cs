@@ -10,7 +10,7 @@ namespace SistemaGranja.Web.Identidade
             "Login", "Logout", "Register", "AccessDenied", "AceitarConvite",
             "ForgotPassword", "ForgotPasswordConfirmation", "ResetPassword", "ResetPasswordConfirmation",
             "ConfirmEmail", "ConfirmEmailChange", "ResendEmailConfirmation",
-            "Manage", "Manage/Index", "Manage/Email", "Manage/ChangePassword"
+            "Manage", "Manage/Index", "Manage/Email", "Manage/ChangePassword", "Manage/Privacidade"
         };
 
         private const string Prefixo = "/Identity/Account";

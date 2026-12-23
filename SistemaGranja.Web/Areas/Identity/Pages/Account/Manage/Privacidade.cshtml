@@ -1,0 +1,71 @@
+@page
+@model PrivacidadeModel
+@using SistemaGranja.Web.Legal
+@{
+    ViewData["Title"] = "Privacidade e dados";
+    ViewData["PaginaAtiva"] = "Privacidade";
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h5">Documentos</h2>
+        <p class="mb-2">
+            @if (Model.Usuario.AceiteTermosEm.HasValue)
+            {
+                <span>Você aceitou os documentos em <strong>@Model.Usuario.AceiteTermosEm.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</strong> (versão @Model.Usuario.VersaoTermosAceita).</span>
+            }
+            else
+            {
+                <span>Você ainda não aceitou os documentos.</span>
+            }
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>
+            <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h5">Baixar meus dados</h2>
+        <p class="text-muted small">Um arquivo com os dados da sua conta e as alterações que você fez no sistema.@(Model.EhDono ? " Para todos os dados da fazenda (animais, financeiro...), use Relatórios > Exportar todos os dados." : "")</p>
+        <div class="d-flex flex-wrap gap-2">
+            <form method="post" asp-page-handler="Baixar">
+                <button type="submit" class="btn btn-outline-primary">Baixar meus dados</button>
+            </form>
+            @if (Model.EhDono)
+            {
+                <a asp-area="" asp-controller="Relatorios" asp-action="ExportarTudo" class="btn btn-outline-secondary">Baixar todos os dados da fazenda</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-danger-subtle">
+    <div class="card-body">
+        <h2 class="h5 text-danger-emphasis">Excluir minha conta</h2>
+        @if (Model.EhDono)
+        {
+            <p class="small">Como você é o <strong>dono</strong>, excluir a conta apaga a fazenda <strong>@Model.NomeFazenda</strong> e <strong>todos os dados dela</strong>: animais, pesagens, vacinas, financeiro, histórico.@(Model.OutrasPessoas > 0 ? $" As outras {Model.OutrasPessoas} pessoa(s) da equipe também perdem o acesso." : "") <strong>Não dá para desfazer.</strong> Baixe os dados antes, se quiser guardar.</p>
+        }
+        else
+        {
+            <p class="small">Excluir apaga o seu acesso ao AgroArca. Os registros que você fez continuam na fazenda, que é dona desses dados. <strong>Não dá para desfazer.</strong></p>
+        }
+        <form method="post" asp-page-handler="Excluir" onsubmit="return confirm('Tem certeza? Isso não pode ser desfeito.');">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <div class="mb-3">
+                <label for="Confirmacao" class="form-label">@(Model.EhDono ? "Digite o nome da fazenda para confirmar" : "Digite EXCLUIR para confirmar")</label>
+                <input asp-for="Confirmacao" class="form-control" autocomplete="off" placeholder="@(Model.EhDono ? Model.NomeFazenda : "EXCLUIR")" />
+                <span asp-validation-for="Confirmacao" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label for="Senha" class="form-label">Sua senha</label>
+                <input asp-for="Senha" type="password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-danger">Excluir minha conta para sempre</button>
+        </form>
+    </div>
+</div>

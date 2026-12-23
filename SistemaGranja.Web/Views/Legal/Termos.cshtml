@@ -1,0 +1,66 @@
+@model SistemaGranja.Web.Legal.DadosDaEmpresa
+@using SistemaGranja.Web.Legal
+@using SistemaGranja.Domain
+@{
+    ViewData["Title"] = "Termos de Uso";
+    var gratis = CatalogoDePlanos.Obter(TipoPlano.Gratis);
+}
+<article class="documento-legal">
+    <h1>Termos de Uso do AgroArca</h1>
+    <p class="documento-versao">Versão de @DocumentosLegais.VigenteDesde.ToString("dd/MM/yyyy") · <a href="/privacidade">Política de Privacidade</a></p>
+
+    <p>Estes Termos explicam as regras para usar o <strong>AgroArca</strong>, sistema de gestão de fazendas oferecido por <strong>@Model.Identificacao</strong>@(string.IsNullOrWhiteSpace(Model.Cidade) ? "" : ", com sede em " + Model.Cidade) ("nós"). Ao criar uma conta ou usar o sistema, você ("cliente" ou "usuário") concorda com eles. Leia também a <a href="/privacidade">Política de Privacidade</a>.</p>
+
+    <h2>1. O que é o AgroArca</h2>
+    <p>O AgroArca é um sistema na internet (software como serviço) para registrar e acompanhar rebanho, pesagens, sanidade, reprodução, estoque, equipe e financeiro de propriedades rurais. Ele é uma ferramenta de apoio à gestão: <strong>não substitui</strong> veterinário, zootecnista, agrônomo, contador ou outro profissional, e as decisões tomadas com base nos dados são de responsabilidade do cliente.</p>
+
+    <h2>2. Conta e acesso</h2>
+    <ul>
+        <li>Para usar, é preciso ter 18 anos ou mais e informar dados verdadeiros.</li>
+        <li>Cada conta pertence a uma fazenda. Quem cria a fazenda é o <strong>Dono</strong> e pode convidar Gerentes e Funcionários, escolhendo o que cada um pode fazer.</li>
+        <li>Você é responsável por guardar sua senha e por tudo o que for feito com o seu acesso. Avise-nos se suspeitar de uso indevido.</li>
+        <li>O Dono é responsável pelas pessoas que convida e pode remover o acesso delas a qualquer momento.</li>
+    </ul>
+
+    <h2>3. Planos, teste grátis e pagamento</h2>
+    <ul>
+        <li>Toda fazenda nova ganha um <strong>teste grátis de @CatalogoDePlanos.DiasDeTesteGratis dias</strong> com os recursos do plano Produtor. Não pedimos cartão para o teste.</li>
+        <li>Depois do teste, a fazenda passa automaticamente para o <strong>plano Grátis</strong> (até @gratis.LimiteDeAnimais animais e @gratis.LimiteDeUsuarios pessoa), sem perder dados, a menos que contrate um plano pago.</li>
+        <li>Os planos pagos, seus preços e limites estão na página inicial e em <em>Meu plano</em>. Eles são cobrados por mês, de forma antecipada, pelo meio de pagamento escolhido.</li>
+        <li>Se um pagamento não for feito, a fazenda volta ao plano Grátis: os dados continuam guardados, mas recursos e limites do plano pago deixam de valer.</li>
+        <li>Podemos mudar preços e planos avisando com pelo menos 30 dias de antecedência. A mudança vale a partir do período seguinte.</li>
+        <li>Você pode cancelar quando quiser. O plano pago continua até o fim do período já pago, sem multa. Pelo Código de Defesa do Consumidor, na primeira contratação paga feita pela internet você pode desistir em até 7 dias e receber o valor de volta.</li>
+    </ul>
+
+    <h2>4. Seus dados são seus</h2>
+    <ul>
+        <li>Os dados que você cadastra (animais, lançamentos, funcionários etc.) pertencem a você. Usamos esses dados apenas para fazer o sistema funcionar para a sua fazenda, como explica a <a href="/privacidade">Política de Privacidade</a>.</li>
+        <li>Você pode baixar todos os dados da fazenda em planilha a qualquer momento (Relatórios &gt; Exportar todos os dados) e pode excluir a conta em <em>Minha conta &gt; Privacidade e dados</em>.</li>
+        <li>Se você cadastrar dados de outras pessoas (por exemplo, nome e CPF de funcionários), você é o responsável por eles perante a LGPD e deve ter uma base legal para isso. Nesses casos, nós tratamos esses dados apenas em seu nome, como operador.</li>
+    </ul>
+
+    <h2>5. Uso permitido</h2>
+    <p>Não é permitido usar o AgroArca para atividades ilegais, tentar acessar dados de outras fazendas, sobrecarregar ou atacar o sistema, copiar ou revender o software, ou cadastrar conteúdo que viole direitos de terceiros. Podemos suspender contas que descumprirem estas regras, avisando o motivo sempre que possível.</p>
+
+    <h2>6. Disponibilidade e responsabilidade</h2>
+    <ul>
+        <li>Trabalhamos para manter o sistema no ar e seguro, mas ele pode ficar indisponível por manutenção, falhas de provedores ou de internet. Não garantimos funcionamento ininterrupto.</li>
+        <li>O Modo campo guarda registros no próprio aparelho até haver internet. Registros que ficarem no aparelho e forem apagados (por exemplo, ao limpar os dados do navegador) não chegam ao sistema.</li>
+        <li>Na medida permitida pela lei, não respondemos por prejuízos indiretos, lucros cessantes ou decisões de manejo tomadas com base nos dados do sistema. Nada aqui limita direitos que a lei garante ao consumidor.</li>
+    </ul>
+
+    <h2>7. Propriedade intelectual</h2>
+    <p>O software, a marca AgroArca, o logotipo e o visual do sistema são nossos. O uso do sistema não transfere nenhum desses direitos ao cliente.</p>
+
+    <h2>8. Fim da conta</h2>
+    <p>Você pode excluir sua conta quando quiser. Quando o Dono exclui a conta, a fazenda e todos os seus dados são apagados, como descreve a Política de Privacidade. Recomendamos baixar os dados antes.</p>
+
+    <h2>9. Mudanças nestes Termos</h2>
+    <p>Podemos atualizar estes Termos. Quando a mudança for importante, avisaremos e pediremos um novo aceite no próximo acesso.</p>
+
+    <h2>10. Lei e foro</h2>
+    <p>Estes Termos seguem as leis do Brasil. Fica eleito o foro do domicílio do cliente para resolver qualquer questão.</p>
+
+    <h2>11. Contato</h2>
+    <p>Dúvidas sobre estes Termos: @Model.ContatoTexto.</p>
+</article>

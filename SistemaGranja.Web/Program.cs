@@ -265,6 +265,27 @@ app.Use(async (context, next) =>
     }
     await next();
 });
+// LGPD: quem ainda não aceitou a versão atual dos Termos e da Privacidade aceita antes de continuar
+app.Use(async (context, next) =>
+{
+    var caminho = context.Request.Path;
+    if (context.User.Identity?.IsAuthenticated == true
+        && !SistemaGranja.Web.Legal.DocumentosLegais.AceitouAVersaoAtual(context.User)
+        && !SistemaGranja.Web.Demonstracao.ServicoDeDemonstracao.EhDemonstracao(context.User)
+        && HttpMethods.IsGet(context.Request.Method)
+        && !caminho.StartsWithSegments("/Legal")
+        && !caminho.StartsWithSegments("/termos")
+        && !caminho.StartsWithSegments("/privacidade")
+        && !caminho.StartsWithSegments("/Identity/Account/Logout")
+        && !caminho.StartsWithSegments("/Campo")
+        && !caminho.StartsWithSegments("/saude"))
+    {
+        var volta = Uri.EscapeDataString(caminho + context.Request.QueryString);
+        context.Response.Redirect("/Legal/Aceitar?returnUrl=" + volta);
+        return;
+    }
+    await next();
+});
 app.UseAuthorization();  // Depois autorização
 
 // Saúde do sistema: responde 200 (tudo certo) ou 503 (com problema). Não mostra detalhes internos.

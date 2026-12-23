@@ -82,6 +82,11 @@ Desenvolvido em **C# / ASP.NET Core 8 MVC**, **Entity Framework Core** e **MySQL
 - Limites de animais e de pessoas, recursos por plano e tela "Meu plano" com o uso
 - Área do administrador para ativar planos (e-mails em `Administracao__Emails`)
 
+**Privacidade (LGPD)**
+- Termos de Uso e Política de Privacidade (`/termos` e `/privacidade`), com aceite no cadastro e novo aceite quando a versão muda
+- Minha conta > Privacidade e dados: baixar meus dados e excluir a conta (o dono apaga a fazenda inteira)
+- Dados do responsável nos documentos: `Empresa__Nome`, `Empresa__Documento`, `Empresa__Cidade` e `Contato__Email`
+
 **Acesso e equipe da fazenda**
 - Cada cliente (fazenda) vê apenas os próprios dados
 - Três perfis: **Dono** (tudo, inclusive equipe), **Gerente** (opera tudo, menos a equipe) e **Funcionário** (dia a dia, sem excluir e sem alterar cadastros)

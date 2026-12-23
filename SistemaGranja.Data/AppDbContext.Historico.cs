@@ -53,10 +53,13 @@ namespace SistemaGranja.Data
 
         public static string NomeAmigavel(Type tipo) => NomesAmigaveis.TryGetValue(tipo, out var nome) ? nome : tipo.Name;
 
+        // Desliga o histórico (ex.: ao apagar uma fazenda inteira, não há onde guardar o histórico)
+        public bool HistoricoDesligado { get; set; }
+
         private List<Alteracao> ColetarAlteracoes()
         {
             var lista = new List<Alteracao>();
-            if (string.IsNullOrEmpty(_fazendaAtual?.Usuario)) return lista;
+            if (HistoricoDesligado || string.IsNullOrEmpty(_fazendaAtual?.Usuario)) return lista;
 
             foreach (var entrada in ChangeTracker.Entries<IPertenceAFazenda>().ToList())
             {

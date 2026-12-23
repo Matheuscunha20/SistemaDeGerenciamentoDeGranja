@@ -1255,3 +1255,13 @@ a.selo:hover { filter: brightness(0.96); }
 .conta-lado li { padding: .45rem 0; color: #DDEBDF; }
 .conta-lado li::before { content: "✓"; color: var(--aa-acento); font-weight: 800; margin-right: .6rem; }
 .conta-lado-rodape { margin-top: auto; color: #CFE3D2; font-size: .9rem; margin-bottom: 0; }
+
+/* Termos de Uso e Política de Privacidade */
+.documento-legal { max-width: 760px; margin: 1rem auto 3rem; background: var(--aa-superficie); border: 1px solid var(--aa-borda); border-radius: 16px; padding: clamp(1.25rem, 4vw, 2.75rem); line-height: 1.65; }
+.documento-legal h1 { font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.documento-legal h2 { font-size: 1.15rem; font-weight: 700; margin-top: 2rem; }
+.documento-legal li { margin-bottom: .35rem; }
+.documento-versao { color: var(--aa-texto-suave); font-size: .9rem; }
+
+/* Listas de navegação (Minha conta) na cor da marca */
+.list-group { --bs-list-group-active-bg: var(--aa-verde); --bs-list-group-active-border-color: var(--aa-verde); --bs-list-group-active-color: var(--aa-texto-no-verde); }

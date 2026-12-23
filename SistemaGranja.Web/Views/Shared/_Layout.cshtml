@@ -221,6 +221,10 @@
             {
                 <div class="container pt-3"><div class="alert alert-danger mb-0" role="alert">@erroVendas</div></div>
             }
+            @if (TempData["Sucesso"] is string sucessoVendas)
+            {
+                <div class="container pt-3"><div class="alert alert-success mb-0" role="alert">@sucessoVendas</div></div>
+            }
             @RenderBody()
         </main>
         <footer class="vendas-rodape">
@@ -235,6 +239,8 @@
                     <a href="#duvidas">Dúvidas</a>
                     <a asp-area="Identity" asp-page="/Account/Login">Entrar</a>
                     <a asp-area="Identity" asp-page="/Account/Register">Criar conta</a>
+                    <a href="/termos">Termos de Uso</a>
+                    <a href="/privacidade">Privacidade</a>
                 </nav>
                 <div class="small w-100">&copy; @DateTime.Now.Year AgroArca</div>
             </div>
@@ -278,7 +284,10 @@
             </main>
         </div>
         <footer class="app-rodape">
-            <div class="container">&copy; @DateTime.Now.Year AgroArca · Cuide do seu rebanho como um bom pastor.</div>
+            <div class="container d-flex flex-wrap justify-content-between gap-2">
+                <span>&copy; @DateTime.Now.Year AgroArca · Cuide do seu rebanho como um bom pastor.</span>
+                <span><a href="/termos">Termos de Uso</a> · <a href="/privacidade">Privacidade</a></span>
+            </div>
         </footer>
     }
 

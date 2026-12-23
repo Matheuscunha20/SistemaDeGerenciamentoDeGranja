@@ -11,6 +11,7 @@ namespace SistemaGranja.Data
         public static async Task ApagarTudoAsync(AppDbContext db, int fazendaId)
         {
             db.DefinirFazenda(fazendaId);
+            db.HistoricoDesligado = true;
 
             // Mãe e pai apontam para outros animais: solta esses vínculos primeiro
             var comGenealogia = await db.Animais.Where(a => a.MaeId != null || a.PaiId != null).ToListAsync();

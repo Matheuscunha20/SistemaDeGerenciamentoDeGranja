@@ -43,7 +43,11 @@ namespace SistemaGranja.Web.Demonstracao
             await _db.SaveChangesAsync();
 
             var email = $"visitante-{Guid.NewGuid():N}@{DominioDoEmail}";
-            var usuario = new ApplicationUser { UserName = email, Email = email, EmailConfirmed = true, FazendaId = fazenda.Id, Perfil = PerfilUsuario.Dono };
+            var usuario = new ApplicationUser
+            {
+                UserName = email, Email = email, EmailConfirmed = true, FazendaId = fazenda.Id, Perfil = PerfilUsuario.Dono,
+                AceiteTermosEm = DateTime.UtcNow, VersaoTermosAceita = Legal.DocumentosLegais.VersaoAtual
+            };
             var senha = Convert.ToBase64String(RandomNumberGenerator.GetBytes(24)) + "aA1!";
             var resultado = await _usuarios.CreateAsync(usuario, senha);
             if (!resultado.Succeeded)

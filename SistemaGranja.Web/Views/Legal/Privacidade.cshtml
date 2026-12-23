@@ -1,0 +1,79 @@
+@model SistemaGranja.Web.Legal.DadosDaEmpresa
+@using SistemaGranja.Web.Legal
+@{
+    ViewData["Title"] = "Política de Privacidade";
+}
+<article class="documento-legal">
+    <h1>Política de Privacidade do AgroArca</h1>
+    <p class="documento-versao">Versão de @DocumentosLegais.VigenteDesde.ToString("dd/MM/yyyy") · <a href="/termos">Termos de Uso</a></p>
+
+    <p>Esta Política explica, de forma simples, quais dados pessoais o AgroArca usa, para quê, com quem compartilha e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+
+    <h2>1. Quem cuida dos dados</h2>
+    <ul>
+        <li><strong>Dados da sua conta</strong> (seu e-mail, senha e uso do sistema): o controlador é <strong>@Model.Identificacao</strong>.</li>
+        <li><strong>Dados que você cadastra sobre a fazenda</strong> (animais, lançamentos, funcionários etc.): o controlador é a fazenda (o cliente). O AgroArca trata esses dados somente em nome do cliente e conforme as instruções dele, como <strong>operador</strong>.</li>
+        <li>Contato do encarregado (DPO) para assuntos de privacidade: @Model.ContatoTexto.</li>
+    </ul>
+
+    <h2>2. Quais dados usamos</h2>
+    <ul>
+        <li><strong>Cadastro:</strong> nome da fazenda, e-mail e senha (a senha é guardada de forma criptografada; nem nós conseguimos lê-la).</li>
+        <li><strong>Equipe:</strong> e-mail e perfil de acesso das pessoas convidadas.</li>
+        <li><strong>Uso e segurança:</strong> registros técnicos de acesso (data, hora, endereço IP e navegador) gerados pela hospedagem, tentativas de login e o histórico de alterações dentro da fazenda (quem mudou o quê e quando).</li>
+        <li><strong>Dados da fazenda:</strong> tudo o que você cadastra. Se incluir dados de pessoas (por exemplo, nome e CPF de funcionários), eles ficam guardados como você informou.</li>
+        <li><strong>Pagamento:</strong> quando a cobrança online estiver disponível, os dados de cartão ficam com a empresa de pagamentos; nós recebemos apenas a confirmação e dados básicos da cobrança.</li>
+    </ul>
+    <p>Não usamos seus dados para publicidade, não vendemos dados e não pedimos dados sensíveis.</p>
+
+    <h2>3. Para que usamos e com qual base legal</h2>
+    <ul>
+        <li>Criar e manter sua conta e fazer o sistema funcionar: <em>execução de contrato</em> (art. 7º, V).</li>
+        <li>Enviar e-mails do serviço (confirmação de cadastro, recuperação de senha, convites e o resumo diário, que pode ser desligado): <em>execução de contrato</em>.</li>
+        <li>Segurança, prevenção de fraudes e histórico de alterações: <em>legítimo interesse</em> (art. 7º, IX) e proteção do próprio cliente.</li>
+        <li>Guardar registros de acesso quando o Marco Civil da Internet exigir: <em>cumprimento de obrigação legal</em> (art. 7º, II).</li>
+        <li>Cobrança e emissão de documentos fiscais: <em>execução de contrato</em> e <em>obrigação legal</em>.</li>
+    </ul>
+
+    <h2>4. Com quem compartilhamos</h2>
+    <p>Somente com empresas que nos ajudam a fazer o sistema funcionar, que seguem contratos de proteção de dados:</p>
+    <ul>
+        <li><strong>Hospedagem do sistema e do banco de dados</strong> (Render e TiDB Cloud, com servidores nos Estados Unidos).</li>
+        <li><strong>Envio de e-mails</strong> (Brevo, na União Europeia).</li>
+        <li><strong>Fontes do visual</strong> (Google Fonts), que recebe o endereço IP ao carregar as letras da página.</li>
+        <li><strong>Pagamentos</strong> (empresa de pagamentos brasileira), quando a cobrança online estiver ativa.</li>
+        <li>Autoridades, apenas quando a lei ou uma ordem judicial exigir.</li>
+    </ul>
+    <p>Como alguns desses serviços ficam fora do Brasil, há <strong>transferência internacional de dados</strong>, feita com as garantias previstas no art. 33 da LGPD (cláusulas contratuais e países com proteção adequada).</p>
+
+    <h2>5. Por quanto tempo guardamos</h2>
+    <ul>
+        <li>Enquanto a conta existir.</li>
+        <li>Quando o Dono exclui a conta, a fazenda, todos os seus dados e os acessos da equipe são apagados na hora. Cópias de segurança podem guardar esses dados por até 30 dias, até serem substituídas.</li>
+        <li>Quando um gerente ou funcionário exclui a própria conta, o acesso dele é apagado; os registros que ele fez na fazenda continuam com ela, porque pertencem ao cliente.</li>
+        <li>Registros técnicos de acesso: pelo prazo de retenção da hospedagem ou pelo prazo exigido pelo Marco Civil da Internet, quando ele se aplicar.</li>
+        <li>A fazenda de demonstração é apagada automaticamente em 24 horas.</li>
+    </ul>
+
+    <h2>6. Como protegemos</h2>
+    <p>Conexão criptografada (HTTPS), senhas criptografadas, separação dos dados de cada fazenda, perfis de acesso, bloqueio após várias senhas erradas e histórico de alterações. Nenhum sistema é 100% seguro: se houver um incidente que traga risco a você, avisaremos e comunicaremos a ANPD, como manda a lei.</p>
+
+    <h2>7. Cookies e dados no aparelho</h2>
+    <p>Usamos apenas cookies <strong>necessários</strong>: o que mantém você conectado e o de proteção de formulários. No seu aparelho também ficam a preferência de tema (claro/escuro) e, no Modo campo, a lista de animais e os registros ainda não enviados; a lista é apagada quando você sai da conta. Não usamos cookies de publicidade nem de rastreamento.</p>
+
+    <h2>8. Seus direitos</h2>
+    <p>Pela LGPD (art. 18), você pode: confirmar se tratamos seus dados e acessá-los; corrigir dados; pedir anonimização, bloqueio ou eliminação de dados desnecessários; levar seus dados para outro serviço (portabilidade); saber com quem compartilhamos; revogar consentimentos; e reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <ul>
+        <li><strong>Baixar seus dados:</strong> em <em>Minha conta &gt; Privacidade e dados</em>. O Dono também baixa todos os dados da fazenda em Relatórios.</li>
+        <li><strong>Corrigir:</strong> direto nas telas do sistema ou em <em>Minha conta</em>.</li>
+        <li><strong>Excluir a conta:</strong> em <em>Minha conta &gt; Privacidade e dados</em>.</li>
+        <li>Para qualquer outro pedido: @Model.ContatoTexto. Respondemos em até 15 dias.</li>
+    </ul>
+    <p>Se um funcionário ou outra pessoa cadastrada pela fazenda quiser exercer esses direitos, o pedido deve ir para a fazenda, que é a controladora desses dados; ajudaremos a fazenda a atender.</p>
+
+    <h2>9. Menores de idade</h2>
+    <p>O AgroArca é destinado a maiores de 18 anos e não coleta dados de crianças e adolescentes de forma intencional.</p>
+
+    <h2>10. Mudanças nesta Política</h2>
+    <p>Quando houver mudanças importantes, avisaremos no sistema e pediremos um novo aceite.</p>
+</article>

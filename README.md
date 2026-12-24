@@ -82,6 +82,11 @@ Desenvolvido em **C# / ASP.NET Core 8 MVC**, **Entity Framework Core** e **MySQL
 - Limites de animais e de pessoas, recursos por plano e tela "Meu plano" com o uso
 - Área do administrador para ativar planos (e-mails em `Administracao__Emails`)
 
+**Cobrança recorrente (Asaas)**
+- Assinatura mensal por Pix, boleto ou cartão na página de pagamento do Asaas; a primeira fatura vence no fim do teste grátis
+- O aviso de pagamento (webhook em `/webhooks/asaas`) ativa o plano por mais um mês, com 5 dias de tolerância; estorno encerra; cancelar mantém até o fim do período pago
+- Configuração: `Cobranca__Url` (sandbox ou produção), `Cobranca__ChaveApi` e `Cobranca__TokenWebhook`
+
 **Privacidade (LGPD)**
 - Termos de Uso e Política de Privacidade (`/termos` e `/privacidade`), com aceite no cadastro e novo aceite quando a versão muda
 - Minha conta > Privacidade e dados: baixar meus dados e excluir a conta (o dono apaga a fazenda inteira)

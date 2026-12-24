@@ -20,6 +20,8 @@ namespace SistemaGranja.Services
         public bool Demonstracao { get; init; }
         public int AnimaisAtivos { get; init; }
         public int Usuarios { get; init; }          // pessoas com acesso + convites pendentes
+        public bool TemAssinatura { get; init; }     // assinatura recorrente ativa na plataforma de pagamento
+        public TipoPlano? PlanoAssinado { get; init; }
 
         public int VagasDeAnimais => Math.Max(0, Atual.LimiteDeAnimais - AnimaisAtivos);
         public bool PodeAdicionarAnimais(int quantidade = 1) => AnimaisAtivos + quantidade <= Atual.LimiteDeAnimais;
@@ -82,6 +84,8 @@ namespace SistemaGranja.Services
                 TesteTerminou = !pago && fazenda.TesteGratisAte.HasValue && !emTeste,
                 Demonstracao = fazenda.Demonstracao,
                 AnimaisAtivos = animais,
+                TemAssinatura = !string.IsNullOrEmpty(fazenda.CobrancaAssinaturaId),
+                PlanoAssinado = fazenda.CobrancaPlano,
                 Usuarios = usuarios + convitesPendentes
             };
         }

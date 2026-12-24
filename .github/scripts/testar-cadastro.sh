@@ -54,3 +54,8 @@ TOKEN_PRIV=$(curl -s -b "$COOKIES" "$URL/Identity/Account/Manage/Privacidade" | 
 curl -s -b "$COOKIES" --data-urlencode "__RequestVerificationToken=$TOKEN_PRIV" "$URL/Identity/Account/Manage/Privacidade?handler=Baixar" | grep -q '"email": "teste-ci@exemplo.com.br"' \
   || { echo "Baixar meus dados não funcionou."; exit 1; }
 echo "LGPD: aceite e baixar meus dados OK."
+
+# Cobrança: o aviso do Asaas sem a senha combinada é recusado
+CODIGO=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" -d '{"id":"evt_ci","event":"PAYMENT_RECEIVED"}' "$URL/webhooks/asaas")
+echo "Webhook sem senha -> $CODIGO"
+[ "$CODIGO" = "401" ] || { echo "O webhook deveria recusar avisos sem a senha."; exit 1; }

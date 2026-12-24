@@ -50,6 +50,7 @@ namespace SistemaGranja.Data
         public DbSet<Pesagem> Pesagens { get; set; }
         public DbSet<Cobertura> Coberturas { get; set; }
         public DbSet<RegistroAlteracao> RegistrosAlteracao { get; set; }
+        public DbSet<EventoDeCobranca> EventosDeCobranca { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -172,6 +173,25 @@ namespace SistemaGranja.Data
 
             builder.Entity<Pesagem>()
                 .HasIndex(p => new { p.AnimalId, p.Data });
+
+            // Cobrança: cada aviso da plataforma de pagamento é processado uma vez só
+            builder.Entity<EventoDeCobranca>(e =>
+            {
+                e.Property(x => x.EventoId).HasMaxLength(100);
+                e.HasIndex(x => x.EventoId).IsUnique();
+                e.Property(x => x.Tipo).HasMaxLength(60);
+                e.Property(x => x.PagamentoId).HasMaxLength(60);
+                e.Property(x => x.AssinaturaId).HasMaxLength(60);
+                e.Property(x => x.FormaDePagamento).HasMaxLength(30);
+                e.Property(x => x.Valor).HasColumnType("decimal(12,2)");
+                e.HasIndex(x => x.FazendaId);
+            });
+            builder.Entity<Fazenda>(e =>
+            {
+                e.Property(f => f.CobrancaClienteId).HasMaxLength(60);
+                e.Property(f => f.CobrancaAssinaturaId).HasMaxLength(60);
+                e.HasIndex(f => f.CobrancaAssinaturaId);
+            });
 
             // Histórico de alterações: consulta por data
             builder.Entity<RegistroAlteracao>().HasIndex(r => new { r.FazendaId, r.Data });

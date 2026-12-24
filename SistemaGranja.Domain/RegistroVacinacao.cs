@@ -3,12 +3,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SistemaGranja.Domain
 {
-    public class RegistroVacinacao : IPertenceAFazenda
+    public class RegistroVacinacao : ISincronizavel
     {
         public int Id { get; set; }
 
         // Fazenda dona do registro. Preenchida automaticamente ao salvar.
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Animal")]
         [Range(1, int.MaxValue, ErrorMessage = "Selecione o animal.")]

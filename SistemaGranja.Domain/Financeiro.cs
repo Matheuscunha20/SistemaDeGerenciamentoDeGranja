@@ -37,11 +37,15 @@ namespace SistemaGranja.Domain
     }
 
     // Categoria de receita ou despesa (ex.: "Ração", "Venda de animais")
-    public class CategoriaFinanceira : IPertenceAFazenda
+    public class CategoriaFinanceira : ISincronizavel
     {
         public int Id { get; set; }
 
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Nome")]
         [Required(ErrorMessage = "Informe o nome da categoria.")]
@@ -57,11 +61,15 @@ namespace SistemaGranja.Domain
     }
 
     // Uma receita (dinheiro que entrou) ou despesa (dinheiro que saiu)
-    public class LancamentoFinanceiro : IPertenceAFazenda
+    public class LancamentoFinanceiro : ISincronizavel
     {
         public int Id { get; set; }
 
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Tipo")]
         public TipoLancamento Tipo { get; set; } = TipoLancamento.Despesa;

@@ -51,6 +51,7 @@ namespace SistemaGranja.Data
         public DbSet<Cobertura> Coberturas { get; set; }
         public DbSet<RegistroAlteracao> RegistrosAlteracao { get; set; }
         public DbSet<EventoDeCobranca> EventosDeCobranca { get; set; }
+        public DbSet<RegistroExcluido> RegistrosExcluidos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -174,6 +175,22 @@ namespace SistemaGranja.Data
             builder.Entity<Pesagem>()
                 .HasIndex(p => new { p.AnimalId, p.Data });
 
+            // Sincronização com o app offline: Uid único e consulta do que mudou desde uma data
+            foreach (var tipo in builder.Model.GetEntityTypes().Where(t => typeof(ISincronizavel).IsAssignableFrom(t.ClrType)).Select(t => t.ClrType).ToList())
+            {
+                builder.Entity(tipo).HasIndex(nameof(ISincronizavel.Uid)).IsUnique();
+                builder.Entity(tipo).HasIndex(nameof(IPertenceAFazenda.FazendaId), nameof(ISincronizavel.AtualizadoEm));
+            }
+            // Guid vira char(36) com collation ascii_bin: o TiDB não aceita a ascii_general_ci que o Pomelo usa por padrão
+            foreach (var propriedade in builder.Model.GetEntityTypes().SelectMany(t => t.GetProperties()).Where(p => p.ClrType == typeof(Guid) || p.ClrType == typeof(Guid?)))
+                propriedade.SetCollation("ascii_bin");
+
+            builder.Entity<RegistroExcluido>(e =>
+            {
+                e.Property(x => x.Entidade).HasMaxLength(60);
+                e.HasIndex(x => new { x.FazendaId, x.ExcluidoEm });
+            });
+
             // Cobrança: cada aviso da plataforma de pagamento é processado uma vez só
             builder.Entity<EventoDeCobranca>(e =>
             {
@@ -293,6 +310,45 @@ namespace SistemaGranja.Data
 
                 if (entrada.State is EntityState.Added or EntityState.Modified)
                     GarantirLigacoesDaMesmaFazenda(entrada);
+            }
+
+            PrepararSincronizacao(fazendaId);
+        }
+
+        // Uid e AtualizadoEm automáticos; exclusões viram aviso para o app offline
+        private void PrepararSincronizacao(int fazendaId)
+        {
+            var agora = DateTime.UtcNow;
+            foreach (var entrada in ChangeTracker.Entries<ISincronizavel>().ToList())
+            {
+                switch (entrada.State)
+                {
+                    case EntityState.Added:
+                        if (entrada.Entity.Uid == Guid.Empty) entrada.Entity.Uid = Guid.NewGuid();
+                        entrada.Entity.AtualizadoEm = agora;
+                        break;
+
+                    case EntityState.Modified:
+                        // O Uid nunca muda (formulários não o enviam)
+                        entrada.Property(nameof(ISincronizavel.Uid)).IsModified = false;
+                        entrada.Entity.AtualizadoEm = agora;
+                        break;
+
+                    case EntityState.Deleted:
+                        if (HistoricoDesligado) break;
+                        var uid = entrada.Entity.Uid;
+                        if (uid == Guid.Empty && _valoresNoBanco.TryGetValue(entrada.Entity, out var valores) && valores != null)
+                            uid = valores.GetValue<Guid>(nameof(ISincronizavel.Uid));
+                        if (uid != Guid.Empty)
+                            RegistrosExcluidos.Add(new RegistroExcluido
+                            {
+                                FazendaId = fazendaId,
+                                Entidade = entrada.Metadata.ClrType.Name,
+                                Uid = uid,
+                                ExcluidoEm = agora
+                            });
+                        break;
+                }
             }
         }
 

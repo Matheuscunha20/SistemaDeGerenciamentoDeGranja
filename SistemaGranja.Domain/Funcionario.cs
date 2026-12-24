@@ -4,12 +4,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SistemaGranja.Domain
 {
-    public class Funcionario : IPertenceAFazenda
+    public class Funcionario : ISincronizavel
     {
         public int Id { get; set; }
 
         // Fazenda dona do registro. Preenchida automaticamente ao salvar.
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Nome completo")]
         [Required(ErrorMessage = "Informe o nome completo.")]

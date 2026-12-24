@@ -1,15 +1,20 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace SistemaGranja.Domain
 {
     // Espécie animal: Bovino, Suíno, Ave, Ovino, Caprino, Equino...
-    public class Especie : IPertenceAFazenda
+    public class Especie : ISincronizavel
     {
         public int Id { get; set; }
 
         // Fazenda dona do registro. Preenchida automaticamente ao salvar.
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Espécie")]
         [Required(ErrorMessage = "Informe o nome da espécie.")]

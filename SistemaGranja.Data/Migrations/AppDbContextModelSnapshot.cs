@@ -256,6 +256,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<bool>("Ativo")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<DateTime>("DataNascimento")
                         .HasColumnType("datetime(6)");
 
@@ -302,12 +305,13 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<decimal?>("ValorVenda")
                         .HasColumnType("decimal(12,2)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("FazendaId");
 
                     b.HasIndex("GalpaoId");
 
@@ -318,6 +322,11 @@ namespace SistemaGranja.Data.Migrations
                     b.HasIndex("PaiId");
 
                     b.HasIndex("RacaId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Animais");
                 });
@@ -331,6 +340,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<bool>("Ativa")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<int>("FazendaId")
                         .HasColumnType("int");
 
@@ -342,7 +354,15 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Tipo")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.HasIndex("FazendaId", "Tipo", "Nome")
                         .IsUnique();
@@ -355,6 +375,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("datetime(6)");
@@ -402,13 +425,19 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Tipo")
                         .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
 
-                    b.HasIndex("FazendaId");
+                    b.HasKey("Id");
 
                     b.HasIndex("FemeaId");
 
                     b.HasIndex("MachoId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Coberturas");
                 });
@@ -460,6 +489,9 @@ namespace SistemaGranja.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<int?>("DiasGestacao")
                         .HasColumnType("int");
 
@@ -471,7 +503,15 @@ namespace SistemaGranja.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.HasIndex("FazendaId", "Nome")
                         .IsUnique();
@@ -591,6 +631,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<bool>("Ativo")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Cargo")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -624,9 +667,15 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Funcionarios");
                 });
@@ -636,6 +685,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int>("CapacidadeMaxima")
                         .HasColumnType("int");
@@ -659,9 +711,15 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Galpoes");
                 });
@@ -671,6 +729,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int?>("CategoriaId")
                         .IsRequired()
@@ -713,6 +774,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Tipo")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<decimal>("Valor")
                         .HasColumnType("decimal(12,2)");
 
@@ -720,11 +784,14 @@ namespace SistemaGranja.Data.Migrations
 
                     b.HasIndex("CategoriaId");
 
-                    b.HasIndex("FazendaId");
-
                     b.HasIndex("LoteId");
 
                     b.HasIndex("MovimentacaoEstoqueId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("LancamentosFinanceiros");
                 });
@@ -737,6 +804,9 @@ namespace SistemaGranja.Data.Migrations
 
                     b.Property<bool>("Ativo")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("CodigoLote")
                         .IsRequired()
@@ -755,9 +825,15 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<double?>("PesoAlvoKg")
                         .HasColumnType("double");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Lotes");
                 });
@@ -767,6 +843,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("DataMovimentacao")
                         .HasColumnType("datetime(6)");
@@ -804,19 +883,25 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("TipoMovimentacao")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("UnidadeMedida")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
-
                     b.HasIndex("FuncionarioId");
 
                     b.HasIndex("LoteId");
 
                     b.HasIndex("TipoAlimentoId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("MovimentacoesEstoqueAlimento");
                 });
@@ -829,6 +914,9 @@ namespace SistemaGranja.Data.Migrations
 
                     b.Property<int>("AnimalId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("CriadoEm")
                         .HasColumnType("datetime(6)");
@@ -847,11 +935,17 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<double>("PesoKg")
                         .HasColumnType("double");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
 
                     b.HasIndex("AnimalId", "Data");
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Pesagens");
                 });
@@ -861,6 +955,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<int?>("EspecieId")
                         .IsRequired()
@@ -874,12 +971,18 @@ namespace SistemaGranja.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
 
                     b.HasIndex("EspecieId", "Nome")
                         .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("Racas");
                 });
@@ -931,6 +1034,33 @@ namespace SistemaGranja.Data.Migrations
                     b.ToTable("RegistrosAlteracao");
                 });
 
+            modelBuilder.Entity("SistemaGranja.Domain.RegistroExcluido", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Entidade")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<DateTime>("ExcluidoEm")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("FazendaId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FazendaId", "ExcluidoEm");
+
+                    b.ToTable("RegistrosExcluidos");
+                });
+
             modelBuilder.Entity("SistemaGranja.Domain.RegistroSaude", b =>
                 {
                     b.Property<int>("Id")
@@ -939,6 +1069,9 @@ namespace SistemaGranja.Data.Migrations
 
                     b.Property<int>("AnimalId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime>("DataOcorrencia")
                         .HasColumnType("datetime(6)");
@@ -972,13 +1105,19 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AnimalId");
 
-                    b.HasIndex("FazendaId");
-
                     b.HasIndex("FuncionarioId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("RegistrosSaude");
                 });
@@ -991,6 +1130,9 @@ namespace SistemaGranja.Data.Migrations
 
                     b.Property<int>("AnimalId")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<DateTime?>("DataProximaDoseRecomendada")
                         .HasColumnType("datetime(6)");
@@ -1019,6 +1161,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("TipoVacinaId")
                         .HasColumnType("int");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<DateTime?>("ValidadeProdutoVacina")
                         .HasColumnType("datetime(6)");
 
@@ -1026,11 +1171,14 @@ namespace SistemaGranja.Data.Migrations
 
                     b.HasIndex("AnimalId");
 
-                    b.HasIndex("FazendaId");
-
                     b.HasIndex("FuncionarioId");
 
                     b.HasIndex("TipoVacinaId");
+
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("RegistrosVacinacao");
                 });
@@ -1040,6 +1188,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("CodigoInterno")
                         .IsRequired()
@@ -1063,13 +1214,19 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("UnidadeMedidaPadrao")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("TiposAlimento");
                 });
@@ -1079,6 +1236,9 @@ namespace SistemaGranja.Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime(6)");
 
                     b.Property<string>("DoencaAlvo")
                         .IsRequired()
@@ -1102,13 +1262,19 @@ namespace SistemaGranja.Data.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<Guid>("Uid")
+                        .HasColumnType("char(36)");
+
                     b.Property<string>("ViaAdministracaoComum")
                         .IsRequired()
                         .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FazendaId");
+                    b.HasIndex("Uid")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId", "AtualizadoEm");
 
                     b.ToTable("TiposVacina");
                 });

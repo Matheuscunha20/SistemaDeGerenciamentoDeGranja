@@ -41,6 +41,8 @@ namespace SistemaGranja.Data
             await Apagar(db.Especies);
             await Apagar(db.CategoriasFinanceiras);
             await Apagar(db.Convites);
+            db.RegistrosExcluidos.RemoveRange(await db.RegistrosExcluidos.Where(r => r.FazendaId == fazendaId).ToListAsync());
+            await db.SaveChangesAsync();
 
             // Usuários (login, permissões e tokens saem junto, em cascata) e a fazenda
             db.Users.RemoveRange(await db.Users.Where(u => u.FazendaId == fazendaId).ToListAsync());

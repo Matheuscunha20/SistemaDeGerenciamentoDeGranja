@@ -6,12 +6,16 @@ namespace SistemaGranja.Domain
 {
     // Agrupamento de animais para manejo conjunto.
     // Ex.: "BEZERRAS-MAIO", "ENGORDA-2026-A", "MATRIZES-LACTACAO"
-    public class Lote : IPertenceAFazenda
+    public class Lote : ISincronizavel
     {
         public int Id { get; set; }
 
         // Fazenda dona do registro. Preenchida automaticamente ao salvar.
         public int FazendaId { get; set; }
+
+        // Sincronização com o app offline (preenchidos sozinhos ao salvar)
+        public Guid Uid { get; set; }
+        public DateTime AtualizadoEm { get; set; }
 
         [Display(Name = "Código do lote")]
         [Required(ErrorMessage = "Informe o código do lote.")]

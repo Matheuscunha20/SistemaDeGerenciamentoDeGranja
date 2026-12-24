@@ -306,7 +306,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<decimal?>("ValorVenda")
                         .HasColumnType("decimal(12,2)");
@@ -355,7 +356,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -426,7 +428,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -504,7 +507,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("varchar(100)");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -668,7 +672,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -712,7 +717,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -775,7 +781,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<decimal>("Valor")
                         .HasColumnType("decimal(12,2)");
@@ -826,7 +833,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("double");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -884,7 +892,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<string>("UnidadeMedida")
                         .IsRequired()
@@ -936,7 +945,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("double");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -972,7 +982,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("varchar(100)");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -1052,7 +1063,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -1106,7 +1118,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.HasKey("Id");
 
@@ -1162,7 +1175,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<DateTime?>("ValidadeProdutoVacina")
                         .HasColumnType("datetime(6)");
@@ -1215,7 +1229,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<string>("UnidadeMedidaPadrao")
                         .IsRequired()
@@ -1263,7 +1278,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("longtext");
 
                     b.Property<Guid>("Uid")
-                        .HasColumnType("char(36)");
+                        .HasColumnType("char(36)")
+                        .UseCollation("ascii_bin");
 
                     b.Property<string>("ViaAdministracaoComum")
                         .IsRequired()

@@ -26,7 +26,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -41,7 +41,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -56,7 +56,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -71,7 +71,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -86,7 +86,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -101,7 +101,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -116,7 +116,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -131,7 +131,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -146,7 +146,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -161,7 +161,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -176,7 +176,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -191,7 +191,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -206,7 +206,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -221,7 +221,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "AtualizadoEm",
@@ -236,7 +236,7 @@ namespace SistemaGranja.Data.Migrations
                 type: "char(36)",
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"),
-                collation: "ascii_general_ci");
+                collation: "ascii_bin");
 
 
             // Registros que já existem ganham um Uid único e a data de agora (antes do índice único)
@@ -265,7 +265,7 @@ namespace SistemaGranja.Data.Migrations
                     FazendaId = table.Column<int>(type: "int", nullable: false),
                     Entidade = table.Column<string>(type: "varchar(60)", maxLength: 60, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Uid = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_general_ci"),
+                    Uid = table.Column<Guid>(type: "char(36)", nullable: false, collation: "ascii_bin"),
                     ExcluidoEm = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>

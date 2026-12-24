@@ -181,6 +181,10 @@ namespace SistemaGranja.Data
                 builder.Entity(tipo).HasIndex(nameof(ISincronizavel.Uid)).IsUnique();
                 builder.Entity(tipo).HasIndex(nameof(IPertenceAFazenda.FazendaId), nameof(ISincronizavel.AtualizadoEm));
             }
+            // Guid vira char(36) com collation ascii_bin: o TiDB não aceita a ascii_general_ci que o Pomelo usa por padrão
+            foreach (var propriedade in builder.Model.GetEntityTypes().SelectMany(t => t.GetProperties()).Where(p => p.ClrType == typeof(Guid) || p.ClrType == typeof(Guid?)))
+                propriedade.SetCollation("ascii_bin");
+
             builder.Entity<RegistroExcluido>(e =>
             {
                 e.Property(x => x.Entidade).HasMaxLength(60);

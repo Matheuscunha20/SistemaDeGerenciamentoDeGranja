@@ -29,6 +29,11 @@ namespace SistemaGranja.Domain
         // Teste grátis: enquanto valer, a fazenda usa tudo do plano Produtor
         public DateTime? TesteGratisAte { get; set; }
 
+        // Cobrança recorrente (Asaas): cliente, assinatura e o plano que ela paga
+        public string? CobrancaClienteId { get; set; }
+        public string? CobrancaAssinaturaId { get; set; }
+        public TipoPlano? CobrancaPlano { get; set; }
+
         public Fazenda()
         {
             Nome = string.Empty;

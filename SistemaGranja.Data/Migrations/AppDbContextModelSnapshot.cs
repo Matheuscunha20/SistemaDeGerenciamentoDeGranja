@@ -479,10 +479,74 @@ namespace SistemaGranja.Data.Migrations
                     b.ToTable("Especies");
                 });
 
+            modelBuilder.Entity("SistemaGranja.Domain.EventoDeCobranca", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("AssinaturaId")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<string>("EventoId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int?>("FazendaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FormaDePagamento")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("PagamentoId")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<DateTime>("RecebidoEm")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("decimal(12,2)");
+
+                    b.Property<DateTime?>("Vencimento")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventoId")
+                        .IsUnique();
+
+                    b.HasIndex("FazendaId");
+
+                    b.ToTable("EventosDeCobranca");
+                });
+
             modelBuilder.Entity("SistemaGranja.Domain.Fazenda", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    b.Property<string>("CobrancaAssinaturaId")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<string>("CobrancaClienteId")
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<int?>("CobrancaPlano")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("DataCriacao")
@@ -512,6 +576,8 @@ namespace SistemaGranja.Data.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CobrancaAssinaturaId");
 
                     b.ToTable("Fazendas");
                 });

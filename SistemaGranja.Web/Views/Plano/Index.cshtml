@@ -1,5 +1,6 @@
 @model SistemaGranja.Services.SituacaoDoPlano
 @using SistemaGranja.Domain
+@using SistemaGranja.Web.Identidade
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuracao
 @{
     var whatsapp = new string((Configuracao["Contato:WhatsApp"] ?? "").Where(char.IsDigit).ToArray());
@@ -14,6 +15,10 @@
     ViewData["Title"] = "Meu plano";
     int Porcento(int usado, int limite) => limite <= 0 ? 100 : Math.Min(100, usado * 100 / limite);
     var recursos = Enum.GetValues<Recurso>();
+    var cobrancaAtiva = ViewData["CobrancaAtiva"] is true;
+    var fatura = ViewData["Fatura"] as SistemaGranja.Web.Cobranca.FaturaEmAberto;
+    var pagamentos = ViewData["Pagamentos"] as List<EventoDeCobranca> ?? new();
+    var ehDono = User.EhDono();
 }
 
 <div class="page-header">
@@ -71,6 +76,54 @@
     </div>
 </div>
 
+@if (ViewData["CobrancaTeste"] is true && cobrancaAtiva)
+{
+    <div class="alert alert-warning small">Pagamento em <strong>modo de teste</strong> (sandbox do Asaas): nenhuma cobrança é real.</div>
+}
+
+@if (Model.TemAssinatura && ehDono)
+{
+    <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="small text-muted">Assinatura mensal</div>
+                <div class="fw-semibold">Plano @CatalogoDePlanos.Obter(Model.PlanoAssinado ?? TipoPlano.Produtor).Nome · @CatalogoDePlanos.Obter(Model.PlanoAssinado ?? TipoPlano.Produtor).PrecoMensal.ToString("C")/mês</div>
+                @if (fatura != null)
+                {
+                    <div class="small @(fatura.Vencida ? "text-danger-emphasis fw-semibold" : "text-muted")">Fatura de @fatura.Valor.ToString("C") @(fatura.Vencida ? "venceu em" : "vence em") @fatura.Vencimento.ToString("dd/MM/yyyy")</div>
+                }
+                else if (ViewData["FaturaIndisponivel"] is true)
+                {
+                    <div class="small text-muted">Não foi possível consultar a fatura agora.</div>
+                }
+                else
+                {
+                    <div class="small text-success-emphasis">Nenhuma fatura em aberto.</div>
+                }
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                @if (fatura != null)
+                {
+                    <a asp-action="Pagar" class="btn btn-agro" target="_blank" rel="noopener">Pagar agora (Pix, boleto ou cartão)</a>
+                }
+                <form asp-action="Cancelar" method="post" onsubmit="return confirm('Cancelar a assinatura? O plano continua até o fim do período já pago e depois a fazenda passa para o Grátis, sem perder dados.');">
+                    <button type="submit" class="btn btn-outline-secondary">Cancelar assinatura</button>
+                </form>
+            </div>
+        </div>
+        @if (pagamentos.Count > 0)
+        {
+            <div class="border-top px-3 py-2 small">
+                <span class="text-muted">Pagamentos recebidos:</span>
+                @foreach (var p in pagamentos.Take(6))
+                {
+                    <span class="ms-2">@(p.Tipo == "PAYMENT_REFUNDED" ? "estorno" : (p.Vencimento?.ToString("MM/yyyy") ?? p.RecebidoEm.ToString("MM/yyyy"))) · @p.Valor.ToString("C")</span>
+                }
+            </div>
+        }
+    </div>
+}
+
 <h2 class="h5 mb-3">Planos</h2>
 <div class="row g-3">
     @foreach (var plano in CatalogoDePlanos.Planos)
@@ -101,6 +154,10 @@
                     {
                         <button class="btn btn-outline-secondary w-100" disabled>Plano atual</button>
                     }
+                    else if (plano.Tipo != TipoPlano.Gratis && cobrancaAtiva && ehDono && !Model.Demonstracao)
+                    {
+                        <a asp-action="Assinar" asp-route-plano="@plano.Tipo" class="btn @(plano.Destaque ? "btn-agro" : "btn-outline-primary") w-100">@(Model.TemAssinatura ? "Mudar para este plano" : "Assinar " + plano.Nome)</a>
+                    }
                     else if (plano.Tipo != TipoPlano.Gratis)
                     {
                         var link = LinkContratar(plano.Nome);
@@ -118,4 +175,11 @@
         </div>
     }
 </div>
-<p class="small text-muted mt-3">O pagamento online (Pix, boleto e cartão) chega na próxima atualização. Por enquanto, o plano é ativado pelo atendimento do AgroArca.</p>
+@if (cobrancaAtiva)
+{
+    <p class="small text-muted mt-3">Pagamento mensal por Pix, boleto ou cartão de crédito, processado pelo Asaas. Sem fidelidade: cancele quando quiser e use até o fim do período pago.@(Model.EmTeste ? " A primeira fatura vence no fim do seu teste grátis." : "")</p>
+}
+else
+{
+    <p class="small text-muted mt-3">O plano é ativado pelo atendimento do AgroArca.</p>
+}

@@ -1,0 +1,47 @@
+@model PlanoController.DadosDaAssinatura
+@using SistemaGranja.Domain
+@{
+    var plano = CatalogoDePlanos.Obter(Model.Plano);
+    ViewData["Title"] = "Assinar o plano " + plano.Nome;
+}
+
+<div class="page-header">
+    <div>
+        <h1>Assinar o plano @plano.Nome</h1>
+        <p class="text-muted mb-0">@plano.PrecoMensal.ToString("C") por mês · até @plano.LimiteDeAnimais.ToString("N0") animais e @plano.LimiteDeUsuarios pessoas · cancele quando quiser</p>
+    </div>
+</div>
+
+<div class="card shadow-sm" style="max-width: 640px;">
+    <div class="card-body">
+        <p class="small text-muted">Esses dados vão para a fatura (a plataforma de pagamento exige CPF ou CNPJ). Depois, você escolhe pagar por <strong>Pix, boleto ou cartão</strong> na página segura do Asaas.</p>
+        <form asp-action="Assinar" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="Plano" />
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label"></label>
+                <input asp-for="Nome" class="form-control" autocomplete="name" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="CpfCnpj" class="form-label"></label>
+                <input asp-for="CpfCnpj" class="form-control" inputmode="numeric" placeholder="Só números" />
+                <span asp-validation-for="CpfCnpj" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <p class="small text-muted">Ao assinar, você concorda com os <a href="/termos" target="_blank" rel="noopener">Termos de Uso</a>. A cobrança é mensal e renovada automaticamente até você cancelar em Meu plano.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-agro">Continuar para o pagamento</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

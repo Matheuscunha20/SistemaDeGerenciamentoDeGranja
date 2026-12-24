@@ -164,6 +164,11 @@ builder.Services.AddScoped<IReproducaoService, ReproducaoService>();
 builder.Services.AddScoped<IAgendaService, AgendaService>();
 builder.Services.AddScoped<IPrimeirosPassosService, PrimeirosPassosService>();
 builder.Services.AddScoped<IPlanoService, PlanoService>();
+// Cobrança recorrente (Asaas): desligada enquanto Cobranca__ChaveApi estiver vazia
+builder.Services.Configure<SistemaGranja.Web.Cobranca.ConfiguracaoCobranca>(builder.Configuration.GetSection("Cobranca"));
+builder.Services.AddHttpClient<SistemaGranja.Web.Cobranca.ClienteAsaas>();
+builder.Services.AddScoped<SistemaGranja.Web.Cobranca.ProcessadorDeCobranca>();
+builder.Services.AddScoped<SistemaGranja.Web.Cobranca.ServicoDeAssinatura>();
 // Modo campo: o envio dos registros (JSON) manda o token de segurança no cabeçalho
 builder.Services.AddAntiforgery(o => o.HeaderName = "RequestVerificationToken");
 builder.Services.AddScoped<SistemaGranja.Web.Relatorios.GeradorDeRelatorios>();

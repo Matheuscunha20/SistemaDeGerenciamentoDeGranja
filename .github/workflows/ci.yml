@@ -150,4 +150,4 @@ jobs:
 
       - name: Mostrar o log do sistema
         if: always()
-        run: docker logs app 2>&1 | tail -n 80
+        run: docker logs app 2>&1 | grep -m 3 -A 6 -B 2 "fail:" || true; docker logs app 2>&1 | tail -n 40
